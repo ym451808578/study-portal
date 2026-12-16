@@ -190,7 +190,7 @@ h2{font-size:17px;margin-bottom:10px}
   .task{padding:14px 16px}
   .task h3{font-size:17px}
   #v-vocab .grid,#v-prog .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-  #v-listen,#v-quiz,#v-anim,#v-wordproblem{max-width:1040px;margin:0 auto}
+  #v-listen,#v-quiz,#v-anim,#v-wordproblem,#v-reading{max-width:1040px;margin:0 auto}
   #v-parent #parent-body{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
   #v-parent #parent-body > #summary,#v-parent #parent-body > #learn-panel{grid-column:1 / -1}
 }
@@ -233,6 +233,7 @@ h2{font-size:17px;margin-bottom:10px}
   <button data-v="listen">📡 情报站·听力</button>
   <button data-v="quiz">🎯 靶场·练习</button>
   <button data-v="wordproblem">📐 作战推演·应用题</button>
+  <button data-v="reading">📚 兵书研究院·阅读</button>
   <button data-v="anim">🗺 战术沙盘</button>
   <button data-v="prog">🤖 工程学院</button>
   <button data-v="parent">🎖 特勤处</button>
@@ -330,6 +331,15 @@ h2{font-size:17px;margin-bottom:10px}
       <p class="muted">广州各区期末风格的应用题，每天 3 题，像阅卷老师一样分步给分：算式过程分 + 答案分。不会的步骤可以点「战术提示」，交卷后看完整解题思路。周三、周六、周日进入今日行动。</p>
     </div>
     <div id="wp-body"></div>
+  </section>
+
+  <!-- 兵书研究院：阅读特训 -->
+  <section id="v-reading" class="hidden">
+    <div class="card">
+      <h2>📚 兵书研究院 · 阅读特训</h2>
+      <p class="muted">广州各区期末风格的阅读题，每次一篇：信息提取 → 词句理解 → 主旨开放，层层递进。主观题按要点关键词评分，写满 30 字认真作答就有过程分。周六、周日进入今日行动。</p>
+    </div>
+    <div id="reading-body"></div>
   </section>
 
   <!-- 练习场 -->
@@ -455,13 +465,14 @@ async function j(url, opt){
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => activateTab(b.dataset.v));
 function activateTab(v){
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on', x.dataset.v===v));
-  ['today','vocab','listen','quiz','wordproblem','anim','prog','parent'].forEach(x =>
+  ['today','vocab','listen','quiz','wordproblem','reading','anim','prog','parent'].forEach(x =>
     document.getElementById('v-'+x).classList.toggle('hidden', x!==v));
   if(v==='today') loadHome();
   if(v==='vocab'){ loadVocab(); loadDictStats(); }
   if(v==='listen') loadListen();
   if(v==='quiz') loadExamPapers();
   if(v==='wordproblem') loadWordProblem();
+  if(v==='reading') loadReading();
   if(v==='prog') loadProg();
   if(v==='anim') animQuickList();
 }
@@ -525,6 +536,7 @@ async function loadHome(){
           ${x.type==='listening' ? '<button class="btn ghost" onclick="goTab(\'listen\')">接收情报</button>' : ''}
           ${x.type==='review' ? '<button class="btn ghost" onclick="startWrongQuiz()">开始清剿</button>' : ''}
           ${x.type==='wordproblem' ? '<button class="btn ghost" onclick="goTab(\'wordproblem\')">分步作答</button>' : ''}
+          ${x.type==='reading' ? '<button class="btn ghost" onclick="goTab(\'reading\')">开始研读</button>' : ''}
           <button class="btn ghost" style="font-size:12px;padding:6px 10px" title="纸面完成等情况，家长输入 PIN 代确认" onclick="parentConfirm(${x.id}, ${x.minutes})">家长确认</button>`}
       </div>
     </div>`).join('') || '<div class="card">今天还没有行动指令，明天再来吧。</div>';
@@ -1078,6 +1090,98 @@ function wpRenderResult(r){
       <h2>📊 ${face}：三题合计 ${r.score} / ${r.full} 分（正确率 ${r.accuracy}%）</h2>
     </div>` + html);
   document.getElementById('wp-result').scrollIntoView({behavior:'smooth'});
+}
+
+// ---------- 兵书研究院（阅读特训） ----------
+let readingState = null;
+async function loadReading(){
+  const box = document.getElementById('reading-body');
+  try{
+    const d = await j('/api/reading/today');
+    readingState = d;
+    const doneBadge = d.done
+      ? `<div class="card" style="padding:10px 14px;background:rgba(126,188,89,.15);margin-bottom:12px">
+          ✅ 今日已完成：得分 <b>${d.done.score} / ${d.done.full}</b> · <span class="muted" style="font-size:12px">重做会刷新记录</span>
+        </div>` : '';
+    box.innerHTML = doneBadge + `
+      <div class="card">
+        <div class="row" style="align-items:center">
+          <span class="tag">${esc(d.genre)}</span>
+          <b style="font-size:17px;margin-left:8px">${esc(d.title)}</b>
+          <span class="muted" style="font-size:12px;margin-left:auto">${esc(d.source)} · 约 ${d.words} 字 · 共 ${d.full} 分</span>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:14px 16px;margin:12px 0;line-height:2;font-size:15px">
+          ${d.passage.split('\n').map(p=>`<p style="margin:6px 0;text-indent:2em">${esc(p)}</p>`).join('')}
+        </div>
+        ${d.questions.map((q,qi)=>`
+          <div class="q-item" style="margin:12px 0">
+            <span class="q-name">${qi+1}. ${esc(q.level)} · ${q.qtype==='choice'?'选一选':q.qtype==='judge'?'判断':q.qtype==='fill'?'写一写':'想一想（主观）'}（${q.score} 分）</span>
+            <div class="q-title" style="font-size:14px">${esc(q.q)}</div>
+            ${q.qtype==='choice' ? `<div class="opts">${q.options.map(o=>`
+              <div class="opt" data-q="${qi}" data-v="${esc(o)}" onclick="pickReadingOpt(this)">${esc(o)}</div>`).join('')}</div>`
+            : q.qtype==='judge' ? `<div class="opts">
+              <div class="opt tf" data-q="${qi}" data-v="对" onclick="pickReadingOpt(this)">👍 对</div>
+              <div class="opt tf" data-q="${qi}" data-v="不对" onclick="pickReadingOpt(this)">👎 不对</div></div>`
+            : q.qtype==='fill' ? `<input type="text" id="rd-input-${qi}" style="margin-top:6px" placeholder="把答案写在这里（多空用空格隔开）">`
+            : `<textarea id="rd-input-${qi}" rows="3" style="margin-top:6px;width:100%" placeholder="认真写出你的想法，写满 30 字以上才有过程分"></textarea>`}
+          </div>`).join('')}
+        <button class="btn" id="rd-submit-btn" onclick="submitReading()">交卷</button>
+      </div>`;
+  }catch(e){
+    box.innerHTML = `<div class="card">阅读加载失败：${esc(e.message)}</div>`;
+  }
+}
+function pickReadingOpt(el){
+  const qi = el.dataset.q;
+  document.querySelectorAll(`#reading-body .opt[data-q="${qi}"]`).forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+}
+async function submitReading(){
+  if(!readingState) return;
+  const answers = {};
+  const empty = [];
+  readingState.questions.forEach((q,qi)=>{
+    if(q.qtype==='choice' || q.qtype==='judge'){
+      const sel = document.querySelector(`#reading-body .opt.sel[data-q="${qi}"]`);
+      answers[q.id] = sel ? sel.dataset.v : '';
+    } else {
+      answers[q.id] = (document.getElementById('rd-input-'+qi)?.value||'').trim();
+    }
+    if(!answers[q.id]) empty.push(qi+1);
+  });
+  if(empty.length && !confirm(`还有第 ${empty.join('、')} 题没答，确定交卷？`)) return;
+  try{
+    const r = await j('/api/reading/submit', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({answers})});
+    readingState = null;
+    showSettle(r.task);
+    if(!r.task) lootToast('📚 阅读已交', '答完 60% 以上才计入今日行动');
+    document.querySelectorAll('#reading-body input,#reading-body textarea').forEach(x=>x.disabled=true);
+    document.getElementById('rd-submit-btn').style.display='none';
+    renderReadingResult(r);
+  }catch(e){ alert('提交失败：'+e.message); }
+}
+function renderReadingResult(r){
+  const box = document.getElementById('reading-body');
+  const face = r.accuracy>=80?'🎖 研读透彻':r.accuracy>=60?'💪 读懂大半':'🌱 再读一遍原文';
+  const qs = r.results.map((x,i)=>`
+    <div class="q-item ${x.ok?'ok':'bad'}">
+      <span class="q-name">${i+1}. ${esc(x.level)}（${x.full} 分 · 得 ${x.got}）</span>
+      <div style="font-size:14px">${esc(x.q)}</div>
+      <div class="exp">你的答案：${esc(x.user_answer)||'（空）'} · 正确：<b>${esc(x.answer)}</b></div>
+      ${x.answer_ref && x.qtype==='subjective' ? `<div class="exp" style="color:#7ebc59">参考：${esc(x.answer_ref)}</div>`:''}
+      ${x.explain ? `<div class="muted" style="font-size:13px;margin-top:4px;background:rgba(87,117,241,.1);padding:8px 10px;border-radius:8px">💡 ${esc(x.explain)}</div>`:''}
+    </div>`).join('');
+  box.insertAdjacentHTML('beforeend', `
+    <div class="card" id="rd-result">
+      <h2>📊 ${face}：${r.score} / ${r.full} 分（正确率 ${r.accuracy}%）</h2>
+      ${qs}
+      ${r.method ? `<div class="card" style="padding:10px 14px;background:rgba(255,212,121,.15);margin-top:10px">
+        <b>📖 这类文章的读法</b>
+        <div style="font-size:13px;margin-top:6px">${esc(r.method)}</div>
+      </div>`:''}
+    </div>`);
+  document.getElementById('rd-result').scrollIntoView({behavior:'smooth'});
 }
 
 // ---------- 真题实战 ----------

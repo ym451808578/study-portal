@@ -81,6 +81,10 @@ def init_db() -> None:
               id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT, wid TEXT, topic TEXT,
               score REAL, full REAL, steps TEXT, created_at TEXT
             );
+            CREATE TABLE IF NOT EXISTS reading_results(
+              id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT, aid TEXT, title TEXT,
+              score REAL, full REAL, results TEXT, created_at TEXT
+            );
             CREATE TABLE IF NOT EXISTS events(
               id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT, kind TEXT,
               subject TEXT, topic_id TEXT, detail TEXT, created_at TEXT
@@ -287,6 +291,9 @@ def generate_daily(day: str) -> int:
     if wd in (2, 5, 6):                   # 应用题特训：周三/周六/周日
         tasks.append(("math", "wordproblem", "数学应用题特训（3 题 · 分步作答）",
                       "广州期末风格 · 算式过程分 + 答案分", 10))
+    if wd in (5, 6):                      # 阅读特训：周六/周日
+        tasks.append(("chinese", "reading", "语文阅读特训（一篇 · 分层作答）",
+                      "广州期末风格 · 信息提取 + 词句理解 + 主旨开放", 15))
     inserted = 0
     with closing(db()) as c:
         for subj, ttype, title, reason, minutes in tasks:
@@ -471,7 +478,7 @@ class DoneBody(BaseModel):
 
 # ---------------------------------------------------------------- 交卷即结算
 LOOT_BASE = {"math": 15, "chinese": 15, "english": 15, "programming": 20, "review": 15}
-GATED_TYPES = {"diagnose", "review", "vocab", "dict", "listening", "ccl", "code", "wordproblem"}
+GATED_TYPES = {"diagnose", "review", "vocab", "dict", "listening", "ccl", "code", "wordproblem", "reading"}
 GATE_HINT = {
     "diagnose": "先去靶场交卷，交卷后自动结算战利品",
     "review": "先完成错题清剿，交卷后自动结算",
@@ -481,6 +488,7 @@ GATE_HINT = {
     "ccl": "先做随堂练，再点「学会了」自动结算",
     "code": "上传作品 .sb3 后自动结算",
     "wordproblem": "先去应用题特训完成今日一题，交卷后自动结算",
+    "reading": "先完成今日一篇阅读，交卷后自动结算",
 }
 
 
@@ -1589,6 +1597,126 @@ def wp_submit(body: WPSubmit):
     return {"day": day, "results": results,
             "score": got_total, "full": full_total, "accuracy": acc,
             "task": task_ev}
+
+
+# ---------------------------------------------------------------- 阅读特训（周六/周日 · 一篇分层作答）
+READING_PATH = DATA_DIR / "reading_bank.json"
+
+
+def _reading_bank() -> list:
+    if not READING_PATH.exists():
+        return []
+    return json.loads(READING_PATH.read_text(encoding="utf-8")).get("bank", [])
+
+
+def _reading_today(day: str, bank: list) -> dict:
+    import hashlib
+    seed = int(hashlib.md5(day.encode()).hexdigest()[:8], 16)
+    return bank[seed % len(bank)]
+
+
+def _grade_reading_q(q: dict, user: str) -> dict:
+    """评一道阅读题：
+    - choice/judge：归一化精确判（同 quiz）
+    - fill：accept 列表 + 模糊匹配（grade_answer 0.9 判对）
+    - subjective：关键词组覆盖判——命中 ≥2 组给满分，1 组给 60%，0 组但字数够给 40%（鼓励认真作答）"""
+    u = norm(str(user or ""))
+    if not u:
+        return {"ok": False, "score": 0, "kind": "blank"}
+    if q["qtype"] in ("choice", "judge"):
+        ua, ca = u, norm(q["answer"])
+        if q["qtype"] == "judge":
+            ua = "对" if ua in _EQUIV["对"] else ("不对" if ua in _EQUIV["不对"] else ua)
+            ca = "对" if ca in _EQUIV["对"] else ("不对" if ca in _EQUIV["不对"] else ca)
+        ok = ua == ca
+        return {"ok": ok, "score": q["score"] if ok else 0, "kind": "exact" if ok else "wrong"}
+    if q["qtype"] == "fill":
+        accepts = [norm(a) for a in ([q["answer"]] + q.get("accept", []))]
+        if u in accepts:
+            return {"ok": True, "score": q["score"], "kind": "exact"}
+        g = grade_answer(u, q["answer"])
+        if g >= 0.9:
+            return {"ok": True, "score": q["score"], "kind": "fuzzy"}
+        if g >= 0.5:
+            return {"ok": False, "score": round(q["score"] * 0.5, 1), "kind": "near"}
+        return {"ok": False, "score": 0, "kind": "wrong"}
+    # subjective：关键词组
+    groups = q.get("keywords") or []
+    hits = sum(1 for g in groups if any(k in u for k in g))
+    n_chars = len(u.replace(" ", ""))
+    if hits >= 2:
+        return {"ok": True, "score": q["score"], "kind": "kw2"}
+    if hits == 1:
+        return {"ok": n_chars >= 30, "score": round(q["score"] * (0.6 if n_chars >= 30 else 0.4), 1),
+                "kind": "kw1"}
+    return {"ok": False, "score": round(q["score"] * 0.4, 1) if n_chars >= 30 else 0, "kind": "effort"}
+
+
+@app.get("/api/reading/today")
+def reading_today():
+    """今日一篇：周六/周日排课使用；返回短文与题目（不含答案），含已做记录。"""
+    bank = _reading_bank()
+    if not bank:
+        raise HTTPException(404, "no reading bank")
+    day = date.today().isoformat()
+    a = _reading_today(day, bank)
+    done = None
+    with closing(db()) as c:
+        row = c.execute("SELECT * FROM reading_results WHERE day=? AND aid=? ORDER BY id DESC",
+                        (day, a["id"])).fetchone()
+        if row:
+            done = {"score": row["score"], "full": row["full"]}
+    return {"id": a["id"], "title": a["title"], "genre": a["genre"],
+            "source": a.get("source", ""), "words": a.get("words", 0),
+            "passage": a["passage"],
+            "questions": [{"id": q["id"], "level": q["level"], "qtype": q["qtype"],
+                           "q": q["q"], "options": q.get("options", []),
+                           "score": q["score"]}
+                          for q in a["questions"]],
+            "full": sum(q["score"] for q in a["questions"]), "done": done}
+
+
+class ReadingSubmit(BaseModel):
+    answers: dict          # {qid: "用户作答"}
+
+
+@app.post("/api/reading/submit")
+def reading_submit(body: ReadingSubmit):
+    """评卷：选择/填空精确判，主观题关键词组覆盖判；60% 答题率完成当日 reading 任务。"""
+    bank = _reading_bank()
+    day = date.today().isoformat()
+    a = _reading_today(day, bank)
+    qmap = {q["id"]: q for q in a["questions"]}
+    got, results, n_ans, n_q = 0, [], 0, len(a["questions"])
+    for q in a["questions"]:
+        u = str(body.answers.get(q["id"], "")).strip()
+        if u:
+            n_ans += 1
+        g = _grade_reading_q(q, u)
+        got += g["score"]
+        results.append({"id": q["id"], "level": q["level"], "q": q["q"],
+                        "qtype": q["qtype"], "user_answer": u,
+                        "answer": q["answer"], "answer_ref": q.get("answer_ref", ""),
+                        "ok": g["ok"], "got": g["score"], "full": q["score"],
+                        "explain": q.get("explain", "")})
+    full = sum(q["score"] for q in a["questions"])
+    acc = round(100 * got / max(1, full), 1)
+    now = datetime.now().isoformat(timespec="seconds")
+    with closing(db()) as c:
+        c.execute("INSERT INTO reading_results(day,aid,title,score,full,results,created_at) "
+                  "VALUES(?,?,?,?,?,?,?)",
+                  (day, a["id"], a["title"], got, full,
+                   json.dumps(results, ensure_ascii=False), now))
+        c.commit()
+    log_event("reading", "chinese", a["id"], {"score": got, "full": full, "acc": acc})
+    task_ev = None
+    if n_q and n_ans >= max(1, round(n_q * 0.6)):
+        task_ev = _complete_task(["reading"], subject="chinese", acc=acc,
+                                 note="阅读特训战利品")
+    return {"id": a["id"], "title": a["title"], "genre": a["genre"],
+            "method": a.get("method", ""),
+            "results": results, "score": got, "full": full,
+            "accuracy": acc, "task": task_ev}
 
 
 # ---------------------------------------------------------------- wrongbook / mastery
