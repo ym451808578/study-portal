@@ -285,7 +285,7 @@ def generate_daily(day: str) -> int:
         tasks.append(("review", "review", f"错题回访（今日到期 {n_wrong} 题）",
                       "错后第 1 / 3 / 7 天各回访一次，三关全过即清剿", min(15, 4 + n_wrong)))
     if wd in (2, 5, 6):                   # 应用题特训：周三/周六/周日
-        tasks.append(("math", "wordproblem", "数学应用题特训（1 题 · 分步作答）",
+        tasks.append(("math", "wordproblem", "数学应用题特训（3 题 · 分步作答）",
                       "广州期末风格 · 算式过程分 + 答案分", 10))
     inserted = 0
     with closing(db()) as c:
@@ -1492,27 +1492,46 @@ def _wp_grade_step(step: dict, user: str) -> dict:
     return {"ok": False, "score": 0, "kind": "wrong"}
 
 
+def _wp_today_ids(day: str, bank: list) -> list:
+    """今日 3 题：以日期为种子从题库不重复抽取（周期 6 天）。"""
+    import hashlib
+    seed = int(hashlib.md5(day.encode()).hexdigest()[:8], 16)
+    n = len(bank)
+    start = seed % n
+    return [bank[(start + i * n // 3) % n]["id"] for i in range(3)]
+
+
 @app.get("/api/wordproblems/today")
 def wp_today():
-    """今日一题：按日期轮换；返回题干与分步问题（不含答案），含上次是否做过。"""
+    """今日三题：按日期轮换（6 天一轮）；返回题干与分步问题（不含答案），含已做记录。"""
     bank = _wp_bank()
     if not bank:
         raise HTTPException(404, "no word problems")
     day = date.today().isoformat()
-    seed = int(day.replace("-", "")) % len(bank)
-    w = bank[seed]
-    done = None
+    ids = _wp_today_ids(day, bank)
+    wmap = {w["id"]: w for w in bank}
+    problems, done_total, full_total = [], 0, 0
     with closing(db()) as c:
-        row = c.execute("SELECT * FROM wp_results WHERE day=? AND wid=? ORDER BY id DESC",
-                        (day, w["id"])).fetchone()
-        if row:
-            done = {"score": row["score"], "full": row["full"], "steps": json.loads(row["steps"])}
-    return {"id": w["id"], "topic": w["topic"], "source": w.get("source", ""),
-            "stem": w["stem"], "solution": "", "steps": [
-                {"idx": i, "q": s["q"], "kind": s.get("kind", "text"), "score": s["score"],
-                 "hint": s.get("hint", "")}
-                for i, s in enumerate(w["steps"])],
-            "full": sum(s["score"] for s in w["steps"]), "done": done}
+        for wid in ids:
+            w = wmap[wid]
+            row = c.execute("SELECT * FROM wp_results WHERE day=? AND wid=? ORDER BY id DESC",
+                            (day, wid)).fetchone()
+            done = None
+            if row:
+                done_total += row["score"]
+                done = {"score": row["score"], "full": row["full"],
+                        "steps": json.loads(row["steps"])}
+            full_total += sum(s["score"] for s in w["steps"])
+            problems.append({"id": w["id"], "topic": w["topic"], "source": w.get("source", ""),
+                             "stem": w["stem"], "solution": "", "steps": [
+                                 {"idx": i, "q": s["q"], "kind": s.get("kind", "text"),
+                                  "score": s["score"], "hint": s.get("hint", "")}
+                                 for i, s in enumerate(w["steps"])],
+                             "full": sum(s["score"] for s in w["steps"]), "done": done})
+    return {"day": day, "problems": problems,
+            "full": full_total,
+            "done_all": all(p["done"] for p in problems),
+            "done_score": round(done_total, 1) if done_total else 0}
 
 
 class WPSubmit(BaseModel):
@@ -1521,43 +1540,54 @@ class WPSubmit(BaseModel):
 
 @app.post("/api/wordproblems/submit")
 def wp_submit(body: WPSubmit):
-    """评卷：一步一评，过程分 + 答案分；全对才 complete 当日 wordproblem 任务。
-    answers: [{idx: 0, answer: "864"}]"""
+    """评卷：一次交 3 题，逐题逐步评分（过程分 + 答案分）。
+    answers: [{wid: "wp001", steps: [{idx: 0, answer: "864"}]}]"""
     bank = _wp_bank()
     day = date.today().isoformat()
-    seed = int(day.replace("-", "")) % len(bank)
-    w = bank[seed]
-    idx_map = {a["idx"]: str(a.get("answer", "")).strip() for a in body.answers if isinstance(a, dict)}
-    got, step_results, all_ok = 0, [], True
-    for i, s in enumerate(w["steps"]):
-        u = idx_map.get(i, "")
-        g = _wp_grade_step(s, u)
-        got += g["score"]
-        if not g["ok"]:
-            all_ok = False
-        step_results.append({"idx": i, "q": s["q"], "user_answer": u,
-                             "answer": s["answer"], "ok": g["ok"],
-                             "got": g["score"], "full": s["score"],
-                             "hint": s.get("hint", "")})
-    full = sum(s["score"] for s in w["steps"])
-    acc = round(100 * got / max(1, full), 1)
+    ids = _wp_today_ids(day, bank)
+    wmap = {w["id"]: w for w in bank}
+    body_map = {a.get("wid"): a.get("steps", []) for a in body.answers if isinstance(a, dict)}
     now = datetime.now().isoformat(timespec="seconds")
-    with closing(db()) as c:
-        c.execute("INSERT INTO wp_results(day,wid,topic,score,full,steps,created_at) "
-                  "VALUES(?,?,?,?,?,?,?)",
-                  (day, w["id"], w["topic"], got, full,
-                   json.dumps(step_results, ensure_ascii=False), now))
-        c.commit()
-    log_event("wordproblem", "math", w["id"], {"score": got, "full": full, "acc": acc})
+    results, got_total, full_total, n_answered, n_steps = [], 0, 0, 0, 0
+    for wid in ids:
+        w = wmap[wid]
+        step_results, got = [], 0
+        idx_map = {s["idx"]: str(s.get("answer", "")).strip()
+                   for s in body_map.get(wid, []) if isinstance(s, dict)}
+        for i, s in enumerate(w["steps"]):
+            u = idx_map.get(i, "")
+            g = _wp_grade_step(s, u)
+            got += g["score"]
+            n_steps += 1
+            if str(u).strip():
+                n_answered += 1
+            step_results.append({"idx": i, "q": s["q"], "user_answer": u,
+                                 "answer": s["answer"], "ok": g["ok"],
+                                 "got": g["score"], "full": s["score"],
+                                 "hint": s.get("hint", "")})
+        full = sum(s["score"] for s in w["steps"])
+        got_total += got
+        full_total += full
+        results.append({"id": w["id"], "topic": w["topic"], "source": w.get("source", ""),
+                        "stem": w["stem"], "steps": step_results,
+                        "solution": w["solution"], "check": w.get("check", ""),
+                        "score": got, "full": full,
+                        "all_ok": all(r["ok"] for r in step_results)})
+        with closing(db()) as c:
+            c.execute("INSERT INTO wp_results(day,wid,topic,score,full,steps,created_at) "
+                      "VALUES(?,?,?,?,?,?,?)",
+                      (day, w["id"], w["topic"], got, full,
+                       json.dumps(step_results, ensure_ascii=False), now))
+            c.commit()
+    acc = round(100 * got_total / max(1, full_total), 1)
+    log_event("wordproblem", "math", ",".join(ids),
+              {"score": got_total, "full": full_total, "acc": acc})
     task_ev = None
-    answered = sum(1 for r in step_results if str(r["user_answer"]).strip())
-    if answered >= max(1, round(len(w["steps"]) * 0.6)):
+    if n_steps and n_answered >= max(1, round(n_steps * 0.6)):
         task_ev = _complete_task(["wordproblem"], subject="math", acc=acc,
                                  note="应用题特训战利品")
-    return {"id": w["id"], "topic": w["topic"], "source": w.get("source", ""),
-            "stem": w["stem"], "steps": step_results,
-            "solution": w["solution"], "check": w.get("check", ""),
-            "score": got, "full": full, "accuracy": acc, "all_ok": all_ok,
+    return {"day": day, "results": results,
+            "score": got_total, "full": full_total, "accuracy": acc,
             "task": task_ev}
 
 

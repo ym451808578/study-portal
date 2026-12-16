@@ -327,7 +327,7 @@ h2{font-size:17px;margin-bottom:10px}
   <section id="v-wordproblem" class="hidden">
     <div class="card">
       <h2>📐 作战推演 · 应用题特训</h2>
-      <p class="muted">广州各区期末风格的应用题，像阅卷老师一样分步给分：算式过程分 + 答案分。不会的步骤可以点「战术提示」，最后看完整解题思路。周三、周六、周日进入今日行动。</p>
+      <p class="muted">广州各区期末风格的应用题，每天 3 题，像阅卷老师一样分步给分：算式过程分 + 答案分。不会的步骤可以点「战术提示」，交卷后看完整解题思路。周三、周六、周日进入今日行动。</p>
     </div>
     <div id="wp-body"></div>
   </section>
@@ -1000,85 +1000,83 @@ async function loadWordProblem(){
   try{
     const d = await j('/api/wordproblems/today');
     wpState = d;
-    const doneBadge = d.done
+    const doneBadge = d.done_all
       ? `<div class="card" style="padding:10px 14px;background:rgba(126,188,89,.15);margin-bottom:12px">
-          ✅ 今日已完成：得分 <b>${d.done.score} / ${d.done.full}</b> · <span class="muted" style="font-size:12px">重做会刷新记录</span>
+          ✅ 今日 3 题已完成：合计 <b>${d.done_score} / ${d.full} 分</b> · <span class="muted" style="font-size:12px">重做会刷新记录</span>
         </div>` : '';
-    box.innerHTML = doneBadge + `
-      <div class="card">
+    box.innerHTML = doneBadge + d.problems.map((p,pi)=>`
+      <div class="card" data-wid="${esc(p.id)}" id="wp-card-${pi}">
         <div class="row" style="align-items:center">
-          <span class="tag">${esc(d.topic)}</span>
-          <span class="muted" style="font-size:12px;margin-left:auto">${esc(d.source)} · 共 ${d.full} 分</span>
+          <span class="tag">第 ${pi+1} 题 · ${esc(p.topic)}</span>
+          <span class="muted" style="font-size:12px;margin-left:auto">${esc(p.source)} · 本题 ${p.full} 分</span>
         </div>
-        <div class="q-title" style="font-size:16px;margin:10px 0">${esc(d.stem)}</div>
-        ${d.steps.map((s,i)=>`
+        <div class="q-title" style="font-size:15px;margin:10px 0">${esc(p.stem)}</div>
+        ${p.steps.map((s,i)=>`
           <div class="q-item" style="margin:10px 0">
             <span class="q-name">第 ${i+1} 步 · ${s.kind==='number'?'填得数':s.kind==='expr'?'填得数/算式':'文字作答'}（${s.score} 分）</span>
             <div class="q-title" style="font-size:14px">${esc(s.q)}</div>
             <div class="row" style="margin-top:8px">
-              <input type="text" id="wp-input-${i}" style="flex:1;min-width:220px" placeholder="${s.kind==='text'?'把答案写在这里':'只填得数（写上单位也认）'}">
-              <button class="btn ghost" style="font-size:12px" onclick="wpHint(${i})">💡 战术提示</button>
+              <input type="text" id="wp-${pi}-${i}" data-p="${pi}" data-i="${i}" style="flex:1;min-width:220px" placeholder="${s.kind==='text'?'把答案写在这里':'只填得数（写上单位也认）'}">
+              <button class="btn ghost" style="font-size:12px" onclick="wpHint(${pi},${i})">💡 战术提示</button>
             </div>
-            <div id="wp-hint-${i}" class="muted" style="display:none;margin-top:6px;font-size:13px;background:rgba(255,212,121,.12);padding:8px 10px;border-radius:8px">💡 ${esc(s.hint)}</div>
+            <div id="wp-hint-${pi}-${i}" class="muted" style="display:none;margin-top:6px;font-size:13px;background:rgba(255,212,121,.12);padding:8px 10px;border-radius:8px">💡 ${esc(s.hint)}</div>
           </div>`).join('')}
-        <button class="btn" id="wp-submit-btn" onclick="submitWordProblem()">交卷</button>
-        ${d.done?'<button class="btn ghost" onclick="loadWordProblem()">重新加载</button>':''}
-      </div>`;
-    if(d.done){
-      document.getElementById('wp-submit-btn').style.display='none';
-      wpRenderResult(d.done);
-    } else {
-      document.getElementById('wp-submit-btn').style.display='';
-    }  }catch(e){
+      </div>`).join('') + `
+      <button class="btn" id="wp-submit-btn" onclick="submitWordProblem()">交卷（3 题一起判）</button>`;
+  }catch(e){
     box.innerHTML = `<div class="card">应用题加载失败：${esc(e.message)}</div>`;
   }
 }
-function wpHint(i){
-  const h = document.getElementById('wp-hint-'+i);
+function wpHint(pi, i){
+  const h = document.getElementById(`wp-hint-${pi}-${i}`);
   if(h) h.style.display = h.style.display==='none' ? '' : 'none';
 }
 async function submitWordProblem(){
   if(!wpState) return;
-  const answers = wpState.steps.map((s,i)=>({idx:i, answer:(document.getElementById('wp-input-'+i)?.value||'').trim()}));
-  const empty = answers.filter(a=>!a.answer).length;
-  if(empty && !confirm(`还有 ${empty} 步没填，确定交卷？`)) return;
+  const answers = wpState.problems.map((p,pi)=>({
+    wid: p.id,
+    steps: p.steps.map((s,i)=>({idx:i, answer:(document.getElementById(`wp-${pi}-${i}`)?.value||'').trim()}))
+  }));
+  const nEmpty = answers.flatMap(a=>a.steps).filter(s=>!s.answer).length;
+  if(nEmpty && !confirm(`还有 ${nEmpty} 步没填，确定交卷？`)) return;
   try{
     const r = await j('/api/wordproblems/submit', {method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({answers})});
     wpState = null;
     showSettle(r.task);
     if(!r.task) lootToast('📐 应用题已交', '答完 60% 以上步骤才计入今日行动');
-    const box = document.getElementById('wp-body');
-    box.querySelectorAll('input').forEach(x=>x.disabled=true);
+    document.querySelectorAll('#wp-body input').forEach(x=>x.disabled=true);
     document.getElementById('wp-submit-btn').style.display='none';
     wpRenderResult(r);
   }catch(e){ alert('提交失败：'+e.message); }
 }
-function wpRenderResult(res, fresh){
-  // res: submit 返回的完整结果对象（r），或 wp_today 的 done（含 step_results）
-  const r = res.detail || res;           // 兼容两种包装
-  const steps = r.steps || [];
+function wpRenderResult(r){
   const box = document.getElementById('wp-body');
-  if(!r.score && r.score !== 0) return;
   const face = r.accuracy>=80?'🎖 过程漂亮':r.accuracy>=60?'💪 思路对了大半':'🌱 看思路再来';
-  const stepsHtml = steps.map(s=>`
-    <div class="q-item ${s.ok?'ok':'bad'}">
-      <span class="q-name">第 ${s.idx+1} 步（${s.full} 分）</span>
-      <div style="font-size:14px">${esc(s.q)}</div>
-      <div class="exp">你的答案：${esc(s.user_answer)||'（空）'} · 正确：<b>${esc(s.answer)}</b> · 得 ${s.got} 分</div>
-      ${!s.ok && s.hint? `<div class="muted" style="font-size:12px;margin-top:4px">💡 ${esc(s.hint)}</div>`:''}
+  const html = r.results.map((p,pi)=>`
+    <div class="card" id="wp-result-${pi}">
+      <div class="row" style="align-items:center">
+        <span class="tag">第 ${pi+1} 题 · ${esc(p.topic)}</span>
+        <span style="margin-left:auto;font-size:14px">${p.score} / ${p.full} 分</span>
+      </div>
+      <div class="q-title" style="font-size:14px;margin:8px 0">${esc(p.stem)}</div>
+      ${p.steps.map(s=>`
+        <div class="q-item ${s.ok?'ok':'bad'}">
+          <span class="q-name">第 ${s.idx+1} 步（${s.full} 分）</span>
+          <div style="font-size:13px">${esc(s.q)}</div>
+          <div class="exp">你的答案：${esc(s.user_answer)||'（空）'} · 正确：<b>${esc(s.answer)}</b> · 得 ${s.got} 分</div>
+          ${!s.ok && s.hint? `<div class="muted" style="font-size:12px;margin-top:4px">💡 ${esc(s.hint)}</div>`:''}
+        </div>`).join('')}
+      <div class="card" style="padding:10px 14px;background:rgba(87,117,241,.1);margin-top:10px">
+        <b>📖 解题思路</b>
+        <div style="font-size:13px;margin-top:6px">${esc(p.solution)}</div>
+        ${p.check? `<div style="font-size:13px;margin-top:4px;color:#7ebc59"><b>${esc(p.check)}</b></div>`:''}
+      </div>
     </div>`).join('');
-  const sol = r.solution ? `
-    <div class="card" style="padding:10px 14px;background:rgba(87,117,241,.1);margin-top:10px">
-      <b>📖 完整解题思路</b>
-      <div style="font-size:14px;margin-top:6px">${esc(r.solution)}</div>
-      ${r.check? `<div style="font-size:14px;margin-top:4px;color:#7ebc59"><b>${esc(r.check)}</b></div>`:''}
-    </div>` : '';
   box.insertAdjacentHTML('beforeend', `
     <div class="card" id="wp-result">
-      <h2>${face}：${r.score} / ${r.full} 分（正确率 ${r.accuracy}%）</h2>
-      ${stepsHtml}${sol}
-    </div>`);
+      <h2>📊 ${face}：三题合计 ${r.score} / ${r.full} 分（正确率 ${r.accuracy}%）</h2>
+    </div>` + html);
   document.getElementById('wp-result').scrollIntoView({behavior:'smooth'});
 }
 
