@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a120c">
+<title>学习干员 · 撤离结算演示</title>
+<style>
+:root{--amber:#e8951a;--gold:#ffd479}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#05080a;color:#eaf0ff;overflow:hidden}
+
+/* ============ 舞台 ============ */
+#stage{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#182b1e 0%,#0a120c 65%,#05080a 100%);
+  display:flex;align-items:center;justify-content:center}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(90,140,90,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(90,140,90,.09) 1px,transparent 1px);background-size:40px 40px;
+  -webkit-mask-image:radial-gradient(circle at 50% 45%,#000 28%,transparent 78%);mask-image:radial-gradient(circle at 50% 45%,#000 28%,transparent 78%)}
+.scan{position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,transparent,rgba(120,220,120,.07),transparent);animation:scan 5s linear infinite;pointer-events:none}
+@keyframes scan{0%{top:-15%}100%{top:110%}}
+.radar{position:absolute;width:min(78vmin,640px);height:min(78vmin,640px);border-radius:50%;border:1px solid rgba(120,200,120,.2);opacity:0}
+.radar.play{animation:radarOut 1.1s ease forwards}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(120,220,120,.4),transparent 22%)}
+.radar.play::before{animation:spin 1.1s linear 1}
+@keyframes radarOut{0%{opacity:0;transform:scale(.15)}45%{opacity:1}100%{opacity:0;transform:scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ HUD 角标 ============ */
+.hud{position:absolute;font-size:12px;letter-spacing:3px;color:#7fa377;opacity:0;transition:opacity .6s;z-index:5}
+.hud.on{opacity:1}
+.hud.tl{top:calc(14px + env(safe-area-inset-top));left:18px}
+.hud.tr{top:calc(14px + env(safe-area-inset-top));right:18px;text-align:right}
+.hud .hz{color:var(--gold)}
+.hud .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5ad46a;margin-right:6px;box-shadow:0 0 8px #5ad46a;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+
+/* ============ 面板（横屏双栏） ============ */
+.panel{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:center;
+  width:min(980px,92vw);max-height:92vh;padding:26px 30px;
+  background:linear-gradient(160deg,rgba(22,38,26,.88),rgba(12,20,14,.92));
+  border:1px solid rgba(150,200,140,.25);border-radius:20px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 0 60px rgba(120,200,120,.05);
+  opacity:0;transform:translateY(22px) scale(.98)}
+.panel.in{animation:panelIn .55s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes panelIn{to{opacity:1;transform:none}}
+.panel .corner{position:absolute;width:18px;height:18px;border:2px solid var(--amber);opacity:.85}
+.corner.a{top:8px;left:8px;border-right:0;border-bottom:0}
+.corner.b{top:8px;right:8px;border-left:0;border-bottom:0}
+.corner.c{bottom:8px;left:8px;border-right:0;border-top:0}
+.corner.d{bottom:8px;right:8px;border-left:0;border-top:0}
+
+/* 左栏：直升机 + 盖章 + 星级 + 金币 */
+.left{text-align:center}
+.heli-wrap{height:120px;display:flex;align-items:center;justify-content:center;position:relative}
+.heli{font-size:84px;display:inline-block;opacity:0;transform:translateX(-320px) scale(.5) rotate(-10deg);
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+.heli.go{animation:heliIn 1.15s cubic-bezier(.18,.8,.28,1) forwards}
+@keyframes heliIn{0%{transform:translateX(-320px) scale(.5) rotate(-10deg);opacity:0}55%{opacity:1}
+  70%{transform:translateX(8px) scale(1.02) rotate(2deg)}100%{transform:none;opacity:1}}
+.heli .rotor{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:30px;letter-spacing:-2px;color:#9fb38f;opacity:0}
+.heli.go .rotor{opacity:.85;animation:spin .12s linear infinite}
+.stamp{margin:2px auto 0;width:fit-content;padding:8px 22px;border:4px double #ff5a5a;color:#ff6b6b;border-radius:10px;
+  font-size:min(30px,6.5vw);font-weight:900;letter-spacing:10px;text-indent:10px;
+  opacity:0;transform:scale(2.6) rotate(-16deg)}
+.stamp.go{animation:stampIn .45s cubic-bezier(.2,1.5,.35,1) forwards}
+@keyframes stampIn{0%{opacity:0;transform:scale(2.6) rotate(-16deg)}65%{opacity:1;transform:scale(.92) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(-7deg)}}
+.sub{font-size:12.5px;letter-spacing:5px;color:#93b18b;margin-top:10px;opacity:0}
+.sub.on{animation:fadeUp .6s ease forwards}
+@keyframes fadeUp{to{opacity:1}}
+.stars{margin:12px 0 2px;min-height:40px;font-size:min(34px,7vw);letter-spacing:10px}
+.stars span{display:inline-block;opacity:0;transform:scale(0) rotate(-120deg)}
+.stars span.on{animation:starPop .45s cubic-bezier(.2,1.7,.4,1) forwards}
+@keyframes starPop{to{opacity:1;transform:none}}
+.coin-big{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:4px}
+.coin-big .n{font-size:min(64px,13vw);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;
+  text-shadow:0 0 30px rgba(255,212,121,.45)}
+.coin-big .u{font-size:14px;color:#c9b98a}
+.brick-win{margin-top:12px;font-size:15px;opacity:0;transform:scale(.5)}
+.brick-win.go{animation:brickIn .6s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes brickIn{0%{opacity:0;transform:scale(.5) rotate(-12deg)}60%{transform:scale(1.12) rotate(4deg)}100%{opacity:1;transform:none}}
+.brick-win .bx{font-size:28px;display:inline-block;animation:goldGlow 1s ease infinite alternate}
+@keyframes goldGlow{from{filter:drop-shadow(0 0 2px var(--gold))}to{filter:drop-shadow(0 0 18px #ffe28a) brightness(1.35)}}
+.brick-win b{color:var(--gold)}
+
+/* 右栏：战果 + 军衔 */
+.inv{background:rgba(255,255,255,.05);border:1px solid rgba(140,200,140,.22);border-radius:14px;padding:14px 16px}
+.inv h4{font-size:12px;letter-spacing:4px;color:#8fb08a;display:flex;justify-content:space-between;margin-bottom:8px}
+.inv h4 .mm{letter-spacing:0}
+.inv .row{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px;padding:8px 2px;
+  border-bottom:1px dashed rgba(255,255,255,.09);opacity:0;transform:translateX(-18px)}
+.inv .row:last-child{border-bottom:0}
+.inv .row.go{animation:rowIn .4s ease forwards}
+@keyframes rowIn{to{opacity:1;transform:none}}
+.inv .tk{display:flex;gap:10px;align-items:center;min-width:0}
+.inv .tk .tag{flex:none;font-size:11px;padding:2px 8px;border-radius:5px;background:rgba(120,180,255,.16);color:#a8c6ff}
+.inv .tk .tag.c{background:rgba(255,140,140,.14);color:#ffb3b3}
+.inv .tk .tag.e{background:rgba(190,150,255,.16);color:#d3bcff}
+.inv .tk .tag.p{background:rgba(110,225,160,.14);color:#9fe8bd}
+.inv .tk .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv .amt{color:var(--gold);font-weight:700;white-space:nowrap;font-size:14px}
+.rankbar{margin-top:14px;font-size:13px;color:#a9bda3}
+.rankbar .rl{display:flex;justify-content:space-between;margin-bottom:6px}
+.rankbar .rl .cur{color:var(--gold);font-weight:700}
+.rankbar .bar{height:10px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden}
+.rankbar .bar i{display:block;height:100%;width:0;border-radius:6px;
+  background:linear-gradient(90deg,#c9760f,var(--gold));transition:width 1.2s cubic-bezier(.3,.8,.3,1)}
+.btns{margin-top:18px;display:flex;gap:10px;justify-content:center;opacity:0}
+.btns.on{animation:fadeUp .5s ease forwards}
+button.ex{border:0;background:linear-gradient(120deg,var(--amber),#c9760f);color:#fff;padding:12px 30px;border-radius:12px;
+  font-size:16px;font-weight:800;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 24px rgba(200,120,20,.35)}
+button.ex:active{transform:scale(.96)}
+button.ex.ghost{background:rgba(255,255,255,.1);box-shadow:none;font-weight:600}
+
+/* 粒子 */
+.spark{position:absolute;font-size:22px;pointer-events:none;z-index:9;animation:sparkFly 1.5s cubic-bezier(.1,.7,.4,1) forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(var(--rot))}}
+
+/* 竖屏提示 */
+#rotate{position:fixed;inset:0;background:rgba(5,8,10,.96);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;color:#a9bda3}
+#rotate .ph{font-size:60px;animation:tilt 1.6s ease infinite}
+@keyframes tilt{40%{transform:rotate(90deg)}70%{transform:rotate(90deg)}}
+@media (orientation:portrait) and (max-width:900px){#rotate{display:flex}}
+@media (orientation:portrait) and (max-width:900px){
+  .panel{grid-template-columns:1fr;gap:14px;overflow:auto;max-height:94vh;padding:18px}
+  .heli-wrap{height:80px}.heli{font-size:56px}
+}
+@media (max-height:440px){
+  .heli-wrap{height:76px}.heli{font-size:54px}.coin-big .n{font-size:44px}
+  .panel{gap:16px;padding:14px 18px}.inv .row{padding:5px 2px}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid-bg"></div>
+  <div class="scan"></div>
+  <div class="radar" id="radar"></div>
+
+  <div class="hud tl" id="hud-tl"><span class="dot"></span>DELTA LEARNING FORCE<br><span class="hz">EXTRACTION POINT · 撤离点 ALPHA</span></div>
+  <div class="hud tr" id="hud-tr">OPERATOR <span class="hz">LEARNER-04</span><br><span class="hz" id="hud-time"></span></div>
+
+  <div class="panel" id="panel">
+    <i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i>
+    <div class="left">
+      <div class="heli-wrap"><div class="heli" id="heli">🚁<span class="rotor">▬▬▬▬▬</span></div></div>
+      <div class="stamp" id="stamp">行动完成</div>
+      <div class="sub" id="sub">MISSION COMPLETE · 安 全 撤 离</div>
+      <div class="stars" id="stars"></div>
+      <div class="coin-big"><span class="n" id="coin">0</span><span class="u">哈夫币入账</span></div>
+      <div class="brick-win" id="brick"><span class="bx">🧱</span> 稀有物资：<b>曼德尔砖 ×1</b></div>
+    </div>
+    <div class="right">
+      <div class="inv">
+        <h4><span>今日战果</span><span class="mm" id="inv-sum">4/4 行动 · 46 分钟</span></h4>
+        <div id="inv-rows"></div>
+      </div>
+      <div class="rankbar">
+        <div class="rl"><span class="cur" id="rk-cur"></span><span id="rk-next"></span></div>
+        <div class="bar"><i id="rk-fill"></i></div>
+      </div>
+      <div class="btns" id="btns">
+        <button class="ex" onclick="play()">▶ 再看一遍</button>
+        <button class="ex ghost" id="snd-btn" onclick="toggleSound()">🔊 音效</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="rotate"><div class="ph">📱</div><b style="font-size:18px;letter-spacing:2px">请把平板旋转为横屏</b><span>横屏观看结算大屏更有仪式感</span></div>
+
+<script>
+// ---------- 演示数据（样例战果） ----------
+const DEMO = {
+  coins: 105, bricks: 1, stars: 3, minutes: 46,
+  tasks: [
+    {tag:['英语','e'], ttl:'KET 今日词卡（15 词）',        amt:'+15'},
+    {tag:['数学','c'], ttl:'数学复习：①大数 + ③乘法（10 题）', amt:'+15'},
+    {tag:['语文','c'], ttl:'语文复习：①自然奇观 + ②提问策略',  amt:'+15'},
+    {tag:['编程','p'], ttl:'工程学院：变量的概念与创建',       amt:'+20'},
+    {tag:['撤离','g'], ttl:'安全撤离 · 全部行动完成',         amt:'+40'},
+  ],
+  rank:'中士', rankN:5, next:'上士', nextNeed:9
+};
+const TAGC = {e:'e',c:'c',p:'p',g:'e'};
+const $ = id => document.getElementById(id);
+const timers = [];
+function T(fn, ms){ timers.push(setTimeout(fn, ms)); }
+function clearT(){ timers.forEach(clearTimeout); timers.length = 0; }
+
+function buildStatic(){
+  $('inv-rows').innerHTML = DEMO.tasks.map(t =>
+    `<div class="row"><span class="tk"><span class="tag ${t.tag[1]}">${t.tag[0]}</span><span class="ttl">${t.ttl}</span></span><span class="amt">${t.amt} 🪙</span></div>`).join('');
+  $('inv-sum').textContent = `${DEMO.tasks.length-1}/4 行动 · ${DEMO.minutes} 分钟 · 最高正确率 100%`;
+  $('rk-cur').textContent = `🎖 ${DEMO.rank}（已撤离 ${DEMO.rankN} 次 · 连续 2 天）`;
+  $('rk-next').textContent = `下一衔 ${DEMO.next}（还差 ${DEMO.nextNeed-DEMO.rankN} 次撤离）`;
+  $('stars').innerHTML = '<span>⭐</span>'.repeat(DEMO.stars);
+  $('hud-time').textContent = new Date().toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+// ---------- 简易 WebAudio 音效（直升机轰鸣/盖章/金币/砖） ----------
+let AC = null, soundOn = true;
+function ac(){ if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)(); return AC; }
+function tone(f0, f1, dur, type, vol){
+  if(!soundOn) return;
+  try{
+    const a = ac(), o = a.createOscillator(), g = a.createGain();
+    o.type = type||'sine'; o.frequency.setValueAtTime(f0, a.currentTime);
+    if(f1) o.frequency.exponentialRampToValueAtTime(f1, a.currentTime+dur);
+    g.gain.setValueAtTime(vol||.12, a.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001, a.currentTime+dur);
+    o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime+dur);
+  }catch(e){}
+}
+function noise(dur, vol){ // 直升机低频轰鸣
+  if(!soundOn) return;
+  try{
+    const a = ac(), n = a.sampleRate*dur, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i] = (Math.random()*2-1) * Math.sin(i/n*Math.PI);
+    const src = a.createBufferSource(); src.buffer = buf;
+    const f = a.createBiquadFilter(); f.type='lowpass'; f.frequency.value=180;
+    const g = a.createGain(); g.gain.value = vol||.25;
+    src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+  }catch(e){}
+}
+const sfx = {
+  heli(){ noise(1.1,.3); tone(90,70,1.0,'sawtooth',.08); },
+  stamp(){ tone(160,60,.25,'square',.22); noise(.15,.3); },
+  star(i){ tone(700+i*180,null,.12,'triangle',.1); },
+  coin(){ tone(880,1320,.5,'sine',.12); },
+  brick(){ tone(523,1046,.6,'triangle',.16); setTimeout(()=>tone(784,1568,.7,'sine',.12),160); },
+  fanfare(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,null,.35,'triangle',.12), i*110)); },
+};
+function toggleSound(){ soundOn=!soundOn; $('snd-btn').textContent = soundOn?'🔊 音效':'🔇 静音'; if(soundOn) sfx.star(0); }
+
+// ---------- 播放编排 ----------
+function play(){
+  clearT();
+  // reset
+  ['radar','panel','heli','stamp','sub','brick'].forEach(id=>{ const e=$(id); e.classList.remove('play','in','go','on'); });
+  $('coin').textContent='0'; $('rk-fill').style.width='0';
+  document.querySelectorAll('#stage .spark').forEach(s=>s.remove());
+  $('stars').querySelectorAll('span').forEach(s=>s.classList.remove('on'));
+  $('inv-rows').querySelectorAll('.row').forEach(r=>r.classList.remove('go'));
+  $('btns').classList.remove('on');
+  void $('panel').offsetWidth;
+
+  const rows = [...$('inv-rows').children];
+  const stars = [...$('stars').children];
+
+  T(()=>{ $('hud-tl').classList.add('on'); $('hud-tr').classList.add('on'); }, 100);
+  T(()=>{ $('radar').classList.add('play'); }, 200);          // 雷达
+  T(()=>{ $('panel').classList.add('in'); }, 950);
+  T(()=>{ $('heli').classList.add('go'); sfx.heli(); }, 1050); // 直升机
+  T(()=>{ $('stamp').classList.add('go'); sfx.stamp(); }, 1950);// 盖章
+  T(()=>{ $('sub').classList.add('on'); }, 2250);
+  stars.forEach((s,i)=>T(()=>{ s.classList.add('on'); sfx.star(i); }, 2500+i*170)); // 星级
+  T(()=>{                                                   // 战果行 + 金币
+    rows.forEach((r,i)=>T(()=>{ r.classList.add('go'); tone(500+i*60,null,.06,'triangle',.05); }, i*140));
+    roll($('coin'), 1100, DEMO.coins); sfx.coin();
+  }, 2500 + stars.length*170 + 100);
+  const tBrick = 2500 + stars.length*170 + 100 + rows.length*140 + 300;
+  T(()=>{ $('brick').classList.add('go'); sfx.brick(); }, tBrick);   // 曼德尔砖
+  T(()=>{                                                       // 军衔进度
+    $('rk-fill').style.width = Math.round(100*(DEMO.rankN-5)/(DEMO.nextNeed-5)) + '%';
+  }, tBrick+400);
+  T(()=>{ $('btns').classList.add('on'); sfx.fanfare(); sparkBurst(); }, tBrick+1200); // 按钮+粒子
+}
+function roll(el, ms, target){
+  const t0 = performance.now();
+  (function tick(now){
+    const p = Math.min(1,(now-t0)/ms);
+    el.textContent = Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1) requestAnimationFrame(tick);
+  })(t0);
+}
+function sparkBurst(){
+  const host = $('stage'), icons=['🪙','🧱','⭐','✨','🎖'];
+  for(let i=0;i<18;i++){
+    const s=document.createElement('span');
+    s.className='spark'; s.textContent=icons[i%icons.length];
+    s.style.left='30%'; s.style.top='42%';
+    s.style.setProperty('--dx',(Math.random()*480-140)+'px');
+    s.style.setProperty('--dy',(Math.random()*-320-40)+'px');
+    s.style.setProperty('--rot',(Math.random()*360-180)+'deg');
+    s.style.animationDelay=(Math.random()*.5)+'s';
+    host.appendChild(s);
+    setTimeout(()=>s.remove(), 2400);
+  }
+}
+buildStatic();
+// iOS 需要用户手势解锁音频：首次点击任意处解锁并从头播放
+let armed = false;
+function arm(){
+  if(armed) return; armed = true;
+  try{ ac().resume(); }catch(e){}
+  play();
+}
+document.body.addEventListener('pointerdown', arm, {once:true});
+document.body.addEventListener('touchstart', arm, {once:true});
+window.addEventListener('load', ()=>{ T(()=>{ if(!armed) play(); }, 300); });
+</script>
+</body>
+</html>

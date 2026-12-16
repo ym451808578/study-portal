@@ -1,0 +1,43 @@
+services:
+  study-portal:
+    build: ./app
+    container_name: study-portal
+    restart: unless-stopped
+    ports:
+      - "${PORTAL_PORT:-8090}:8080"
+    environment:
+      PORTAL_DATA: /data
+      KG_DATA: /kgdata
+      MODEL_CATALOG: /secrets/model_catalog.json
+      PARENT_PIN: ${PARENT_PIN:?请在同目录 .env 里设置 PARENT_PIN}
+      TZ: ${TZ:-Asia/Shanghai}
+      BACKUP_DIR: /backups
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      DEEPTUTOR_URL: ${DEEPTUTOR_URL:-http://localhost:3782}
+      KET_DAILY_NEW: ${KET_DAILY_NEW:-10}
+      LISTEN_FILL_FROM: ${LISTEN_FILL_FROM:-}
+    volumes:
+      - ./data:/data
+      - ${BACKUP_HOST_DIR:-./backups}:/backups
+      - ${CCL_DATA_DIR:?请在 .env 里设置 CCL_DATA_DIR}:/kgdata:ro
+      - ${MODEL_CATALOG_FILE:?请在 .env 里设置 MODEL_CATALOG_FILE}:/secrets/model_catalog.json:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8080/api/health',timeout=5).status==200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - portal-net
+      - kg-net
+      - ccl-net
+
+networks:
+  portal-net:
+    driver: bridge
+  kg-net:
+    external: true
+    name: ${KG_NETWORK:-cn-math-taxonomy_default}
+  ccl-net:
+    external: true
+    name: ${CCL_NETWORK:-ccl-programming_default}

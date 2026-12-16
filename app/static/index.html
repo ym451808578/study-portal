@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习干员 · 三角洲学习行动</title>
+<style>
+:root{
+  --bg:#eef1f6; --card:#ffffff; --ink:#1f2430; --sub:#767e91; --line:#e3e7f0;
+  --blue:#3d6bff; --green:#1fae6c; --amber:#e8951a; --coral:#f2565b; --purple:#7f57f0; --teal:#12a5a0;
+  --olive:#3a4a2f; --kaki:#6b7a52; --hud:#0f1622;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(120deg,#12233a 0%,#1c3a2e 100%);border-bottom:3px solid var(--amber);padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+header h1{font-size:19px;color:#fff;letter-spacing:.5px}
+header h1 .tag{color:var(--amber)}
+.streak{background:rgba(232,149,26,.18);color:#ffd479;padding:6px 12px;border-radius:8px;font-size:13.5px;border:1px solid rgba(232,149,26,.35)}
+#wallet{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wchip{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);color:#eaf0ff;padding:6px 11px;border-radius:8px;font-size:13.5px;font-weight:600;border:1px solid rgba(255,255,255,.14)}
+.wchip b{font-size:15px}
+.wrank{background:linear-gradient(120deg,var(--amber),#c9760f);color:#fff;border:0}
+nav{display:flex;gap:6px;padding:10px 16px 0;max-width:980px;margin:0 auto;flex-wrap:wrap}
+nav button{border:0;background:transparent;padding:10px 14px;font-size:15px;color:var(--sub);border-radius:12px 12px 0 0;cursor:pointer}
+nav button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 -1px 0 var(--line) inset}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.dash .num{border-radius:var(--radius);padding:18px 16px;color:#fff;position:relative;overflow:hidden}
+.dash .num .v{font-size:34px;font-weight:700;line-height:1.1}
+.dash .num .l{font-size:13px;opacity:.92;margin-top:4px}
+.dash .num .s{font-size:12px;opacity:.8;margin-top:2px}
+.n-blue{background:linear-gradient(135deg,#5b8cff,#3f6ef0)}
+.n-green{background:linear-gradient(135deg,#3ecf85,#1fae6c)}
+.n-amber{background:linear-gradient(135deg,#ffb64d,#f39c12)}
+.n-purple{background:linear-gradient(135deg,#a184ff,#7f5ff5)}
+.menus{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.menu{border-radius:var(--radius);padding:18px;color:#fff;cursor:pointer;border:0;text-align:left;transition:transform .15s}
+.menu:hover{transform:translateY(-2px)}
+.menu .t{font-size:17px;font-weight:600}
+.menu .d{font-size:12.5px;opacity:.92;margin-top:4px}
+.menu .big{float:right;font-size:30px;opacity:.85}
+.m-math{background:linear-gradient(135deg,#5b8cff,#274bcc)}
+.m-chinese{background:linear-gradient(135deg,#ff8585,#e85555)}
+.m-english{background:linear-gradient(135deg,#a184ff,#6f47e8)}
+.m-listen{background:linear-gradient(135deg,#18b3a6,#0e8f96)}
+.m-prog{background:linear-gradient(135deg,#3ecf85,#199e5d)}
+.m-anim{background:linear-gradient(135deg,#f5a623,#e07f0e)}
+.mastery-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mb{background:#f8f9fd;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mb .bar{height:8px;background:#edf0f7;border-radius:4px;margin-top:6px;overflow:hidden}
+.mb .bar i{display:block;height:100%;border-radius:4px}
+.task{display:flex;align-items:center;gap:12px}
+.task .subj{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex:none}
+.s-math{background:var(--blue)}.s-chinese{background:var(--coral)}.s-english{background:var(--purple)}.s-programming{background:var(--green)}.s-review{background:var(--amber)}
+.task h3{font-size:16px;margin-bottom:2px}
+.task p{font-size:13px;color:var(--sub)}
+.task .act{margin-left:auto;display:flex;gap:8px;flex:none}
+button.btn{border:0;background:var(--blue);color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;cursor:pointer}
+button.btn.ghost{background:#eef2ff;color:var(--blue)}
+button.btn.green{background:var(--green)}
+button.btn.amber{background:var(--amber)}
+button.btn:disabled{background:#d8dce6;color:#9aa1b2;cursor:default}
+.done-tag{color:var(--green);font-size:14px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,input[type=text]{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+.q-title{font-size:17px;margin-bottom:8px}
+.q-name{font-size:12px;color:var(--sub);background:#f0f2f8;padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:10px}
+.q-item{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.ok{border-color:var(--green);background:#f0fbf5}
+.bad{border-color:var(--coral);background:#fff4f4}
+.exp{font-size:13px;color:var(--sub);margin-top:6px}
+.gap{background:#fff8ec;border:1px solid #ffe2b0;border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-size:16px;cursor:pointer;min-width:64px;text-align:center;user-select:none}
+.opt.sel{border-color:var(--blue);background:#eef2ff;color:var(--blue);font-weight:600}
+.locked .opt{cursor:default;opacity:.75}
+.chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:#eef2f8;color:var(--sub);cursor:pointer;margin:2px 4px 2px 0;border:1px solid transparent}
+.chip:hover{border-color:var(--blue)}
+.chip.ok{background:#e5f8ee;color:var(--green)}
+.opt.tf{min-width:90px}
+.hidden{display:none}
+.bar{height:8px;background:#edf0f7;border-radius:4px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--green)}
+h2{font-size:17px;margin-bottom:10px}
+.muted{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.prog .lvl{font-size:12px;color:#fff;background:var(--green);border-radius:6px;padding:2px 8px}
+.prog ul{margin:8px 0 8px 18px;font-size:13px;color:var(--sub)}
+.badge{font-size:12px;padding:3px 8px;border-radius:999px;background:#eef2f8;color:var(--sub)}
+.badge.v{background:#e5f8ee;color:var(--green)}.badge.s{background:#fff4e0;color:#b06c00}
+#anim-stage{background:#171b26;border-radius:var(--radius);padding:22px;min-height:300px;color:#fff;position:relative;overflow:hidden}
+#anim-stage .atitle{font-size:15px;opacity:.7;margin-bottom:10px}
+#anim-stage .atext{font-size:20px;line-height:1.7;min-height:66px;transition:opacity .15s}
+#anim-stage .aformula{font-size:30px;font-weight:700;margin-top:14px;font-family:ui-monospace,monospace;color:#ffd479;opacity:0;transition:opacity .5s}
+#anim-stage .aformula.show{opacity:1}
+.abars{margin-top:18px}
+.abar{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:15px}
+.abar .lab{width:64px;text-align:right;flex:none}
+.abar .tr{flex:1;height:26px;background:rgba(255,255,255,.08);border-radius:8px;position:relative;overflow:hidden}
+.abar .fill{height:100%;border-radius:8px;width:0;transition:width .8s ease}
+.abar .val{width:72px;flex:none;opacity:.85}
+.f-blue{background:#5b8cff}.f-coral{background:#ff6b6b}.f-green{background:#3ecf85}.f-amber{background:#ffb64d}.f-purple{background:#a184ff}
+.astep-dots{display:flex;gap:6px;margin-top:16px}
+.adot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
+.adot.on{background:#ffd479}
+.anim-ctrl{display:flex;gap:8px;margin-top:12px}
+.confetti{position:absolute;font-size:22px;animation:pop 1.2s forwards}
+@keyframes pop{0%{transform:translateY(20px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-60px) scale(1.2);opacity:0}}
+/* 三角洲 · 战利品提示与撤离 */
+#loot-toast{position:fixed;right:18px;bottom:22px;z-index:120;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+.loot{background:linear-gradient(120deg,#1c2a1a,#2c3d24);color:#fff;border:1px solid var(--amber);border-radius:10px;padding:10px 16px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:lootin .35s ease, lootout .4s ease 2.6s forwards}
+.loot .c{color:#ffd479;font-weight:700}
+@keyframes lootin{0%{transform:translateX(40px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes lootout{100%{transform:translateY(12px);opacity:0}}
+#exit-modal{position:fixed;inset:0;background:rgba(10,15,10,.92);z-index:200;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+#exit-modal .box{padding:40px 44px;border:2px solid var(--amber);border-radius:18px;background:linear-gradient(160deg,#16281a,#101a12);max-width:420px}
+#exit-modal .big{font-size:52px}
+#exit-modal h2{color:#ffd479;font-size:26px;margin:10px 0 6px;letter-spacing:2px}
+#exit-modal .lootline{font-size:18px;margin:12px 0;color:#eaf0ff}
+#exit-modal .rank{font-size:14px;color:#9fb38f}
+/* 三角洲 · 撤离结算过场动画（独立版） */
+#exfil{position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 40%,#16281d 0%,#0a120c 70%,#05080a 100%);
+  display:flex;align-items:center;justify-content:center;color:#eaf0ff;overflow:hidden;font-family:inherit}
+#exfil .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(90,140,90,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(90,140,90,.08) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 75%)}
+#exfil .radar{position:absolute;width:560px;height:560px;border-radius:50%;border:1px solid rgba(120,200,120,.18);opacity:0;animation:radarOut 1.1s ease forwards}
+#exfil .radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(120,220,120,.35),transparent 25%);animation:spin 1.1s linear 1}
+@keyframes radarOut{0%{opacity:0;transform:scale(.2)}40%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#exfil .panel{position:relative;width:min(440px,92vw);text-align:center;opacity:0;transform:translateY(18px);animation:panelIn .5s ease .9s forwards}
+@keyframes panelIn{to{opacity:1;transform:none}}
+#exfil .heli{font-size:72px;display:inline-block;transform:translateX(-260px) scale(.6);opacity:0;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+#exfil .heli.go{animation:heliIn 1.1s cubic-bezier(.2,.8,.3,1) .7s forwards}
+@keyframes heliIn{0%{transform:translateX(-260px) scale(.6) rotate(-8deg);opacity:0}60%{opacity:1}100%{transform:translateX(0) scale(1) rotate(0);opacity:1}}
+#exfil .heli .rotor{font-size:26px;display:block;margin-top:-14px;opacity:.7;transform-origin:center;animation:spin .12s linear infinite}
+#exfil .stamp{position:relative;margin:6px auto 2px;width:fit-content;padding:6px 18px;border:3px solid #ff5a5a;color:#ff6b6b;border-radius:8px;font-size:22px;font-weight:800;letter-spacing:6px;opacity:0;transform:scale(2.4) rotate(-14deg)}
+#exfil .stamp.go{animation:stampIn .45s cubic-bezier(.2,1.4,.4,1) 1.9s forwards}
+@keyframes stampIn{0%{opacity:0;transform:scale(2.4) rotate(-14deg)}70%{opacity:1;transform:scale(.9) rotate(-6deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+#exfil .sub{font-size:13px;letter-spacing:4px;color:#9fb38f;margin-top:6px;opacity:0;animation:fadeUp .5s ease 2.2s forwards}
+#exfil .stars{margin:10px 0 4px;font-size:26px;letter-spacing:6px;min-height:32px}
+#exfil .stars span{opacity:0;display:inline-block;transform:scale(0)}
+#exfil .stars span.on{animation:starPop .4s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes starPop{to{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#exfil .inv{background:rgba(255,255,255,.04);border:1px solid rgba(120,180,120,.22);border-radius:12px;padding:12px 14px;margin:14px 0;text-align:left}
+#exfil .inv h4{font-size:12px;letter-spacing:3px;color:#8fb08a;margin:0 0 8px;display:flex;justify-content:space-between}
+#exfil .inv .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.08);opacity:0;transform:translateX(-16px)}
+#exfil .inv .row:last-child{border-bottom:0}
+#exfil .inv .row.go{animation:rowIn .35s ease forwards}
+#exfil .inv .row .tk{display:flex;gap:8px;align-items:center;min-width:0}
+#exfil .inv .row .tk b{font-size:15px}
+#exfil .inv .row .amt{color:#ffd479;font-weight:700;white-space:nowrap}
+@keyframes rowIn{to{opacity:1;transform:none}}
+#exfil .coin-big{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0}
+#exfil .coin-big .n{font-size:46px;font-weight:800;color:#ffd479;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(255,212,121,.4)}
+#exfil .coin-big .u{font-size:14px;color:#c9b98a}
+#exfil .brick-win{margin:10px 0;font-size:16px;color:#eaf0ff;opacity:0;transform:scale(.6)}
+#exfil .brick-win.go{animation:brickIn .6s cubic-bezier(.2,1.5,.4,1) forwards}
+#exfil .brick-win .bx{display:inline-block;font-size:26px;animation:goldGlow 1s ease infinite alternate}
+@keyframes brickIn{0%{opacity:0;transform:scale(.6) rotate(-10deg)}60%{transform:scale(1.15) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes goldGlow{from{filter:drop-shadow(0 0 2px #ffd479)}to{filter:drop-shadow(0 0 16px #ffdd77) brightness(1.3)}}
+#exfil .rankbar{margin:14px auto 4px;max-width:320px;text-align:left;font-size:12px;color:#a9bda3}
+#exfil .rankbar .bar{height:9px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-top:5px}
+#exfil .rankbar .bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#c9760f,#ffd479);transition:width 1.1s ease .3s}
+#exfil .rankbar .rl{display:flex;justify-content:space-between}
+#exfil .btn-row{margin-top:18px;opacity:0;animation:fadeUp .5s ease 2.6s forwards}
+#exfil button.ex{border:0;background:linear-gradient(120deg,var(--amber),#c9760f);color:#fff;padding:11px 26px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:1px}
+#exfil .spark{position:absolute;font-size:20px;pointer-events:none;animation:sparkFly 1.4s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+#exfil .preview-tag{position:absolute;top:14px;right:16px;font-size:11px;letter-spacing:2px;color:#8fb08a;border:1px solid rgba(140,180,140,.3);padding:3px 9px;border-radius:6px}
+
+
+/* ===== 平板横屏两栏（iPad 横放 1024~1366 宽；竖屏/手机仍单栏） ===== */
+.home-grid{display:block}
+@media (min-width:1000px) and (orientation:landscape){
+  nav,main{max-width:1320px}
+  main{padding:16px 22px}
+  .home-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:16px;align-items:start}
+  .col-side{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;padding-right:2px}
+  .col-side .menus{grid-template-columns:repeat(2,1fr);gap:10px}
+  .col-side .menu{padding:14px}
+  .col-side .menu .t{font-size:16px}
+  .col-side .mastery-bars{grid-template-columns:1fr}
+  #loot-card .row{flex-wrap:wrap}
+  #loot-card #loot-sub{flex-basis:100%;order:3;margin-top:4px}
+  #loot-line{flex-wrap:wrap;row-gap:4px}
+  .dash .num{padding:16px 14px}
+  .dash .num .v{font-size:32px}
+  .task{padding:14px 16px}
+  .task h3{font-size:17px}
+  #v-vocab .grid,#v-prog .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  #v-listen,#v-quiz,#v-anim{max-width:1040px;margin:0 auto}
+  #v-parent #parent-body{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+  #v-parent #parent-body > #summary,#v-parent #parent-body > #learn-panel{grid-column:1 / -1}
+}
+/* 触控设备：按钮与选项更好点（≥44px 点按区） */
+@media (pointer:coarse){
+  button.btn{min-height:44px;padding:10px 16px;font-size:15px}
+  nav button{padding:12px 16px;font-size:16px}
+  .opt{min-height:46px}
+  input[type=text],input[type=password],select{min-height:44px;font-size:16px}
+}
+.srs{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:var(--sub)}
+.srs i{width:9px;height:9px;border-radius:50%;background:#dfe4ee;display:inline-block}
+.srs i.on{background:var(--green)}
+.srs .due{color:var(--coral);font-weight:600}
+@media (max-width:640px){.dash{grid-template-columns:repeat(2,1fr)}.menus{grid-template-columns:repeat(2,1fr)}.task .act{flex-direction:column}header h1{font-size:16px}}
+.kopt{display:block;width:100%;text-align:left;font-size:18px;padding:14px 18px;margin:10px 0;border-radius:14px;
+  background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.12);cursor:pointer;min-height:52px}
+.kopt.ok{border-color:#4ade80;background:rgba(74,222,128,.18)} .kopt.bad{border-color:#f87171;background:rgba(248,113,113,.18)}
+.kword{font-size:44px;font-weight:800;letter-spacing:1px;text-align:center;margin-top:8px}
+.kipa{text-align:center;opacity:.7;font-size:17px;margin:4px 0 14px}
+.kspk{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;vertical-align:middle}
+.kex{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:18px;line-height:1.6}
+.kex mark{background:#facc15;color:#111;border-radius:4px;padding:0 3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 学习干员 · <span class="tag">三角洲学习行动</span></h1>
+  <span class="muted" id="today-label" style="color:#9fb0c8"></span>
+  <span class="streak" id="streak">🔥 连续撤离 0 天</span>
+  <div id="wallet">
+    <span class="wchip" title="完成行动任务拾取的战利品">🪙 <b id="w-coins">0</b> 哈夫币</span>
+    <span class="wchip" title="高难度战果掉落的稀有物资，可在特勤处兑换奖励">🧱 <b id="w-bricks">0</b> 曼德尔砖</span>
+    <span class="wchip wrank" id="w-rank" title="累计成功撤离次数晋升军衔">🎖 新兵 · 列兵</span>
+  </div>
+</header>
+<nav>
+  <button data-v="today" class="on">🏕 指挥部</button>
+  <button data-v="vocab">🎒 军械库·单词</button>
+  <button data-v="listen">📡 情报站·听力</button>
+  <button data-v="quiz">🎯 靶场·练习</button>
+  <button data-v="anim">🗺 战术沙盘</button>
+  <button data-v="prog">🤖 工程学院</button>
+  <button data-v="parent">🎖 特勤处</button>
+</nav>
+<main>
+  <!-- 主页 = 大屏 + 今日任务 -->
+  <section id="v-today">
+   <div class="home-grid">
+   <div class="col-main">
+    <div class="dash">
+      <div class="num n-blue"><div class="v" id="d-done">-</div><div class="l">今日行动</div><div class="s" id="d-done-s"></div></div>
+      <div class="num n-amber"><div class="v" id="d-mins">-</div><div class="l">本周作战时长(分)</div><div class="s" id="d-streak"></div></div>
+      <div class="num n-purple"><div class="v" id="d-ket">-</div><div class="l">已获取补给词</div><div class="s" id="d-ket-s"></div></div>
+      <div class="num n-green"><div class="v" id="d-wrong">-</div><div class="l">今日到期错题</div><div class="s" id="d-prog"></div></div>
+    </div>
+    <div class="card"><div class="row"><b id="progress-label"></b><div class="bar" style="flex:1"><i id="progress-bar" style="width:0"></i></div></div></div>
+    <div id="task-list"></div>
+   </div>
+   <aside class="col-side">
+    <div class="card" id="loot-card" style="background:linear-gradient(135deg,#16281a,#22381f);color:#fff;border:1px solid var(--olive)">
+      <div class="row"><b style="font-size:16px">🧱 战利品仓库</b>
+        <span class="muted" style="color:#b9c7ad" id="loot-sub">全清任务 = 安全撤离；综合正确率 ≥85%（≥10 题）或连续撤离 3 天掉落曼德尔砖，每周最多 3 块</span>
+        <button class="btn ghost" style="margin-left:auto;background:rgba(255,255,255,.12);color:#eaf0ff" onclick="extractionScreen(null,true)">🎬 预览结算</button>
+        <button class="btn amber" onclick="openShop()">破译曼德尔砖 · 兑奖</button></div>
+      <div class="row" style="margin-top:8px;font-size:14px" id="loot-line"></div>
+    </div>
+    <div class="menus">
+      <button class="menu m-math" onclick="menuQuiz('math')"><span class="big">🔵</span><div class="t">数学战区</div><div class="d" id="menu-math">期末复习 · 侦察突击</div></button>
+      <button class="menu m-chinese" onclick="menuQuiz('chinese')"><span class="big">🔴</span><div class="t">语文战区</div><div class="d" id="menu-chinese">期末复习 · 情报破译</div></button>
+      <button class="menu m-english" onclick="goTab('vocab')"><span class="big">🟣</span><div class="t">军械库 · 补给词</div><div class="d" id="menu-ket">KET 背单词 + 听写</div></button>
+      <button class="menu m-listen" onclick="goTab('listen')"><span class="big">📡</span><div class="t">情报站 · 听力</div><div class="d">KET 真实情报风格 · 可切慢速</div></button>
+      <button class="menu m-anim" onclick="goTab('anim')"><span class="big">🗺</span><div class="t">战术沙盘</div><div class="d">疑难应用题 · 动画推演</div></button>
+      <button class="menu m-prog" onclick="goTab('prog')"><span class="big">🤖</span><div class="t">工程学院</div><div class="d" id="menu-prog">Scratch 干员特训 · 学知识玩作品</div></button>
+    </div>
+    <div class="card"><h2>各战区掌控度</h2><div class="mastery-bars" id="d-mastery"></div></div>
+   </aside>
+   </div>
+  </section>
+
+  <!-- KET 背词（百词斩式） -->
+  <section id="v-vocab" class="hidden">
+    <div class="card">
+      <div class="row"><h2 style="margin:0">🎒 今日补给词</h2>
+        <span class="muted" id="ket-progress"></span>
+        <button class="btn green" style="margin-left:auto" id="ket-start-btn" onclick="ketStart()">开始背词 ▶</button></div>
+      <div class="row" style="margin-top:10px;gap:14px;flex-wrap:wrap" id="ket-plan"></div>
+      <p class="muted" style="margin:8px 0 0">听发音 → 选中文意思 → 看例句。认错的词本轮最后再刷一遍，明天还会回来；今天背的词和记错的词就是今晚听写的题目。</p>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,#fff7ed,#ffedd5)">
+      <div class="row"><h2 style="margin:0">🎧 弹药校准 · 听写</h2>
+        <span class="muted" id="dict-stats">加载中…</span>
+        <button class="btn" style="margin-left:auto" id="dict-start-btn" onclick="startDict()">开始听写</button></div>
+      <p class="muted" style="margin:8px 0 0" id="dict-src">题目来自：今天背过的单词 + 以前拼错还没消灭的词。听音拼词，重播最多 3 次。</p>
+    </div>
+    <div class="card" id="ket-learned"></div>
+  </section>
+
+  <!-- 背词全屏 -->
+  <div id="ket-stage" class="hidden" style="position:fixed;inset:0;background:linear-gradient(160deg,#1e2433,#141826);z-index:98;overflow:auto">
+    <div style="max-width:560px;margin:5vh auto;padding:0 18px;color:#fff">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span style="font-size:14px;opacity:.75" id="ket-idx"></span>
+        <button class="btn" style="background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.6);font-weight:700;min-height:44px;padding:0 18px" onclick="ketQuit()">✕ 退出</button>
+      </div>
+      <div style="height:6px;background:rgba(255,255,255,.12);border-radius:3px;margin:10px 0 20px"><div id="ket-bar" style="height:6px;border-radius:3px;background:#4ade80;width:0"></div></div>
+      <div id="ket-body"></div>
+    </div>
+  </div>
+
+  <!-- 听写全屏 -->
+  <div id="dict-stage" class="hidden" style="position:fixed;inset:0;background:rgba(20,24,40,.96);z-index:99;overflow:auto">
+    <div style="max-width:520px;margin:8vh auto;padding:0 18px;color:#fff">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span style="font-size:15px;opacity:.75" id="dict-idx">1 / 10</span>
+        <button class="btn" style="background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.6);font-weight:700;min-height:44px;padding:0 18px" onclick="dictQuit()">✕ 退出</button>
+      </div>
+      <div id="dict-body" style="margin-top:26px;text-align:center"></div>
+    </div>
+  </div>
+
+  <!-- 听力舱 -->
+  <section id="v-listen" class="hidden">
+    <div class="card">
+      <h2>📡 情报站 · KET 听力</h2>
+      <p class="muted">先收听情报录音（可切换慢速），再答题。正确率到 60% 就算今日情报任务完成（自动拾取战利品）。</p>
+    </div>
+    <div id="listen-list"></div>
+    <div id="listen-player"></div>
+  </section>
+
+  <!-- 练习场 -->
+  <section id="v-quiz" class="hidden">
+    <div class="card" id="quiz-setup">
+      <h2>🎯 靶场 · 火力侦察</h2>
+      <div class="row">
+        <select id="quiz-subject">
+          <option value="math">数学</option>
+          <option value="chinese">语文</option>
+          <option value="english">英语</option>
+          <option value="programming">图形化编程</option>
+        </select>
+        <select id="quiz-limit"><option>6</option><option selected>10</option><option>15</option></select>
+        <button class="btn" onclick="startQuiz()">开始</button>
+        <button class="btn ghost" onclick="startWrongQuiz()">清剿遗留错题</button>
+      </div>
+    </div>
+    <div class="card hidden" id="quiz-box"></div>
+    <div class="card hidden" id="quiz-result"></div>
+  </section>
+
+  <!-- 动画讲题 -->
+  <section id="v-anim" class="hidden">
+    <div class="card">
+      <h2>🗺 战术沙盘 · 动画讲题</h2>
+      <p class="muted">不会的题、做错的题，让动画老师画图给你讲。点下方错题直接播，或自己输一题。</p>
+      <div class="row" style="margin-top:10px">
+        <input type="text" id="anim-q" placeholder="把题目打在这里，例如：小明有 12 颗糖，小红比小明少 4 颗，两人一共有多少颗？" style="flex:1;min-width:260px">
+        <input type="text" id="anim-a" placeholder="答案（选填）" style="width:110px">
+        <button class="btn amber" id="anim-gen" onclick="animAsk()">生成动画讲解</button>
+      </div>
+      <div id="anim-quick" style="margin-top:10px"></div>
+    </div>
+    <div class="card hidden" id="anim-card">
+      <div id="anim-stage">
+        <div class="atitle" id="anim-title"></div>
+        <div class="atext" id="anim-text"></div>
+        <div class="abars" id="anim-bars"></div>
+        <div class="aformula" id="anim-formula"></div>
+        <div class="astep-dots" id="anim-dots"></div>
+      </div>
+      <div class="anim-ctrl">
+        <button class="btn ghost" onclick="animPrev()">⬅ 上一步</button>
+        <button class="btn" id="anim-next" onclick="animNext()">下一步 ➡</button>
+        <button class="btn ghost" onclick="animReplay()">↻ 重新播放</button>
+      </div>
+      <p class="muted" id="anim-qline" style="margin-top:8px"></p>
+    </div>
+  </section>
+
+  <!-- 编程岛 -->
+  <section id="v-prog" class="hidden">
+    <div id="prog-map">
+      <div class="card" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5)">
+        <div class="row"><h2 style="margin:0">🤖 工程学院 · Scratch 干员特训</h2>
+          <span class="muted" id="ccl-progress">加载中…</span></div>
+        <p class="muted" style="margin:8px 0 0">干员还在学习期：一关一个知识点，看懂→动手做→点「学会了」。想好点子再当创作课做作品，不用赶考试。</p>
+        <div class="row" style="margin-top:10px">
+          <a class="btn" style="text-decoration:none" href="https://turbowarp.org/editor" target="_blank">打开编程工作台（TurboWarp）</a>
+        </div>
+      </div>
+      <div class="grid" id="ccl-list"></div>
+      <details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">🎨 作品创作课（想做复杂的才点开，做完可上传给爸妈）<span class="muted" style="font-weight:400;font-size:13px" id="prog-summary"></span></summary>
+        <div class="grid" id="prog-list" style="margin-top:10px"></div>
+      </details>
+    </div>
+    <div id="prog-detail" class="hidden"></div>
+  </section>
+
+  <!-- 家长 -->
+  <section id="v-parent" class="hidden">
+    <div class="card" id="pin-card">
+      <h2>🎖 特勤处 · 学习干员作战周报</h2>
+      <div class="row"><input type="password" id="pin" placeholder="家长 PIN" inputmode="numeric" maxlength="8">
+      <button class="btn" onclick="unlock()">进入</button></div>
+    </div>
+    <div id="parent-body" class="hidden">
+      <div class="card" id="summary"></div>
+      <div class="card" id="learn-panel"></div>
+      <div class="card">
+        <h2>🧱 曼德尔砖奖励清单 <span class="muted" style="font-size:12px;font-weight:400">上架学习干员可用曼德尔砖破译兑换的奖励</span></h2>
+        <div id="reward-list"></div>
+        <div class="row" style="margin-top:8px">
+          <input type="text" id="reward-cost" placeholder="砖数" style="width:70px" value="1" inputmode="numeric">
+          <select id="reward-wl"><option value="0">不限次</option><option value="1">每周限 1 次</option></select>
+          <input type="text" id="reward-text" placeholder="奖励内容，如：周末半日游 / 点一道晚饭菜" style="flex:1;min-width:200px">
+          <button class="btn green" onclick="addReward()">上架</button>
+        </div>
+      </div>
+      <div class="card"><h2>🎁 待兑现 <span class="muted" style="font-size:12px;font-weight:400">学习干员破译的奖励，兑现后点一下，说话算数</span></h2><div id="redeem-list"></div></div>
+      <div class="card"><h2>遗留错题 <span class="muted" style="font-size:12px;font-weight:400">错后第 1 / 3 / 7 天各回访一次，三关全对即清剿；再错从头开始</span></h2><div id="wrong-list"></div></div>
+      <div class="card"><h2>💾 数据备份 <span class="muted" style="font-size:12px;font-weight:400">每天自动备份一次，保留 14 天</span></h2>
+        <div class="row"><button class="btn ghost" onclick="backupNow()">立即备份</button><span class="muted" id="backup-info"></span></div>
+        <div id="backup-list" class="muted" style="margin-top:6px;font-size:13px"></div></div>
+      <div class="card"><h2>编程作品 <span class="muted" style="font-size:12px;font-weight:400">学习期自愿创作，上传后家长点点要点即可</span></h2><div id="verify-list"></div></div>
+      <div class="card">
+        <h2>DeepTutor AI 老师</h2>
+        <div class="row"><a class="btn" style="text-decoration:none" href="http://localhost:3782" target="_blank">打开 DeepTutor（家长登录）</a>
+        <span class="muted">账号信息请按你的 DeepTutor 配置填写</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUBJ = {math:'数学', chinese:'语文', english:'英语', programming:'编程', review:'复习'};
+const SUBJ_COLOR = {math:'var(--blue)', chinese:'var(--coral)', english:'var(--purple)', programming:'var(--green)'};
+let quizState = null, parentPin = '';
+
+async function j(url, opt){
+  const r = await fetch(url, opt);
+  if(!r.ok){ let d; try{ d = (await r.json()).detail }catch(e){ d = r.status } throw new Error(d); }
+  return r.json();
+}
+
+// ---------- tabs ----------
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => activateTab(b.dataset.v));
+function activateTab(v){
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on', x.dataset.v===v));
+  ['today','vocab','listen','quiz','anim','prog','parent'].forEach(x =>
+    document.getElementById('v-'+x).classList.toggle('hidden', x!==v));
+  if(v==='today') loadHome();
+  if(v==='vocab'){ loadVocab(); loadDictStats(); }
+  if(v==='listen') loadListen();
+  if(v==='prog') loadProg();
+  if(v==='anim') animQuickList();
+}
+function goTab(v){ activateTab(v); }
+
+// ---------- home (大屏) ----------
+function renderWallet(af){
+  if(!af) return;
+  window.AF = af;
+  document.getElementById('w-coins').textContent = af.coins;
+  document.getElementById('w-bricks').textContent = af.bricks;
+  document.getElementById('w-rank').innerHTML = '🎖 ' + esc(af.rank);
+  document.getElementById('streak').textContent = '🚁 连续撤离 ' + (af.exit_streak||0) + ' 天 · 累计 ' + (af.extractions||0) + ' 次';
+  const bricksLine = af.bricks>0 ? `🧱 有 <b style="color:#ffd479">${af.bricks}</b> 块曼德尔砖可破译！` : (af.brick ? `🧱 本周曼德尔砖 ${af.brick.week}/${af.brick.cap}` + (af.brick.week>=af.brick.cap ? '（已满额）' : (af.brick.acc!=null ? ` · 今日综合 ${af.brick.acc}%（${af.brick.items} 题）` : '')) : '精英战果可掉落曼德尔砖');
+  document.getElementById('loot-line').innerHTML =
+    `🪙 <b style="color:#ffd479">${af.coins}</b> 哈夫币 · 🚁 成功撤离 <b>${af.extractions}</b> 次 · ${bricksLine}` +
+    (af.next_rank? `<span style="margin-left:auto;opacity:.75">距晋升「${esc(af.next_rank.name)}」还差 ${af.next_rank.need-af.extractions} 次撤离</span>`:'');
+}
+async function loadHome(){
+  const d = await j('/api/dashboard');
+  renderWallet(d.af);
+  document.getElementById('today-label').textContent = d.day;
+  document.getElementById('d-done').textContent = `${d.today.done}/${d.today.total}`;
+  document.getElementById('d-done-s').textContent = `战果清点 ${d.today.pct}%`;
+  document.getElementById('d-mins').textContent = d.week_minutes;
+  document.getElementById('d-streak').textContent = `连续打卡 ${d.streak} 天`;
+  if(d.ket){
+    document.getElementById('d-ket').textContent = d.ket.words_learned;
+    document.getElementById('d-ket-s').textContent = `KET 词表共 ${d.ket.total_words} 词`;
+  }
+  document.getElementById('d-wrong').textContent = d.wrong_due ?? d.wrong_open;
+  document.getElementById('d-prog').textContent = `错题本在册 ${d.wrong_open} 题 · 第 1/3/7 天回访`;
+  if(d.review_week){
+    document.getElementById('menu-math').textContent = `第${d.review_week}周：${d.review_math}`;
+    document.getElementById('menu-chinese').textContent = `第${d.review_week}周：${d.review_chinese}`;
+  }
+  document.getElementById('menu-ket').textContent = `每天 ${d.ket_unit_size||10} 个新词 · 发音 + 例句 + 遗忘复习`;
+  const ms = Object.entries(d.mastery||{});
+  document.getElementById('d-mastery').innerHTML = ms.length ? ms.map(([s,m])=>`
+    <div class="mb"><div class="row" style="justify-content:space-between">
+      <span>${esc(SUBJ[s]||s)}</span><b>${m.avg}%</b></div>
+      <div class="bar"><i style="width:${m.avg}%;background:${SUBJ_COLOR[s]||'var(--blue)'}"></i></div>
+      <span class="muted">${m.n} 个据点已侦察${d.last_acc[s]!=null?' · 上次正确率 '+d.last_acc[s]+'%':''}</span></div>`).join('')
+    : '<p class="muted">还没有侦察过任何据点，点上方战区菜单开始第一次火力侦察吧。</p>';
+  const t = await j('/api/today');
+  window.REVIEW_WEEK = t.review_week || 0;
+  const done = t.tasks.filter(x=>x.done).length;
+  document.getElementById('progress-label').textContent = `今日行动完成 ${done} / ${t.tasks.length} —— 每项做完交卷自动结算，全清即可安全撤离`;
+  document.getElementById('progress-bar').style.width = t.tasks.length ? (100*done/t.tasks.length)+'%' : 0;
+  document.getElementById('task-list').innerHTML = t.tasks.map(x => `
+    <div class="card task">
+      <div class="subj s-${esc(x.subject)}">${esc(SUBJ[x.subject]||x.subject)}</div>
+      <div><h3>${esc(x.title)}</h3><p>${esc(x.reason)} · 约 ${x.minutes} 分钟${x.done ? '' : ' · <span style="color:var(--amber)">交卷后自动结算战利品</span>'}</p></div>
+      <div class="act">
+        ${x.done ? '<span class="done-tag">✓ 已撤离</span>' : `
+          ${x.type==='code' ? '<button class="btn ghost" onclick="goTab(\'prog\')">去做题</button>' : ''}
+          ${x.type==='ccl' ? '<button class="btn ghost" onclick="goTab(\'prog\')">去特训</button>' : ''}
+          ${x.type==='diagnose' ? `<button class="btn ghost" onclick="quickQuiz('${esc(x.subject)}', ${(x.subject==='math'||x.subject==='chinese') && t.review_week ? t.review_week : 0}, ${+((x.title.match(/（(\d+) 题）/)||[])[1]||0)})">出击</button>` : ''}
+          ${x.type==='vocab' ? '<button class="btn ghost" onclick="goTab(\'vocab\')">去背词</button>' : ''}
+          ${x.type==='dict' ? '<button class="btn ghost" onclick="goTab(\'vocab\');startDict()">去校准</button>' : ''}
+          ${x.type==='listening' ? '<button class="btn ghost" onclick="goTab(\'listen\')">接收情报</button>' : ''}
+          ${x.type==='review' ? '<button class="btn ghost" onclick="startWrongQuiz()">开始清剿</button>' : ''}
+          <button class="btn ghost" style="font-size:12px;padding:6px 10px" title="纸面完成等情况，家长输入 PIN 代确认" onclick="parentConfirm(${x.id}, ${x.minutes})">家长确认</button>`}
+      </div>
+    </div>`).join('') || '<div class="card">今天还没有行动指令，明天再来吧。</div>';
+}
+// 交卷/入库后统一结算：战利品提示 + 安全撤离动画（ev 来自后端 task 字段）
+function showSettle(ev){
+  if(!ev) return;
+  if(ev.loot && ev.loot.coins) lootToast(`🪙 +${ev.loot.coins} 哈夫币`, ev.loot.bricks? `🧱 曼德尔砖 +${ev.loot.bricks}`:'行动任务已完成');
+  if(ev.extraction) setTimeout(()=>extractionScreen(ev.extraction), 900);
+  loadHome();
+}
+async function parentConfirm(id, mins){
+  const pin = parentPin || prompt('家长 PIN（纸面完成等情况由家长代确认）');
+  if(!pin) return;
+  try{
+    const r = await j(`/api/tasks/${id}/done`, {method:'POST',
+      headers:{'Content-Type':'application/json','X-Parent-Pin':pin}, body:JSON.stringify({minutes:mins})});
+    parentPin = pin;
+    showSettle({loot:r.loot, extraction:r.extraction});
+  }catch(e){ alert(e.message); }
+}
+
+// ---------- 三角洲 · 战利品提示 / 安全撤离 / 特勤处兑奖 ----------
+function lootToast(main, sub){
+  let box = document.getElementById('loot-toast');
+  if(!box){ box = document.createElement('div'); box.id='loot-toast'; document.body.appendChild(box); }
+  const el = document.createElement('div');
+  el.className = 'loot';
+  el.innerHTML = `<span class="c">${esc(main)}</span>${sub? ' · '+esc(sub):''}`;
+  box.appendChild(el);
+  setTimeout(()=>el.remove(), 3200);
+  j('/api/af/state').then(renderWallet).catch(()=>{});
+}
+// 撤离结算过场动画：雷达扫描 → 直升机进场 → 盖章 → 星级 → 战果逐行 → 金币滚动 → 掉砖金光 → 军衔进度
+async function extractionScreen(ev, preview){
+  let r;
+  try{ r = await j('/api/af/report'); }
+  catch(e){ return extractionScreenFallback(ev || {coins:0,bricks:0,extractions:0,streak:0}); }
+  if(preview && !(r.tasks||[]).some(t=>t.done)){  // 预览且今天还没战果 → 用样例数据演示
+    r = {...r, tasks:[
+      {subject:'english', title:'KET 今日词卡（15 词）', done:true},
+      {subject:'math', title:'数学复习：①大数 + ③乘法（10 题）', done:true},
+      {subject:'chinese', title:'语文复习：①自然奇观 + ②提问策略（8 题）', done:true},
+      {subject:'programming', title:'编程闯关：变量的概念与创建', done:true}],
+      done:4, total:4, minutes:46, best_acc:100, stars:3,
+      coins_today:105, bricks_today:1, extractions:Math.max(r.extractions,3), exit_streak:Math.max(r.exit_streak,2),
+      rank:'中士', next_rank:{need:9,name:'上士'}};
+  }
+  const coins = (r.coins_today != null && r.coins_today > 0) ? r.coins_today : (ev ? (ev.coins||0) : 0);
+  const bricksDrop = ev ? (ev.bricks||0) : (r.bricks_today||0);
+  const extractions = ev ? ev.extractions : r.extractions;
+  const streak = ev ? ev.streak : r.exit_streak;
+  const next = r.next_rank;
+  const prevRank = r.rank;
+  const m = document.createElement('div');
+  m.id = 'exfil';
+  const subj = s => SUBJ[s] || s;
+  const starN = ev ? Math.max(r.stars, 2) : r.stars;
+  const rows = (r.tasks||[]).map(t=>
+    `<div class="row"><span class="tk"><b>${t.done?'✅':'⬜'}</b> ${esc(subj(t.subject))} · ${esc(t.title)}</span></div>`).join('');
+  m.innerHTML = `
+    <div class="grid-bg"></div>
+    <div class="radar"></div>
+    ${preview? '<div class="preview-tag">PREVIEW · 预览</div>':''}
+    <div class="panel">
+      <div class="heli">🚁<span class="rotor">▬▬▬▬</span></div>
+      <div class="stamp">行动完成</div>
+      <div class="sub">MISSION COMPLETE · 安全撤离</div>
+      <div class="stars">${'<span>⭐</span>'.repeat(starN)}</div>
+      <div class="coin-big"><span class="n" id="ex-coin">0</span><span class="u">哈夫币入账</span></div>
+      <div class="brick-win" id="ex-brick" style="${bricksDrop?'':'display:none'}">
+        <span class="bx">🧱</span> 稀有物资掉落：<b style="color:#ffd479">曼德尔砖 ×${bricksDrop}</b>（去破译处兑奖）${ev && ev.brick_reason ? '<br><small style="opacity:.8">'+esc(ev.brick_reason)+'</small>' : ''}
+      </div>
+      ${!bricksDrop && r.brick ? `<div class="sub" style="opacity:.85;margin:6px 0">🧱 本周曼德尔砖 ${r.brick.week}/${r.brick.cap}${ev && ev.brick_capped ? ' · 本周已满额，下周一再战' : ' · 综合正确率 ≥'+r.brick.need_acc+'%（≥'+r.brick.need_items+' 题）或连续撤离 '+r.brick.need_streak+' 天可掉落'}</div>` : ''}
+      <div class="inv">
+        <h4><span>今日战果</span><span>${r.done}/${r.total} 行动 · ${r.minutes} 分钟 · ${r.day_acc!=null?'综合正确率 '+r.day_acc+'%':(r.best_acc!=null?'最高正确率 '+r.best_acc+'%':'—')}</span></h4>
+        ${rows || '<div class="row"><span class="tk">暂无任务明细</span></div>'}
+      </div>
+      <div class="rankbar">
+        <div class="rl"><span>${esc(prevRank)}（已撤离 ${extractions} 次 · 连续 ${streak} 天）</span>
+          ${next? `<span>下一衔 ${esc(next.name)}</span>`:'<span>最高军衔 🏆</span>'}</div>
+        <div class="bar"><i id="ex-rank-fill"></i></div>
+      </div>
+      <div class="btn-row"><button class="ex" onclick="closeExfil()">收下战利品 🪙</button></div>
+    </div>`;
+  document.body.appendChild(m);
+  // 时序编排
+  requestAnimationFrame(()=>{ m.querySelector('.heli').classList.add('go'); });
+  setTimeout(()=>{ const st=m.querySelector('.stamp'); if(st) st.classList.add('go'); }, 1900);
+  setTimeout(()=>{ m.querySelectorAll('.stars span').forEach((s,i)=>setTimeout(()=>s.classList.add('on'), i*160)); }, 2350);
+  setTimeout(()=>{ // 战果逐行 + 金币滚动
+    m.querySelectorAll('.inv .row').forEach((row,i)=>setTimeout(()=>row.classList.add('go'), i*120));
+    rollNumber(document.getElementById('ex-coin'), 420 + Math.max(coins,0)*12, Math.max(coins, 40));
+  }, 2500);
+  if(bricksDrop) setTimeout(()=>{ const b=document.getElementById('ex-brick'); if(b) b.classList.add('go'); }, 2500 + (r.total||0)*120 + 500);
+  setTimeout(()=>{ // 军衔进度条
+    const fill = document.getElementById('ex-rank-fill');
+    if(next){
+      const prevNeed = AF_RANK_NEEDS.filter(n=>n<=extractions).pop() || 0;
+      const pct = Math.min(100, Math.round(100*(extractions-prevNeed)/(next.need-prevNeed)));
+      if(fill) fill.style.width = pct+'%';
+    } else if(fill) fill.style.width = '100%';
+    sparkBurst(m);
+  }, 2700);
+}
+const AF_RANK_NEEDS = [0,2,5,9,14,20,28];
+function closeExfil(){
+  const m = document.getElementById('exfil');
+  if(m){ m.style.transition='opacity .3s'; m.style.opacity='0'; setTimeout(()=>m.remove(), 300); }
+  loadHome();
+}
+function rollNumber(el, ms, target){
+  if(!el) return;
+  const t0 = performance.now();
+  (function tick(now){
+    const p = Math.min(1, (now - t0) / ms);
+    el.textContent = Math.round(target * (1 - Math.pow(1-p, 3)));
+    if(p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+function sparkBurst(host){
+  const icons = ['🪙','🧱','⭐','✨'];
+  for(let i=0;i<14;i++){
+    const s = document.createElement('span');
+    s.className = 'spark';
+    s.textContent = icons[i % icons.length];
+    s.style.left = '50%'; s.style.top = '32%';
+    s.style.setProperty('--dx', (Math.random()*360-180)+'px');
+    s.style.setProperty('--dy', (Math.random()*-260-40)+'px');
+    s.style.animationDelay = (Math.random()*0.4)+'s';
+    host.appendChild(s);
+    setTimeout(()=>s.remove(), 2200);
+  }
+}
+function extractionScreenFallback(ev){ // report 不可用时的极简版
+  const m = document.createElement('div');
+  m.id = 'exit-modal';
+  m.innerHTML = `<div class="box">
+    <div class="big">🚁</div><h2>安 全 撤 离</h2>
+    <div class="lootline">🪙 +${ev.coins} 哈夫币${ev.bricks? '　🧱 曼德尔砖 ×'+ev.bricks:''}</div>
+    <button class="btn amber" style="margin-top:16px" onclick="document.getElementById('exit-modal').remove()">收下战利品</button>
+  </div>`;
+  document.body.appendChild(m);
+}
+async function openShop(){
+  const af = window.AF || await j('/api/af/state');
+  renderWallet(af);
+  const rewards = af.rewards||[];
+  const wr = af.week_redeemed||{};
+  const can = r => af.bricks>=r.cost && !(r.week_limit && (wr[r.text]||0)>=r.week_limit);
+  const opts = rewards.map(r=>`<div class="row" style="justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0">
+    <span>${esc(r.text)}${r.week_limit ? ` <small style="opacity:.7">（每周限 ${r.week_limit} 次${(wr[r.text]||0)>=r.week_limit?'，本周已兑':''}）</small>` : ''}</span>
+    <button class="btn ${can(r)?'amber':''}" ${can(r)?'':'disabled'} onclick="redeem('${esc(r.text).replace(/'/g,"\\'")}')">🧱 ${r.cost} 破译</button></div>`).join('')
+    || '<p class="muted">奖励清单还空着——请爸爸妈妈到「特勤处」上架奖励（比如：挑一本漫画、周末选电影、多 20 分钟游戏时间）。</p>';
+  const m = document.createElement('div');
+  m.id = 'exit-modal';
+  m.style.overflow='auto';
+  m.innerHTML = `<div class="box" style="text-align:left;max-width:480px">
+    <div class="row"><h2 style="margin:0">🧱 曼德尔砖破译处</h2>
+      <span class="muted" style="color:#9fb38f;margin-left:auto">库存 ${af.bricks} 块</span>
+      <button class="btn ghost" style="margin-left:10px" onclick="document.getElementById('exit-modal').remove()">✕</button></div>
+    <p class="muted" style="color:#9fb38f;margin:8px 0">破译后爸妈会在特勤处确认兑现。大奖要攒砖，想清楚再破译哦。</p>
+    ${opts}
+    ${(af.redeems||[]).length? `<p class="muted" style="color:#9fb38f;margin-top:10px">破译记录：${af.redeems.map(r=>esc(r.text)).join('、')}</p>`:''}
+  </div>`;
+  document.body.appendChild(m);
+}
+async function redeem(text){
+  try{
+    const r = await j('/api/af/redeem', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text})});
+    document.getElementById('exit-modal').remove();
+    lootToast(`🧱 破译成功：${r.got}`, `剩余 ${r.bricks} 块 · 已通知爸妈兑现`);
+  }catch(e){ alert(e.message); }
+}
+function quickQuiz(subj, week, n){ activateTab('quiz'); document.getElementById('quiz-subject').value = subj; startQuiz(week||0, n||0); }
+function menuQuiz(subj){ quickQuiz(subj, ['math','chinese'].includes(subj) ? (window.REVIEW_WEEK||0) : 0); }
+// ---------- KET 背词（百词斩式） ----------
+let ketData = null, ketQ = [], ketPos = 0, ketAudio = null, ketWrongRound = new Set();
+function ketSpeak(url, text){
+  if(ketAudio){ ketAudio.pause(); ketAudio = null; }
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(url){ ketAudio = new Audio(url); ketAudio.play().catch(()=>ketTTS(text)); }
+  else ketTTS(text);
+}
+function ketTTS(text){   // 音频还没合成时用系统朗读兜底
+  if(!window.speechSynthesis || !text) return;
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = .85; speechSynthesis.speak(u);
+}
+function ketHi(ex, word){
+  const stem = word.split(/[\/(,]/)[0].trim().toLowerCase();
+  const k = stem.length > 4 ? stem.slice(0, stem.length - (stem.endsWith('e') ? 1 : 0)) : stem;
+  const re = new RegExp('\\b(' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z]*)', 'i');
+  return esc(ex).replace(re, '<mark>$1</mark>');
+}
+async function loadVocab(){
+  try{
+    const d = ketData = await j('/api/ket/today');
+    const nNew = d.cards.filter(c=>c.kind==='new').length, nRev = d.cards.length - nNew;
+    const left = d.cards.filter(c=>!c.answered).length;
+    document.getElementById('ket-progress').textContent = `已背 ${d.learned} / ${d.total_words} 词`;
+    document.getElementById('ket-plan').innerHTML =
+      `<span class="badge">🆕 新词 ${nNew}</span><span class="badge">🔁 到期复习 ${nRev}</span>` +
+      `<span class="badge">${d.done ? '✅ 今日已入库' : left ? '还剩 ' + left + ' 张卡' : '卡片刷完，可以入库'}</span>` +
+      (d.missed.length ? `<span class="badge">❗ 今天认错 ${d.missed.length} 个（听写会考）</span>` : '');
+    const btn = document.getElementById('ket-start-btn');
+    btn.disabled = d.done;
+    btn.textContent = d.done ? '今日补给已入库 ✓' : left ? (left < d.cards.length ? '继续背词 ▶' : '开始背词 ▶') : '补给入库 ✓';
+    btn.onclick = d.done ? null : left ? ketStart : ketDone;
+    document.getElementById('ket-learned').innerHTML = '<h2 style="margin-top:0">今天的词</h2>' +
+      (d.cards.map(c=>`<span class="badge" style="margin:3px;${c.answered?'':'opacity:.45'}">${esc(c.emoji||'')} ${esc(c.word)} · ${esc(c.meaning)}</span>`).join('') || '<p class="muted">词表已全部背完，太厉害了！</p>');
+  }catch(e){ document.getElementById('ket-learned').innerHTML = esc(e.message); }
+}
+function ketStart(){
+  if(!ketData) return;
+  ketQ = ketData.cards.filter(c=>!c.answered); ketPos = 0; ketWrongRound = new Set();
+  if(!ketQ.length) return ketDone();
+  document.getElementById('ket-stage').classList.remove('hidden');
+  ketRender();
+}
+function ketQuit(){
+  if(ketAudio){ ketAudio.pause(); ketAudio=null; }
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  document.getElementById('ket-stage').classList.add('hidden');
+  loadVocab(); loadDictStats();
+}
+function ketRender(){
+  const c = ketQ[ketPos], total = ketQ.length;
+  document.getElementById('ket-idx').textContent = `${ketPos+1} / ${total}` + (c.kind==='review' ? ' · 复习' : c.again ? ' · 再刷一遍' : ' · 新词');
+  document.getElementById('ket-bar').style.width = (100*ketPos/total) + '%';
+  document.getElementById('ket-body').innerHTML = `
+    <div class="kword">${esc(c.word)} <button class="kspk" onclick="ketSpeak(ketQ[ketPos].audio_word, ketQ[ketPos].word)">🔊</button></div>
+    <div class="kipa">${esc(c.ipa||'')} <span style="opacity:.6">${esc(c.pos||'')}</span></div>
+    ${c.options.map((o,i)=>`<button class="kopt" data-o="${esc(o)}" onclick="ketPick(this)">${esc(o)}</button>`).join('')}
+    <button class="kopt" style="text-align:center;opacity:.75" onclick="ketPick(null)">🤔 不认识</button>`;
+  ketSpeak(c.audio_word, c.word.split(/[\/(,]/)[0]);
+}
+async function ketPick(btn){
+  const c = ketQ[ketPos];
+  const ok = !!btn && btn.dataset.o === c.meaning;
+  document.querySelectorAll('#ket-body .kopt').forEach(b=>{
+    b.disabled = true;
+    if(b.dataset.o === c.meaning) b.classList.add('ok');
+  });
+  if(btn && !ok) btn.classList.add('bad');
+  if(!c.again){
+    try{ await j('/api/ket/learn/answer', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({id:c.id, ok})}); }catch(e){}
+  }
+  if(!ok && !ketWrongRound.has(c.id)){ ketWrongRound.add(c.id); ketQ.push({...c, again:true}); }
+  setTimeout(()=>ketReveal(ok), ok ? 350 : 900);
+}
+function ketReveal(ok){
+  const c = ketQ[ketPos];
+  document.getElementById('ket-body').innerHTML = `
+    <div style="text-align:center;font-size:64px;line-height:1.2">${esc(c.emoji||'📘')}</div>
+    <div class="kword" style="font-size:36px">${esc(c.word)} <button class="kspk" onclick="ketSpeak(ketQ[ketPos].audio_word, ketQ[ketPos].word)">🔊</button></div>
+    <div class="kipa">${esc(c.ipa||'')}</div>
+    <div style="text-align:center;font-size:22px;font-weight:700">${ok ? '✅ ' : '💡 '}${esc(c.zh)}</div>
+    ${c.example ? `<div class="kex">${ketHi(c.example, c.word)} <button class="kspk" style="font-size:20px" onclick="ketSpeak(ketQ[ketPos].audio_example, ketQ[ketPos].example)">🔊</button>
+      <div style="opacity:.7;font-size:15px;margin-top:6px">${esc(c.example_zh||'')}</div></div>` : ''}
+    <button class="btn green" style="width:100%;margin-top:20px;font-size:18px;padding:14px" onclick="ketNext()">
+      ${ketPos === ketQ.length-1 ? '刷完了 ✓' : '下一个 →'}</button>`;
+  if(c.example) ketSpeak(c.audio_example, c.example);
+}
+function ketNext(){
+  if(ketPos < ketQ.length-1){ ketPos++; return ketRender(); }
+  document.getElementById('ket-bar').style.width = '100%';
+  const n = ketWrongRound.size;
+  document.getElementById('ket-body').innerHTML = `<div style="text-align:center">
+    <div style="font-size:60px">🎒</div><h2 style="color:#fff">今天的词刷完啦！</h2>
+    <p style="opacity:.8">${n ? `有 ${n} 个词第一次没认出来，已经多刷了一遍，明天还会再见；今晚听写也会优先考它们。` : '一次全认对，太稳了！'}</p>
+    <button class="btn green" style="width:100%;font-size:18px;padding:14px;margin-top:10px" onclick="ketQuit();ketDone()">补给入库 ✓</button>
+    <button class="btn" style="width:100%;margin-top:10px" onclick="ketQuit();startDict()">直接去听写 🎧</button></div>`;
+}
+async function ketDone(){
+  try{ const r = await j('/api/ket/done', {method:'POST'}); showSettle(r.task); }
+  catch(e){ alert(e.message); }
+  loadVocab();
+}
+
+// ---------- KET P0 听写 ----------
+let dictQueue = [], dictPos = 0, dictAns = {}, dictAudio = null;
+async function loadDictStats(){
+  try{
+    const s = await j('/api/ket/dict/stats');
+    document.getElementById('dict-stats').textContent =
+      `拼对过 ${s.mastered} 词 · 待消灭错词 ${s.to_review}` + (s.today ? ` · 今天 ${s.today.score}/${s.today.total}` : '');
+  }catch(e){ document.getElementById('dict-stats').textContent = e.message; }
+}
+async function startDict(){
+  const d = await j('/api/ket/dict/queue?n=10');
+  dictQueue = d.items.filter(x=>x.audio_ready);
+  if(!dictQueue.length){ alert(d.hint || '暂时没有可听写的词'); return; }
+  dictPos = 0; dictAns = {};
+  document.getElementById('dict-stage').classList.remove('hidden');
+  renderDictWord();
+}
+function dictQuit(){
+  if(dictAudio){ dictAudio.pause(); dictAudio=null; }
+  document.getElementById('dict-stage').classList.add('hidden');
+  loadDictStats(); loadToday();
+}
+function renderDictWord(){
+  const it = dictQueue[dictPos];
+  document.getElementById('dict-idx').textContent = `${dictPos+1} / ${dictQueue.length}` +
+    ({wrong:' · 以前拼错的词', missed:' · 今天认错的词', new:' · 今天新背', review:' · 今天复习'}[it.why]||'');
+  document.getElementById('dict-body').innerHTML = `
+    <div style="font-size:15px;opacity:.7;margin-bottom:10px">听录音，拼出这个单词</div>
+    <button class="btn" style="font-size:20px;padding:14px 34px" onclick="playDict()">🔊 播放</button>
+    <div style="font-size:13px;opacity:.6;margin:6px 0 18px" id="dict-plays">已播 0/3 次</div>
+    <input id="dict-input" autocomplete="off" autocapitalize="off" spellcheck="false"
+      style="width:100%;font-size:24px;text-align:center;letter-spacing:3px;padding:12px"
+      placeholder="输入你听到的单词" onkeydown="if(event.key==='Enter')dictNext()">
+    <button class="btn green" style="margin-top:16px;width:100%" onclick="dictNext()">
+      ${dictPos===dictQueue.length-1?'提交战报':'下一词 →'}</button>`;
+  const inp = document.getElementById('dict-input');
+  setTimeout(()=>inp.focus(), 50);
+  window._plays = 0; playDict();
+}
+function playDict(){
+  if(window._plays>=3) return;
+  window._plays++;
+  document.getElementById('dict-plays').textContent = `已播 ${window._plays}/3 次`;
+  if(dictAudio) dictAudio.pause();
+  dictAudio = new Audio('/api/ket/dict/audio/'+dictQueue[dictPos].id);
+  dictAudio.play().catch(()=>{});
+}
+function dictNext(){
+  const inp = document.getElementById('dict-input');
+  dictAns[dictQueue[dictPos].id] = inp.value.trim();
+  if(dictPos === dictQueue.length-1) return dictSubmit();
+  dictPos++; renderDictWord();
+}
+async function dictSubmit(){
+  const d = await j('/api/ket/dict/submit', {method:'POST',
+    headers:{'Content-Type':'application/json'}, body:JSON.stringify({answers:dictAns})});
+  if(dictAudio){ dictAudio.pause(); dictAudio=null; }
+  if(d.loot) showSettle({loot:d.loot, extraction:d.extraction});
+  const face = d.right===d.total ? '🏆 满弹！全对' : d.right>=8 ? '🎉 弹药充足' : d.right>=5 ? '💪 还需校准' : '🌱 错词明天优先回访';
+  document.getElementById('dict-idx').textContent = `${d.right} / ${d.total} 正确 · ${d.to_review} 词待重拼`;
+  document.getElementById('dict-body').innerHTML = `<h2 style="color:#fff">${face} ${d.right}/${d.total}</h2>` +
+    d.results.map(r=>`
+      <div style="background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;margin:10px 0;text-align:left">
+        <div class="row" style="gap:8px"><b style="font-size:20px;letter-spacing:1px">${[...r.correct].map((ch,i)=>
+            r.mastered? esc(ch) : `<span style="color:${(r.user[i]||' ').toLowerCase()===ch.toLowerCase()?'#fff':'#fca5a5'}">${esc(ch)}</span>`).join('')}</b>
+          <span style="font-size:12px;opacity:.6">${esc(r.cat)}</span>
+          <span style="margin-left:auto">${r.mastered?'✅':'❌ 你写的：'+(esc(r.user)||'（空）')}</span></div>
+        <div style="font-size:13px;opacity:.75;margin-top:4px">${esc(r.ipa)} · ${esc(r.zh)}</div>
+        ${r.example? `<div style="font-size:13px;opacity:.6;margin-top:4px">${esc(r.example)}</div>`:''}
+      </div>`).join('') +
+    `<button class="btn green" style="width:100%;margin-top:10px" onclick="dictQuit()">完成 ✓${d.task_done?'（行动达成 · 战利品已入库）':''}</button>`;
+}
+
+// ---------- listening ----------
+let listenItems = [];
+async function loadListen(){
+  const d = await j('/api/listening/items');
+  listenItems = d.items;
+  document.getElementById('listen-list').innerHTML = listenItems.map(it=>`
+    <div class="card task">
+      <div class="subj s-english">Part ${it.part}</div>
+      <div><h3>${esc(it.title)}</h3><p>${esc(it.brief)}${it.attempts?` · 已练 ${it.attempts} 次 · 最好 ${it.best}%`:''}</p></div>
+      <div class="act">${it.audio_ready
+        ? `<button class="btn" onclick="openPlayer('${esc(it.id)}')">开始听</button>`
+        : '<span class="muted">音频制作中…</span>'}</div>
+    </div>`).join('');
+  document.getElementById('listen-player').innerHTML = '';
+}
+function openPlayer(id){
+  const it = listenItems.find(x=>x.id===id);
+  document.getElementById('listen-player').innerHTML = `
+    <div class="card">
+      <h2>${esc(it.title)}</h2>
+      <div class="row" style="margin-bottom:8px">
+        <audio id="ls-audio" controls preload="none" style="flex:1;min-width:250px"
+               src="/api/listening/${esc(id)}/audio?speed=normal"></audio>
+        <select id="ls-speed" onchange="switchSpeed('${esc(id)}')">
+          <option value="normal">正常语速</option><option value="slow">慢速（初学）</option>
+        </select>
+      </div>
+      <div class="row" id="ls-playcount"><span class="badge">第 1 遍播放中…建议听两遍再答题</span></div>
+      ${it.questions.map((q,i)=>`
+        <div class="q-item">
+          <div class="q-title">${i+1}. ${esc(q.q)}</div>
+          ${q.options.length ? `<div class="opts">${q.options.map(o=>`
+            <div class="opt" data-i="${i}" data-v="${esc(o)}" onclick="pickOpt(this)">${esc(o)}</div>`).join('')}</div>`
+          : `<input type="text" id="lst-${i}" placeholder="听写单词/数字">`}
+        </div>`).join('')}
+      <button class="btn" id="ls-submit" onclick="submitListen('${esc(id)}')">提交战报</button>
+    </div>`;
+  const au = document.getElementById('ls-audio');
+  au.play().catch(()=>{});
+  au.addEventListener('ended', ()=>{
+    const row = document.getElementById('ls-playcount');
+    const n = (+row.dataset.n||0)+1; row.dataset.n = n;
+    row.innerHTML = `<span class="badge">${n===1?'第一遍完成，建议再听一遍':`已播 ${n} 遍，可以答题了`}</span>`;
+  });
+}
+function switchSpeed(id){
+  const au = document.getElementById('ls-audio');
+  au.src = `/api/listening/${id}/audio?speed=`+document.getElementById('ls-speed').value;
+  au.load();
+}
+function pickOpt(el){
+  if(el.closest('.locked')) return;
+  el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel', o===el));
+}
+let listenSubmitting = false;
+async function submitListen(id){
+  if(listenSubmitting) return;
+  const btn = document.getElementById('ls-submit');
+  const it = listenItems.find(x=>x.id===id);
+  const answers = {};
+  it.questions.forEach((q,i)=>{
+    if(q.options.length){
+      const sel = document.querySelector(`#listen-player .opt.sel[data-i="${i}"]`); answers[i] = sel?sel.dataset.v:'';
+    } else answers[i] = document.getElementById('lst-'+i).value;
+  });
+  const blank = Object.values(answers).filter(v=>!String(v).trim()).length;
+  if(blank && !confirm(`还有 ${blank} 题没有作答，确定提交吗？`)) return;
+  listenSubmitting = true;
+  if(btn){ btn.disabled = true; btn.textContent = '正在提交…'; }
+  let r;
+  try{
+    r = await j(`/api/listening/${id}/submit`,
+      {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({answers})});
+  }catch(e){
+    listenSubmitting = false;
+    if(btn){ btn.disabled = false; btn.textContent = '提交战报'; }
+    alert('提交没有成功，请再试一次：' + e.message);
+    return;
+  }
+  document.getElementById('ls-result')?.remove();
+  const el = document.getElementById('listen-player');
+  el.querySelectorAll('.q-item').forEach(q=>q.classList.add('locked'));
+  el.querySelectorAll('input').forEach(x=>x.disabled = true);
+  if(btn){ btn.textContent = '本次已提交'; }
+  const who = {N:'🎙️ 旁白', M:'👨', F:'👩'};
+  const doneNote = r.task ? '<p class="muted">今日听力行动已达成，战利品已入库。</p>'
+    : r.task_done_before ? '<p class="muted">今日听力任务之前已经完成，本次是加练，不重复发放战利品。</p>'
+    : r.accuracy < 60 ? '<p class="muted">正确率达到 60% 可完成今日听力任务，可以再听一次。</p>' : '';
+  el.insertAdjacentHTML('afterbegin', `
+    <div class="card" id="ls-result">
+      <h2>${r.accuracy>=80?'🎧 听力小达人':r.accuracy>=60?'👍 达标了':'🌱 再听两遍会更好'}：${r.right} / ${r.total}</h2>
+      ${doneNote}
+      ${r.results.map((x)=>`
+        <div class="q-item ${x.mastered?'ok':'bad'}">
+          <div>${esc(x.q)}</div>
+          <div class="exp">你的答案：${esc(x.user_answer)||'（空）'} · 正确：<b>${esc(x.correct_answer)}</b></div>
+        </div>`).join('')}
+      <details><summary style="cursor:pointer;margin-top:8px">📜 看听力原文（跟读一遍效果更好）</summary>
+        ${r.transcript.map(t=>`<p class="muted">${who[t.speaker]||'🗣️'} ${esc(t.line)}</p>`).join('')}
+      </details>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" onclick="retryListen('${esc(id)}')">🔁 再练一次</button>
+        <button class="btn ghost" onclick="loadListen()">返回听力列表</button>
+      </div>
+    </div>`);
+  listenSubmitting = false;
+  document.getElementById('ls-result').scrollIntoView({behavior:'smooth', block:'start'});
+  showSettle(r.task);
+}
+async function retryListen(id){
+  await loadListen();
+  openPlayer(id);
+}
+
+// ---------- quiz（多题型） ----------
+async function startQuiz(week, n){
+  week = (typeof week === 'number' && week >= 1 && week <= 5) ? week : 0;
+  const subject = document.getElementById('quiz-subject').value;
+  const limit = (n >= 3 && n <= 20) ? n : +document.getElementById('quiz-limit').value;   // 今日行动按任务题数出卷
+  try{
+    const d = await j('/api/quiz/start', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({subject, mode:'diagnose', limit, week:week||0})});
+    renderQuiz(d);
+  }catch(e){ alert('暂时没有题目：' + e.message); }
+}
+async function startWrongQuiz(){
+  try{
+    const d = await j('/api/quiz/start', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({subject:'math', mode:'wrongbook', limit:15})});
+    renderQuiz(d);
+  }catch(e){ alert(e.message==='no questions available' ? '今天没有到期的错题 ✨ 错题会在错后第 1、3、7 天自动回来找你。' : e.message); }
+}
+function renderQuiz(d){
+  quizState = d;
+  document.getElementById('quiz-result').classList.add('hidden');
+  const box = document.getElementById('quiz-box');
+  box.classList.remove('hidden');
+  box.innerHTML = `<h2>第 1 步：做题（点选作答）</h2>` + d.items.map((it,i)=>{
+    let inner, tag;
+    if(it.qtype==='judge'){
+      tag = '判断题';
+      inner = `<div class="opts">
+        <div class="opt tf" data-i="${i}" data-v="对" onclick="pickOpt(this)">👍 对</div>
+        <div class="opt tf" data-i="${i}" data-v="不对" onclick="pickOpt(this)">👎 不对</div></div>`;
+    } else if(it.qtype==='choice'){
+      tag = '选一选';
+      inner = `<div class="opts">${it.options.map(o=>`
+        <div class="opt" data-i="${i}" data-v="${esc(o)}" onclick="pickOpt(this)">${esc(o)}</div>`).join('')}</div>`;
+    } else {
+      tag = '写一写';
+      inner = `<input type="text" id="qa-${i}" placeholder="写下你的答案">`;
+    }
+    return `<div class="q-item">
+      <span class="q-name">${esc(it.name)} · ${tag}</span>
+      <div class="q-title">${i+1}. ${esc(it.question)}</div>${inner}</div>`;
+  }).join('') +
+    `<button class="btn" onclick="submitQuiz()">提交战报</button>
+     <button class="btn ghost" onclick="cancelQuiz()">先不做</button>`;
+  box.scrollIntoView();
+}
+function cancelQuiz(){ document.getElementById('quiz-box').classList.add('hidden'); quizState=null; }
+function quizAnswer(it, i){
+  if(it.qtype==='judge' || it.qtype==='choice'){
+    const sel = document.querySelector(`#quiz-box .opt.sel[data-i="${i}"]`);
+    return sel ? sel.dataset.v : '';
+  }
+  return document.getElementById('qa-'+i)?.value || '';
+}
+async function submitQuiz(){
+  const answers = {};
+  quizState.items.forEach((it,i)=> answers[it.id] = quizAnswer(it,i));
+  const subject = quizState.subject;
+  const r = await j(`/api/quiz/${quizState.quiz_id}/submit`,
+    {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({answers})});
+  quizState = null;
+  showSettle(r.task);
+  if(!r.task && r.answered < Math.round(r.total*0.6)) lootToast('⚠ 答题不足 60%', '本次不计入今日行动，补完再交一次');
+  document.getElementById('quiz-box').classList.add('hidden');
+  const res = document.getElementById('quiz-result');
+  res.classList.remove('hidden');
+  const face = r.accuracy>=80 ? '🎖 战果辉煌' : r.accuracy>=60 ? '💪 站稳阵地，继续推进' : '🌱 摸清敌情就是收获';
+  res.innerHTML = `<h2>${face}：答对 ${r.mastered} / ${r.total}</h2>` +
+    r.results.map(x=>{
+      const isMath = (x.subject||subject)==='math';
+      return `
+      <div class="q-item ${x.mastered?'ok':'bad'}">
+        <span class="q-name">${esc(x.name)}</span>
+        <div>${esc(x.question)}</div>
+        <div class="exp">你的答案：${esc(x.user_answer)||'（空）'} · 正确：<b>${esc(x.correct_answer)}</b>
+        ${x.explanation? ' · '+esc(x.explanation):''}</div>
+        ${!x.mastered? `<div class="row" style="margin-top:6px">
+          <button class="btn ghost" onclick="practice('${esc(x.topic_id)}','${esc(x.subject||subject)}')">火力覆盖同类题</button>
+          ${isMath? `<button class="btn amber" data-tid="${esc(x.topic_id)}" data-q="${esc(x.question)}" data-a="${esc(x.correct_answer)}" onclick="animFromBtn(this)">🎬 看动画讲解</button>`:''}
+        </div>`:''}
+      </div>`;}).join('') +
+    (r.root_gaps.length ? `<div class="gap">🛰 <b>战术复盘</b>：这些题的上游知识也需要回炉——<br>` +
+      r.root_gaps.map(g=>`由「${esc(g.from)}」向上：` +
+        g.chain.map(p=>`${esc(p.name)}（${p.grade}年级·${esc(p.strength==='hard'?'关键':'辅助')}）`).join(' ← ')
+      ).join('<br>') + `</div>` : '');
+}
+function animFromBtn(btn){
+  animateTopic(btn.dataset.tid, 'math', btn.dataset.q, btn.dataset.a);
+}
+async function practice(topic_id, subject){
+  document.getElementById('quiz-result').classList.add('hidden');
+  document.getElementById('quiz-subject').value = subject;
+  const d = await j('/api/quiz/start', {method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({subject, mode:'practice', topic_id, limit:5})});
+  renderQuiz(d);
+}
+
+// ---------- animate ----------
+let animSteps = [], animIdx = 0;
+async function animQuickList(){
+  try{
+    const w = await j('/api/wrongbook');
+    const mathWrong = w.items.filter(x=>x.subject==='math').slice(0,5);
+    document.getElementById('anim-quick').innerHTML = mathWrong.length ?
+      '<span class="muted">你的数学错题，点一下看讲解： </span>' + mathWrong.map(x=>
+        `<button class="btn ghost" style="margin:4px 4px 0 0" data-tid="${esc(x.topic_id)}" data-q="${esc(x.question)}" data-a="${esc(x.answer)}" onclick="animFromBtn(this)">🎬 ${esc(x.name||x.topic_id)}</button>`).join('')
+      : '<span class="muted">暂无数学错题可讲解，可以自己输一道题试试。</span>';
+  }catch(e){}
+}
+async function animateTopic(topic_id, subject, question, answer){
+  activateTab('anim');
+  let url = `/api/animate/${encodeURIComponent(topic_id)}?subject=${encodeURIComponent(subject)}`;
+  if(question) url += `&question=${encodeURIComponent(question)}`;
+  if(answer) url += `&answer=${encodeURIComponent(answer)}`;
+  runAnim(url, null, question);
+}
+async function animAsk(){
+  const question = document.getElementById('anim-q').value.trim();
+  if(!question){ alert('先把题目写进来'); return; }
+  const btn = document.getElementById('anim-gen'); btn.disabled = true; btn.textContent = '动画编排中…（约20秒）';
+  try{
+    await runAnim('/api/animate/ask', {method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question, answer:document.getElementById('anim-a').value})}, question);
+  } finally { btn.disabled=false; btn.textContent='生成动画讲解'; }
+}
+async function runAnim(url, opt, qline){
+  const card = document.getElementById('anim-card');
+  card.classList.remove('hidden');
+  document.getElementById('anim-text').textContent = '🎨 动画老师正在备课…';
+  document.getElementById('anim-bars').innerHTML='';
+  const f = document.getElementById('anim-formula'); f.className='aformula'; f.textContent='';
+  try{
+    const plan = opt ? await j(url, opt) : await j(url);
+    animSteps = plan.steps || []; animIdx = -1;
+    document.getElementById('anim-title').textContent = '🎬 ' + (plan.title || '动画讲解');
+    document.getElementById('anim-qline').textContent = '题目：' + (plan.question || qline || '');
+    document.getElementById('anim-dots').innerHTML = animSteps.map(()=>'<div class="adot"></div>').join('');
+    animNext();
+    card.scrollIntoView();
+  }catch(e){ document.getElementById('anim-text').textContent = '😅 ' + e.message; }
+}
+function animRender(){
+  const s = animSteps[animIdx]; if(!s) return;
+  const txt = document.getElementById('anim-text');
+  const formula = document.getElementById('anim-formula');
+  const bars = document.getElementById('anim-bars');
+  txt.style.opacity = 0;
+  setTimeout(()=>{ txt.textContent = s.text || ''; txt.style.opacity = 1; }, 120);
+  bars.innerHTML = '';
+  if(s.bars && s.bars.length){
+    const max = Math.max(...s.bars.map(b=>b.value||0), 1);
+    s.bars.forEach((b,i)=>{
+      const row = document.createElement('div'); row.className='abar';
+      row.innerHTML = `<div class="lab">${esc(b.label)}</div><div class="tr"><div class="fill f-${esc(b.color||'blue')}"></div></div><div class="val">${esc(String(b.value))}${esc(b.unit||'')}</div>`;
+      bars.appendChild(row);
+      setTimeout(()=> row.querySelector('.fill').style.width = (100*(b.value||0)/max)+'%', 150+i*260);
+    });
+  }
+  if(s.formula){ formula.textContent = s.formula; formula.className='aformula'; setTimeout(()=>formula.classList.add('show'), 300); }
+  else { formula.className='aformula'; }
+  document.querySelectorAll('#anim-dots .adot').forEach((d,i)=>d.classList.toggle('on', i<=animIdx));
+  if(s.kind==='answer'){
+    const stage = document.getElementById('anim-stage');
+    for(let i=0;i<8;i++){
+      const c=document.createElement('div'); c.className='confetti'; c.textContent=['🎉','⭐','✨','🌟'][i%4];
+      c.style.left=(8+i*11)+'%'; c.style.top=(55+(i%3)*12)+'%'; c.style.animationDelay=(i*0.12)+'s';
+      stage.appendChild(c); setTimeout(()=>c.remove(), 1800);
+    }
+  }
+  document.getElementById('anim-next').textContent = animIdx>=animSteps.length-1 ? '讲完啦 ✓' : '下一步 ➡';
+}
+function animNext(){ if(animIdx<animSteps.length-1){ animIdx++; animRender(); } }
+function animPrev(){ if(animIdx>0){ animIdx--; animRender(); } }
+function animReplay(){ animIdx=-1; animNext(); }
+
+// ---------- programming（学习模式：训练地图 + 讲解 + 随堂练 + 创作卡） ----------
+let CCL_ITEMS = [];   // 关卡列表（供创作卡关联知识点展示）
+async function loadProg(){
+  document.getElementById('prog-map').classList.remove('hidden');
+  document.getElementById('prog-detail').classList.add('hidden');
+  const d = await j('/api/programming/lessons');
+  CCL_ITEMS = d.items;
+  document.getElementById('ccl-progress').textContent = `已学 ${d.learned} / ${d.total} 关`;
+  let idx = 0, nextShown = false;
+  document.getElementById('ccl-list').innerHTML = d.items.map(t=>{
+    const no = t.status==='learned' ? '✅' : String(++idx);
+    const isNext = t.status!=='learned' && !nextShown && (nextShown = true);
+    return `<div class="card prog" style="cursor:pointer${isNext?';outline:2.5px solid var(--green)':''}" onclick="openLesson('${esc(t.id)}')">
+      ${isNext? '<span class="badge v" style="float:right">👈 下一训练</span>':''}
+      <div class="row"><span class="lvl">${no}</span><b>${esc(t.name)}</b>
+        <span class="badge ${t.status==='learned'?'v':''}">${t.status==='learned'?'学会了':(t.status==='practiced'?'练过':'未学')}</span></div>
+      <div class="muted" style="margin-top:4px">${esc(t.domain)} · ${esc(t.desc)}</div>
+    </div>`;
+  }).join('');
+  const p = await j('/api/programming/tasks');
+  const ready = p.items.filter(t=>t.verified || t.status==='submitted').length;
+  document.getElementById('prog-summary').textContent = `共 ${p.items.length} 张 · 已完成 ${ready} 张`;
+  document.getElementById('prog-list').innerHTML = p.items.map(t=>{
+    const topics = (t.topicIds||[]).map(id => CCL_ITEMS.find(x=>x.id===id))
+      .filter(Boolean);
+    const learnedN = topics.filter(x=>x.status==='learned').length;
+    const chips = topics.map(x=>
+      `<span class="chip ${x.status==='learned'?'ok':''}" onclick="event.stopPropagation();openLesson('${esc(x.id)}')">${esc(x.name)}</span>`).join(' ');
+    const badge = t.verified ? '<span class="badge v">爸妈点过赞 ✨</span>' :
+      t.status==='submitted' ? '<span class="badge s">等爸妈看看</span>' :
+      t.status==='redo' ? '<span class="badge s">再改改就更好</span>' :
+      learnedN===topics.length && topics.length ? '<span class="badge">知识都齐了，开做！</span>' :
+      `<span class="badge">还差 ${topics.length-learnedN} 个知识没学</span>`;
+    return `<div class="card prog">
+      <div class="row"><b>${esc(t.title)}</b><span class="lvl">${t.minutes} 分钟</span>${badge}</div>
+      <p class="muted" style="margin:8px 0">${esc(t.brief)}</p>
+      ${chips? `<div class="muted" style="font-size:12px;margin-bottom:6px">用到的知识（点一下去学）：</div><div style="margin-bottom:6px">${chips}</div>`:''}
+      <details><summary class="muted" style="cursor:pointer">任务要点（${t.checklist.length} 项）</summary>
+        <ul>${t.checklist.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <p class="exp">💡 ${esc(t.hint)}</p></details>
+      <div class="row" style="margin-top:10px">
+        <a class="btn" style="text-decoration:none" href="https://turbowarp.org/editor" target="_blank">去做</a>
+        <input type="file" accept=".sb3" id="f-${esc(t.id)}" style="font-size:12px">
+        <button class="btn green" onclick="uploadProg('${esc(t.id)}')">上传作品</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+let lessonState = null;
+async function openLesson(id){
+  document.getElementById('prog-map').classList.add('hidden');
+  const box = document.getElementById('prog-detail');
+  box.classList.remove('hidden');
+  box.innerHTML = '<div class="card">老师正在备课…（首次约 10 秒）</div>';
+  window.scrollTo(0,0);
+  try{
+    lessonState = await j('/api/programming/lesson/'+id);
+  }catch(e){ box.innerHTML = '<div class="card">加载失败：'+esc(e.message)+'　<button class="btn ghost" onclick="loadProg()">返回</button></div>'; return; }
+  const c = lessonState.card, tp = lessonState.topic;
+  const explain = Array.isArray(c.explain) ? c.explain.join('') : (c.explain||'');
+  const blocks = (s)=> esc(s).replace(/「([^」]+)」/g, '<b style="color:#0d9488">「$1」</b>');
+  const qs = (lessonState.diagnostic? [lessonState.diagnostic] : []).concat(lessonState.quiz||[]);
+  // 下一关（地图顺序里第一个未学的，排除本关）
+  const next = CCL_ITEMS.find(x=>x.id!==tp.id && x.status!=='learned');
+  const lockN = lessonState.prerequisites.filter(p=>p.status!=='learned');
+  box.innerHTML = `
+    <div class="card">
+      <div class="row"><button class="btn ghost" onclick="loadProg()">← 训练地图</button>
+        <h2 style="margin:0 0 0 10px">${esc(tp.name)}</h2><span class="badge">${esc(tp.domain)}</span></div>
+      ${lockN.length? `<div class="gap">🔗 这一关要用到还没学的：<b>${lockN.map(p=>esc(p.name)).join('、')}</b>。先看它们会更轻松，直接看也行～</div>`:''}
+      ${c.analogy? `<div class="exp" style="font-size:16px;margin-top:10px">💡 ${blocks(c.analogy)}</div>`:''}
+      <p style="font-size:16px;line-height:1.9;margin-top:10px">${blocks(explain)}</p>
+      ${(c.steps||[]).length? `<h3>👐 动手做（打开 TurboWarp）</h3><ol style="font-size:15px;line-height:2">${c.steps.map(s=>`<li>${blocks(s)}</li>`).join('')}</ol>`:''}
+      ${c.why? `<div class="exp">✨ ${blocks(c.why)}</div>`:''}
+      ${c.watch_out? `<div class="gap">⚠️ 小心坑：${blocks(c.watch_out)}</div>`:''}
+      <div class="row" style="margin-top:12px">
+        <a class="btn" style="text-decoration:none" href="https://turbowarp.org/editor" target="_blank">去工作台实机演练</a>
+        <button class="btn green" onclick="markLearned('${esc(tp.id)}')">完成实机演练，掌握 ✓</button>
+      </div>
+    </div>
+    ${qs.length? `<div class="card"><h2>随堂小练（${qs.length} 题）</h2><p class="muted">做错了没关系——先回上面看讲解，再改答案，这不算输，算赢过昨天的自己。</p>` +
+      qs.map((q,i)=>`<div class="q-item" id="lq-${i}">
+        <div class="q-title">${i+1}. ${esc(q.question)}</div>
+        ${q.qtype==='judge'||q.qtype==='choice' ?
+          `<div class="opts">${q.options.map(o=>
+            `<label class="opt"><input type="radio" name="lqr-${i}" value="${esc(o)}" style="display:none">${esc(o)}</label>`).join('')}</div>`
+          : `<input type="text" id="lqa-${i}" placeholder="写下你的答案">`}
+      </div>`).join('') +
+      `<button class="btn" onclick="submitLesson()">提交战报</button></div>`:''}
+    <div id="lesson-result"></div>
+    ${next? `<div class="card" style="text-align:center"><button class="btn ghost" onclick="openLesson('${esc(next.id)}')">下一训练：${esc(next.name)} →</button></div>`:''}`;
+  // 单选高亮
+  box.querySelectorAll('.opt').forEach(el=>{
+    const r = el.querySelector('input');
+    el.classList.toggle('sel', r.checked);
+    el.onclick = ()=>{ r.checked=true;
+      box.querySelectorAll(`input[name="${r.name}"]`).forEach(x=>
+        x.closest('.opt').classList.toggle('sel', x.checked)); };
+  });
+}
+async function markLearned(id){
+  const lr = await j(`/api/programming/lesson/${id}/learned`, {method:'POST'});
+  if(lr.need_practice) lootToast('📝 先做一遍随堂练', '做完再点「学会了」才会结算今日特训');
+  showSettle(lr.task);
+  const next = CCL_ITEMS.find(x=>x.id!==id && x.status!=='learned');
+  if(next && confirm('本关掌握 🎉　马上进入下一关？')) return openLesson(next.id);
+  loadProg();
+}
+async function submitLesson(){
+  const qs = (lessonState.diagnostic? [lessonState.diagnostic] : []).concat(lessonState.quiz||[]);
+  const answers = {};
+  qs.forEach((q,i)=>{
+    if(q.qtype==='judge'||q.qtype==='choice'){
+      const r = document.querySelector(`input[name="lqr-${i}"]:checked`);
+      if(r) answers[q.id]=r.value;
+    } else answers[q.id] = document.getElementById('lqa-'+i).value;
+  });
+  const d = await j(`/api/programming/lesson/${lessonState.topic.id}/submit`,
+    {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({answers})});
+  const res = document.getElementById('lesson-result');
+  res.classList.remove('hidden');
+  const face = d.right===d.total?'🏆 全对！你已经是这关的小老师了':d.right>=Math.ceil(d.total*0.6)?'💪 不错，错题看一眼讲解':'🌱 知识点的坑都在这几题里露出来了，正好回讲解再读一遍——过几天再练会更熟';
+  res.innerHTML = `<div class="card"><h2>${face}　${d.right}/${d.total}</h2>` + d.results.map(x=>`
+    <div class="q-item ${x.mastered?'ok':'bad'}"><div>${esc(x.question)}</div>
+      <div class="exp">你答：${esc(x.user)||'（空）'} · 正确：<b>${esc(x.answer)}</b>${x.explanation?' · '+esc(x.explanation):''}</div>
+    </div>`).join('') + '</div>';
+  res.scrollIntoView();
+}
+async function uploadProg(id){
+  const f = document.getElementById('f-'+id).files[0];
+  if(!f){ alert('请先选择导出的 .sb3 文件'); return; }
+  const fd = new FormData(); fd.append('file', f);
+  const ur = await j(`/api/programming/${id}/upload`, {method:'POST', body:fd});
+  showSettle(ur.task);
+  alert('上传成功！等爸爸妈妈在家长区陪你勾一排要点 ✨'); loadProg();
+}
+
+// ---------- parent ----------
+function unlock(){ parentPin = document.getElementById('pin').value; loadParent(); }
+async function loadParent(){
+  try{
+    const s = await j('/api/stats/summary', {headers: parentPin? {'X-Parent-Pin': parentPin}:{}});
+    document.getElementById('pin-card').classList.add('hidden');
+    document.getElementById('parent-body').classList.remove('hidden');
+    document.getElementById('summary').innerHTML =
+      `<h2>学习干员 · 本周学习周报</h2>
+       <p class="muted">期末复习第 ${s.review_week} 周 · 数学「${esc(s.review_math||'')}」｜语文「${esc(s.review_chinese||'')}」</p>
+       <p style="margin-top:8px">本周共学习 <b>${s.week_minutes} 分钟</b> · 连续打卡 <b>${s.streak} 天</b> ·
+        ${Object.entries(s.subject_minutes||{}).filter(([,m])=>m>0)
+          .sort((a,b)=>b[1]-a[1]).map(([k,m])=>`${SUBJ[k]||k} ${m}′`).join(' · ') || '本周还没开始'}</p>` +
+      `<div style="margin-top:8px">` + s.days.map(d=>
+        `<div class="row" style="justify-content:space-between"><span>${d.day}</span>
+         <span>${d.done}/${d.total} 任务</span><span>${d.minutes} 分钟</span>
+         <span>${d.avg_accuracy!=null? '正确率 '+d.avg_accuracy+'%':'—'}</span></div>`).join('') + `</div>`;
+    // 学习面板：各线进度条（学习口径，不含考试验收）
+    const bar = (label, cur, total, color, note)=>{
+      const pct = total? Math.min(100, Math.round(cur/total*100)) : 0;
+      return `<div class="row" style="justify-content:space-between;margin-top:8px">
+        <span style="min-width:110px">${label}</span>
+        <span style="flex:1;margin:0 10px;background:#eef1f7;border-radius:8px;height:10px;display:inline-block">
+          <span style="display:block;height:100%;width:${pct}%;border-radius:8px;background:${color}"></span></span>
+        <span class="muted" style="min-width:120px;text-align:right">${cur}/${total}${note? ' · '+note:''}</span></div>`;
+    };
+    const lp = [];
+    lp.push(bar('🤖 工程特训', s.ccl_learned||0, s.ccl_total||32, 'var(--green)', s.ccl_practiced? ('练过 '+s.ccl_practiced+' 关'):''));
+    if(s.dict) lp.push(bar('🎧 KET 听写(P0)', s.dict.done, s.dict.total, 'var(--purple)', s.dict.to_review? ('待重拼 '+s.dict.to_review):''));
+    if(s.ket) lp.push(bar('📇 KET 词卡', s.ket.words, s.ket.total_words, 'var(--blue)', ''));
+    if(s.listen) lp.push(bar('🔊 听力舱', s.listen.done, s.listen.total, 'var(--coral)', ''));
+    const weekNote = `本周：特训 ${s.ccl_lessons_week||0} 关 · 听写 ${s.dict_sessions_week||0} 次 · 背词 ${s.ket_words_week||0} 天 · 听力 ${s.listen_sessions_week||0} 次 · 作品 ${s.prog_uploads_week||0} 份`;
+    document.getElementById('learn-panel').innerHTML =
+      `<h2>学习进度 · 四科全景</h2>` + (lp.join('') || '<p class="muted">暂无进度数据</p>') +
+      `<p class="muted" style="margin-top:10px">${weekNote}</p>`;
+    const w = await j('/api/wrongbook');
+    document.getElementById('wrong-list').innerHTML = w.items.length ?
+      w.items.map(x=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0">
+        <span>${SUBJ[x.subject]||''} ${esc(x.name||x.topic_id)}</span><span class="muted">${esc(x.question)}</span>
+        <span class="srs">${[0,1,2].map(i=>`<i class="${x.stage>i?'on':''}"></i>`).join('')}
+          ${x.done ? '<b style="color:var(--green)">已清剿</b>' : x.due ? '<span class="due">今天回访</span>' : esc((x.next_review||'').slice(5))+' 回访'}</span></div>`).join('')
+      : '<p class="muted">空的——没有积压错题，继续保持 ✨</p>';
+    const weak = (s.weak_topics||[]).filter(x=>x.score<0.8);
+    if(weak.length)
+      document.getElementById('wrong-list').innerHTML +=
+        `<p class="muted" style="margin-top:10px">📉 正确率偏低的知识点（&lt;80%）：${
+          weak.map(x=>`${SUBJ[x.subject]||''}${esc(x.name||x.topic_id)}`).slice(0,8).join('、')
+        }——可在「靶场」点「火力覆盖同类题」或用「战术沙盘」重讲</p>`;
+    loadBackups();
+    const p = await j('/api/programming/tasks');
+    const pend = p.items.filter(t=>t.status==='submitted'||t.status==='redo');
+    document.getElementById('verify-list').innerHTML = pend.length ? pend.map(t=>`
+      <div class="card" style="background:#fafbfe">
+        <b>${esc(t.title)}</b> <span class="muted">${esc(t.upload)}</span>
+        ${t.checklist.map((c,i)=>`<label class="row" style="font-size:14px"><input type="checkbox" id="ck-${esc(t.id)}-${i}" ${c?'checked':''}> ${esc(t.checklist[i])}</label>`).join('')}
+        <div class="row" style="margin-top:8px">
+          <button class="btn green" onclick="verify('${esc(t.id)}',true)">做到了，表扬 ✨</button>
+          <button class="btn" style="background:var(--amber)" onclick="verify('${esc(t.id)}',false)">再改改</button>
+        </div>
+      </div>`).join('') : '<p class="muted">学习期作品自愿上传——学习干员在 TurboWarp 做完导出 .sb3 传上来，你陪她对着要点勾一排、夸一处亮点就好。</p>';
+    await renderRewards();
+  }catch(e){ alert('家长 PIN 错误：' + e.message); }
+}
+async function renderRewards(){
+  const af = await j('/api/af/state');
+  renderWallet(af);
+  const rw = af.rewards || [];
+  loadRedeems();
+  document.getElementById('reward-list').innerHTML = rw.length ? rw.map(r=>`
+    <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0">
+      <span>🧱 ${r.cost} · ${esc(r.text)}${r.week_limit?' <span class="muted">（每周限 '+r.week_limit+' 次）</span>':''}</span>
+      <button class="btn ghost" style="padding:4px 10px" onclick="delReward('${esc(r.text).replace(/'/g,"\\'")}')">下架</button>
+    </div>`).join('') : '<p class="muted">还没有上架奖励。下面填一条——孩子攒够曼德尔砖就能来破译兑换。</p>';
+}
+async function loadRedeems(){
+  try{
+    const r = await j('/api/af/redeems', {headers:{'X-Parent-Pin':parentPin}});
+    document.getElementById('redeem-list').innerHTML = r.pending.length ? r.pending.map(x=>`
+      <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0">
+        <span>🧱 ${x.cost} · ${esc(x.text)} <span class="muted">${esc(x.at.slice(5,16).replace('T',' '))}</span></span>
+        <button class="btn green" style="padding:4px 10px" onclick="fulfill('${esc(x.id)}')">已兑现 ✓</button></div>`).join('')
+      : '<p class="muted">没有待兑现的奖励。</p>';
+  }catch(e){ document.getElementById('redeem-list').textContent = e.message; }
+}
+async function fulfill(id){
+  await j(`/api/af/redeems/${id}/fulfill`, {method:'POST', headers:{'X-Parent-Pin':parentPin}});
+  loadRedeems();
+}
+async function addReward(){
+  const text = document.getElementById('reward-text').value.trim();
+  const cost = Math.max(1, parseInt(document.getElementById('reward-cost').value)||1);
+  if(!text){ alert('请填奖励内容'); return; }
+  await j('/api/af/reward', {method:'POST', headers:{'Content-Type':'application/json','X-Parent-Pin':parentPin},
+    body:JSON.stringify({text, cost, week_limit: parseInt(document.getElementById('reward-wl').value)||0})});
+  document.getElementById('reward-text').value='';
+  renderRewards();
+}
+async function delReward(text){
+  await j('/api/af/reward', {method:'POST', headers:{'Content-Type':'application/json','X-Parent-Pin':parentPin},
+    body:JSON.stringify({text, remove:true})});
+  renderRewards();
+}
+async function loadBackups(){
+  try{
+    const b = await j('/api/admin/backups', {headers:{'X-Parent-Pin':parentPin}});
+    document.getElementById('backup-list').innerHTML = b.items.length
+      ? b.items.slice(0,8).map(x=>`${esc(x.name)}（${x.kb} KB）`).join(' · ') : '还没有备份';
+  }catch(e){ document.getElementById('backup-list').textContent = e.message; }
+}
+async function backupNow(){
+  try{
+    const r = await j('/api/admin/backup', {method:'POST', headers:{'X-Parent-Pin':parentPin}});
+    document.getElementById('backup-info').textContent = '✓ 已备份 ' + r.files.length + ' 项';
+    loadBackups();
+  }catch(e){ alert(e.message); }
+}
+async function verify(id, passed){
+  const items = await j('/api/programming/tasks');
+  const t = items.items.find(x=>x.id===id);
+  const checklist = t.checklist.map((_,i)=>document.getElementById(`ck-${id}-${i}`).checked);
+  await j(`/api/programming/${id}/verify`, {method:'POST',
+    headers:{'Content-Type':'application/json','X-Parent-Pin':parentPin},
+    body:JSON.stringify({checklist, passed})});
+  loadParent();
+}
+
+loadHome();
+setInterval(()=>{ if(!document.getElementById('v-today').classList.contains('hidden')) loadHome(); }, 60000);
+</script>
+</body>
+</html>

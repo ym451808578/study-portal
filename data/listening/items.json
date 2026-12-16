@@ -1,0 +1,535 @@
+[
+ {
+  "id": "ket-l01",
+  "part": 1,
+  "title": "Phone call to Grandma",
+  "brief": "听电话对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "Question one. You will hear a boy calling his grandma."
+   ],
+   [
+    "M",
+    "Hello, Grandma! This is Danny."
+   ],
+   [
+    "F",
+    "Oh, hello Danny! How are you?"
+   ],
+   [
+    "M",
+    "I'm fine, thanks. Grandma, can you come to my school on Friday? We have our Sports Day."
+   ],
+   [
+    "F",
+    "I'd love to, but Friday is difficult. What about Saturday?"
+   ],
+   [
+    "M",
+    "Saturday is great! It starts at nine o'clock in the morning, on the school playground."
+   ],
+   [
+    "N",
+    "What day will Grandma come to school?"
+   ],
+   [
+    "M",
+    "And what time does it start?"
+   ],
+   [
+    "F",
+    "Where is the Sports Day?"
+   ],
+   [
+    "N",
+    "You will hear the recording twice."
+   ],
+   [
+    "N",
+    "Now listen again."
+   ],
+   [
+    "M",
+    "Hello, Grandma! This is Danny."
+   ],
+   [
+    "F",
+    "Oh, hello Danny! How are you?"
+   ],
+   [
+    "M",
+    "I'm fine, thanks. Grandma, can you come to my school on Friday? We have our Sports Day."
+   ],
+   [
+    "F",
+    "I'd love to, but Friday is difficult. What about Saturday?"
+   ],
+   [
+    "M",
+    "Saturday is great! It starts at nine o'clock in the morning, on the school playground."
+   ],
+   [
+    "N",
+    "That is the end of question one."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Which day will Grandma come to school?",
+    "options": [
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "answer": "Saturday"
+   },
+   {
+    "q": "What time does the Sports Day start?",
+    "options": [
+     "8 o'clock",
+     "9 o'clock",
+     "10 o'clock"
+    ],
+    "answer": "9 o'clock"
+   },
+   {
+    "q": "Where is the Sports Day?",
+    "options": [
+     "In the classroom",
+     "In the park",
+     "On the school playground"
+    ],
+    "answer": "On the school playground"
+   }
+  ]
+ },
+ {
+  "id": "ket-l02",
+  "part": 1,
+  "title": "At the library",
+  "brief": "听通知，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "Question two. You will hear a girl talking to her friend about the school library."
+   ],
+   [
+    "M",
+    "The library is closed today, you know."
+   ],
+   [
+    "F",
+    "Closed? Why? It's Wednesday!"
+   ],
+   [
+    "M",
+    "There's a big clean today. But we can go tomorrow after class."
+   ],
+   [
+    "F",
+    "OK. I want to borrow a book about animals. Can I keep it for two weeks?"
+   ],
+   [
+    "M",
+    "Yes, two weeks. But don't forget: no food or drinks inside."
+   ],
+   [
+    "N",
+    "Why is the library closed today?"
+   ],
+   [
+    "M",
+    "When can the girl go to the library?"
+   ],
+   [
+    "F",
+    "How long can she keep the book?"
+   ],
+   [
+    "N",
+    "You will hear the recording twice. Now listen again."
+   ],
+   [
+    "M",
+    "The library is closed today, you know."
+   ],
+   [
+    "F",
+    "Closed? Why? It's Wednesday!"
+   ],
+   [
+    "M",
+    "There's a big clean today. But we can go tomorrow after class."
+   ],
+   [
+    "F",
+    "OK. I want to borrow a book about animals. Can I keep it for two weeks?"
+   ],
+   [
+    "M",
+    "Yes, two weeks. But don't forget: no food or drinks inside."
+   ],
+   [
+    "N",
+    "That is the end of question two."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Why is the library closed today?",
+    "options": [
+     "Because of a big clean",
+     "Because it's Sunday",
+     "Because of a test"
+    ],
+    "answer": "Because of a big clean"
+   },
+   {
+    "q": "When can the girl go to the library?",
+    "options": [
+     "Today",
+     "Tomorrow",
+     "Next week"
+    ],
+    "answer": "Tomorrow"
+   },
+   {
+    "q": "How long can she keep the book?",
+    "options": [
+     "One week",
+     "Two weeks",
+     "Three weeks"
+    ],
+    "answer": "Two weeks"
+   }
+  ]
+ },
+ {
+  "id": "ket-l03",
+  "part": 3,
+  "title": "Camping weekend",
+  "brief": "听一段关于露营的对话，补全句子，每空一词。",
+  "script": [
+   [
+    "N",
+    "Question three. You will hear a teacher talking to students about a camping weekend."
+   ],
+   [
+    "M",
+    "Right, everyone! On Saturday we're going camping by Green Lake. Please meet at school at half past eight, because the bus leaves at nine."
+   ],
+   [
+    "F",
+    "What should we bring, Mr. Green?"
+   ],
+   [
+    "M",
+    "Good question. Bring warm clothes — it gets cold at night near the lake. And bring a hat, because the sun is strong in the morning."
+   ],
+   [
+    "F",
+    "Can we swim in the lake?"
+   ],
+   [
+    "M",
+    "No, the water is too cold. But you can ride bikes — don't forget your bike if you want! And one more thing: bring your own lunch for Saturday."
+   ],
+   [
+    "F",
+    "What about dinner?"
+   ],
+   [
+    "M",
+    "We'll cook dinner together in the evening. We'll make soup and bread. Sunday morning we walk in the hills, and we come back to school at four in the afternoon."
+   ],
+   [
+    "N",
+    "Now read the questions and write a word for each space. You will hear the talk twice."
+   ],
+   [
+    "M",
+    "Right, everyone! On Saturday we're going camping by Green Lake. Please meet at school at half past eight, because the bus leaves at nine."
+   ],
+   [
+    "F",
+    "What should we bring, Mr. Green?"
+   ],
+   [
+    "M",
+    "Good question. Bring warm clothes — it gets cold at night near the lake. And bring a hat, because the sun is strong in the morning."
+   ],
+   [
+    "F",
+    "Can we swim in the lake?"
+   ],
+   [
+    "M",
+    "No, the water is too cold. But you can ride bikes — don't forget your bike if you want! And one more thing: bring your own lunch for Saturday."
+   ],
+   [
+    "F",
+    "What about dinner?"
+   ],
+   [
+    "M",
+    "We'll cook dinner together in the evening. We'll make soup and bread. Sunday morning we walk in the hills, and we come back to school at four in the afternoon."
+   ],
+   [
+    "N",
+    "That is the end of the recording."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "The students will go camping near a ____.",
+    "answer": "lake"
+   },
+   {
+    "q": "They must bring warm clothes because it is cold at ____.",
+    "answer": "night"
+   },
+   {
+    "q": "The students need to bring their ____ for Saturday.",
+    "answer": "lunch"
+   },
+   {
+    "q": "For dinner, they will make soup and ____.",
+    "answer": "bread"
+   },
+   {
+    "q": "The students come back to school at ____ o'clock on Sunday.",
+    "answer": "four"
+   }
+  ]
+ },
+ {
+  "id": "ket-l04",
+  "part": 4,
+  "title": "My best friend",
+  "brief": "听独白填空，每空一词。",
+  "script": [
+   [
+    "N",
+    "Question four. You will hear a girl talking about her best friend. Listen and write a word for each space. You will hear this twice."
+   ],
+   [
+    "F",
+    "Hi, my name is Lucy. My best friend is May. She is eleven years old, one year older than me. May is tall and she has long black hair."
+   ],
+   [
+    "F",
+    "May likes sports very much. She plays basketball every Tuesday and Thursday after school. She is in our school team!"
+   ],
+   [
+    "F",
+    "I like sport too, but my favourite subject at school is Art. May helps me with Maths, and I help her with Drawing. We often do homework together at my house on Sundays."
+   ],
+   [
+    "F",
+    "Next month, May wants to learn how to cook. I will teach her to make noodles. It's my favourite food!"
+   ],
+   [
+    "F",
+    "Hi, my name is Lucy. My best friend is May. She is eleven years old, one year older than me. May is tall and she has long black hair."
+   ],
+   [
+    "F",
+    "May likes sports very much. She plays basketball every Tuesday and Thursday after school. She is in our school team!"
+   ],
+   [
+    "F",
+    "I like sport too, but my favourite subject at school is Art. May helps me with Maths, and I help her with Drawing. We often do homework together at my house on Sundays."
+   ],
+   [
+    "F",
+    "Next month, May wants to learn how to cook. I will teach her to make noodles. It's my favourite food!"
+   ],
+   [
+    "N",
+    "That is the end of question four."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "May is ____ years old.",
+    "answer": "eleven"
+   },
+   {
+    "q": "May plays ____ after school on Tuesday and Thursday.",
+    "answer": "basketball"
+   },
+   {
+    "q": "Lucy's favourite subject is ____.",
+    "answer": "Art"
+   },
+   {
+    "q": "They do homework together on ____.",
+    "answer": "Sundays"
+   },
+   {
+    "q": "Lucy will teach May to make ____.",
+    "answer": "noodles"
+   }
+  ]
+ },
+ {
+  "id": "ket-l05",
+  "part": 5,
+  "title": "Spelling time",
+  "brief": "听写单词和数字。",
+  "script": [
+   [
+    "N",
+    "Question five. Listen and write the words and numbers you hear. You will hear each one twice."
+   ],
+   [
+    "F",
+    "Number one. Family. F-A-M-I-L-Y. Family."
+   ],
+   [
+    "M",
+    "Number two. Please write the number: one hundred and twenty-five. 125."
+   ],
+   [
+    "F",
+    "Number three. Weather. W-E-A-T-H-E-R. Weather."
+   ],
+   [
+    "M",
+    "Number four. Please write the day: Thursday. Thursday."
+   ],
+   [
+    "F",
+    "Number five. Beautiful. B-E-A-U-T-I-F-U-L. Beautiful."
+   ],
+   [
+    "N",
+    "That is the end of question five."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "1. Write the word:",
+    "answer": "family"
+   },
+   {
+    "q": "2. Write the number:",
+    "answer": "125"
+   },
+   {
+    "q": "3. Write the word:",
+    "answer": "weather"
+   },
+   {
+    "q": "4. Write the day:",
+    "answer": "Thursday"
+   },
+   {
+    "q": "5. Write the word:",
+    "answer": "beautiful"
+   }
+  ]
+ },
+ {
+  "id": "ket-l06",
+  "part": 1,
+  "title": "Birthday present",
+  "brief": "听对话选出正确答案。",
+  "script": [
+   [
+    "N",
+    "Question six. You will hear a boy and his dad planning a present."
+   ],
+   [
+    "F",
+    "Dad, Mum's birthday is next Monday. What present can we buy her?"
+   ],
+   [
+    "M",
+    "Good idea! She loves reading. Let's get her a book from the bookshop."
+   ],
+   [
+    "F",
+    "But she has many books already. How about some flowers?"
+   ],
+   [
+    "M",
+    "Hmm, flowers are nice, but they die quickly. Let's do both! A book and flowers. And you can make a birthday card at school."
+   ],
+   [
+    "F",
+    "Great. We can buy them on Saturday. Mum doesn't know anything!"
+   ],
+   [
+    "N",
+    "When is Mum's birthday?"
+   ],
+   [
+    "M",
+    "What did the dad want to buy first?"
+   ],
+   [
+    "F",
+    "When will they buy the presents?"
+   ],
+   [
+    "N",
+    "You will hear the recording twice. Now listen again."
+   ],
+   [
+    "F",
+    "Dad, Mum's birthday is next Monday. What present can we buy her?"
+   ],
+   [
+    "M",
+    "Good idea! She loves reading. Let's get her a book from the bookshop."
+   ],
+   [
+    "F",
+    "But she has many books already. How about some flowers?"
+   ],
+   [
+    "M",
+    "Hmm, flowers are nice, but they die quickly. Let's do both! A book and flowers. And you can make a birthday card at school."
+   ],
+   [
+    "F",
+    "Great. We can buy them on Saturday. Mum doesn't know anything!"
+   ],
+   [
+    "N",
+    "That is the end of question six."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "When is Mum's birthday?",
+    "options": [
+     "Saturday",
+     "Monday",
+     "Sunday"
+    ],
+    "answer": "Monday"
+   },
+   {
+    "q": "What did Dad want first?",
+    "options": [
+     "A book",
+     "Flowers",
+     "A card"
+    ],
+    "answer": "A book"
+   },
+   {
+    "q": "When will they buy the presents?",
+    "options": [
+     "Saturday",
+     "Monday",
+     "Friday"
+    ],
+    "answer": "Saturday"
+   }
+  ]
+ }
+]

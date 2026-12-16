@@ -1,0 +1,3481 @@
+{
+ "target": 550,
+ "total": 550,
+ "by_cat": {
+  "数字序数": 6,
+  "星期": 9,
+  "月份": 12,
+  "天气": 14,
+  "颜色": 12,
+  "职业": 16,
+  "食物饮品": 39,
+  "运动": 18,
+  "场所建筑": 34,
+  "衣物": 20,
+  "交通": 19,
+  "身体": 15,
+  "家庭人物": 23,
+  "学校用品": 24,
+  "动物": 23,
+  "自然地理": 24,
+  "家具房间": 23,
+  "形状方位": 18,
+  "媒体通讯": 19,
+  "时间频度": 30,
+  "高频动词": 152
+ },
+ "items": [
+  {
+   "id": "ket-1031",
+   "word": "number",
+   "cat": "数字序数",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0566",
+   "word": "first",
+   "cat": "数字序数",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1292",
+   "word": "second",
+   "cat": "数字序数",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0944",
+   "word": "million",
+   "cat": "数字序数",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0691",
+   "word": "half",
+   "cat": "数字序数",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0444",
+   "word": "double",
+   "cat": "数字序数",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0960",
+   "word": "monday",
+   "cat": "星期",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1581",
+   "word": "tuesday",
+   "cat": "星期",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1648",
+   "word": "wednesday",
+   "cat": "星期",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1528",
+   "word": "thursday",
+   "cat": "星期",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0599",
+   "word": "friday",
+   "cat": "星期",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1273",
+   "word": "saturday",
+   "cat": "星期",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1451",
+   "word": "sunday",
+   "cat": "星期",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1651",
+   "word": "weekend",
+   "cat": "星期",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1650",
+   "word": "weekday",
+   "cat": "星期",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0803",
+   "word": "january",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0548",
+   "word": "february",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0913",
+   "word": "march",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0074",
+   "word": "april",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0920",
+   "word": "may",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0816",
+   "word": "june",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0813",
+   "word": "july",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0092",
+   "word": "august",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1300",
+   "word": "september",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1035",
+   "word": "october",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1029",
+   "word": "november",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0393",
+   "word": "december",
+   "cat": "月份",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1453",
+   "word": "sunny",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0316",
+   "word": "cloudy",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1680",
+   "word": "windy",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1371",
+   "word": "snow",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1427",
+   "word": "storm",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1644",
+   "word": "weather",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1494",
+   "word": "temperature",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1589",
+   "word": "umbrella",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1214",
+   "word": "rain",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1215",
+   "word": "raincoat",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0748",
+   "word": "hot",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0324",
+   "word": "cold",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1634",
+   "word": "warm",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0348",
+   "word": "cool",
+   "cat": "天气",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1230",
+   "word": "red",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0166",
+   "word": "blue",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0673",
+   "word": "green",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1711",
+   "word": "yellow",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0158",
+   "word": "black",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1665",
+   "word": "white",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1062",
+   "word": "orange",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1195",
+   "word": "purple",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0206",
+   "word": "brown",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1137",
+   "word": "pink",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0674",
+   "word": "grey",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0328",
+   "word": "colour",
+   "cat": "颜色",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1487",
+   "word": "teacher",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0435",
+   "word": "doctor",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1032",
+   "word": "nurse",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0457",
+   "word": "driver",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0541",
+   "word": "farmer",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0488",
+   "word": "engineer",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1158",
+   "word": "police",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1284",
+   "word": "scientist",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1706",
+   "word": "writer",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1340",
+   "word": "singer",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0383",
+   "word": "dancer",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0012",
+   "word": "actor",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0344",
+   "word": "cook",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0302",
+   "word": "cleaner",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0926",
+   "word": "mechanic",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1136",
+   "word": "pilot",
+   "cat": "职业",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0072",
+   "word": "apple",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0109",
+   "word": "banana",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0195",
+   "word": "bread",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0220",
+   "word": "butter",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0231",
+   "word": "cake",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0280",
+   "word": "cheese",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0286",
+   "word": "chicken",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0290",
+   "word": "chocolate",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0478",
+   "word": "egg",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0569",
+   "word": "fish",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0925",
+   "word": "meat",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0943",
+   "word": "milk",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1242",
+   "word": "rice",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1268",
+   "word": "salad",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1272",
+   "word": "sandwich",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1394",
+   "word": "soup",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1612",
+   "word": "vegetable",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0607",
+   "word": "fruit",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0812",
+   "word": "juice",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1640",
+   "word": "water",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1485",
+   "word": "tea",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0322",
+   "word": "coffee",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1445",
+   "word": "sugar",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1270",
+   "word": "salt",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1175",
+   "word": "potato",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1546",
+   "word": "tomato",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1054",
+   "word": "onion",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0251",
+   "word": "carrot",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1139",
+   "word": "pizza",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0198",
+   "word": "breakfast",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0898",
+   "word": "lunch",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0422",
+   "word": "dinner",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0923",
+   "word": "meal",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1368",
+   "word": "snack",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0411",
+   "word": "dessert",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0346",
+   "word": "cookie",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0156",
+   "word": "biscuit",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0762",
+   "word": "ice cream",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0853",
+   "word": "lemon",
+   "cat": "食物饮品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0585",
+   "word": "football",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0114",
+   "word": "basketball",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1495",
+   "word": "tennis",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1470",
+   "word": "swimming",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1263",
+   "word": "running",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0379",
+   "word": "cycling",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1353",
+   "word": "skating",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1355",
+   "word": "skiing",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0104",
+   "word": "badminton",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0113",
+   "word": "baseball",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1622",
+   "word": "volleyball",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0736",
+   "word": "hockey",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1210",
+   "word": "race",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0917",
+   "word": "match",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1488",
+   "word": "team",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1287",
+   "word": "score",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0644",
+   "word": "goal",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0516",
+   "word": "exercise",
+   "cat": "运动",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1281",
+   "word": "school",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0747",
+   "word": "hospital",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0862",
+   "word": "library",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0292",
+   "word": "cinema",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1510",
+   "word": "theatre",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0985",
+   "word": "museum",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1089",
+   "word": "park",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1318",
+   "word": "shop",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1454",
+   "word": "supermarket",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1239",
+   "word": "restaurant",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0749",
+   "word": "hotel",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1418",
+   "word": "station",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0035",
+   "word": "airport",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0111",
+   "word": "bank",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0540",
+   "word": "farm",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0122",
+   "word": "beach",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1723",
+   "word": "zoo",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1149",
+   "word": "playground",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1410",
+   "word": "stadium",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1163",
+   "word": "pool",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0915",
+   "word": "market",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0176",
+   "word": "bookshop",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0217",
+   "word": "bus stop",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0300",
+   "word": "classroom",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1042",
+   "word": "office",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0530",
+   "word": "factory",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0256",
+   "word": "castle",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0199",
+   "word": "bridge",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1250",
+   "word": "road",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1432",
+   "word": "street",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0618",
+   "word": "garden",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1409",
+   "word": "square",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0266",
+   "word": "centre",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0229",
+   "word": "cafe",
+   "cat": "场所建筑",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1316",
+   "word": "shirt",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1356",
+   "word": "skirt",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0453",
+   "word": "dress",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1317",
+   "word": "shoe",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1378",
+   "word": "sock",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0320",
+   "word": "coat",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0801",
+   "word": "jacket",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1467",
+   "word": "sweater",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0700",
+   "word": "hat",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0239",
+   "word": "cap",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0642",
+   "word": "glove",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1279",
+   "word": "scarf",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1532",
+   "word": "tie",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1596",
+   "word": "uniform",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0178",
+   "word": "boot",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1323",
+   "word": "short",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1580",
+   "word": "t-shirt",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0805",
+   "word": "jeans",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1155",
+   "word": "pocket",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1349",
+   "word": "size",
+   "cat": "衣物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0211",
+   "word": "bus",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0244",
+   "word": "car",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1566",
+   "word": "train",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0149",
+   "word": "bike",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0147",
+   "word": "bicycle",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1484",
+   "word": "taxi",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1142",
+   "word": "plane",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1315",
+   "word": "ship",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0169",
+   "word": "boat",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1570",
+   "word": "tram",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1592",
+   "word": "underground",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0970",
+   "word": "motorbike",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0716",
+   "word": "helicopter",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1529",
+   "word": "ticket",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0811",
+   "word": "journey",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1574",
+   "word": "trip",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1572",
+   "word": "travel",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1096",
+   "word": "passenger",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1146",
+   "word": "platform",
+   "cat": "交通",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0706",
+   "word": "head",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0694",
+   "word": "hand",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0584",
+   "word": "foot",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0076",
+   "word": "arm",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0852",
+   "word": "leg",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0527",
+   "word": "eye",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0470",
+   "word": "ear",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1023",
+   "word": "nose",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0974",
+   "word": "mouth",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1551",
+   "word": "tooth",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0690",
+   "word": "hair",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1000",
+   "word": "neck",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0563",
+   "word": "finger",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0100",
+   "word": "back",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0528",
+   "word": "face",
+   "cat": "身体",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0535",
+   "word": "family",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0546",
+   "word": "father",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0969",
+   "word": "mother",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0205",
+   "word": "brother",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1344",
+   "word": "sister",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0663",
+   "word": "grandfather",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0665",
+   "word": "grandmother",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0667",
+   "word": "grandparent",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1590",
+   "word": "uncle",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0093",
+   "word": "aunt",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0359",
+   "word": "cousin",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1388",
+   "word": "son",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0389",
+   "word": "daughter",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0099",
+   "word": "baby",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0287",
+   "word": "child",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0190",
+   "word": "boy",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0634",
+   "word": "girl",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0601",
+   "word": "friend",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0908",
+   "word": "man",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1687",
+   "word": "woman",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1112",
+   "word": "people",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1490",
+   "word": "teenager",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1003",
+   "word": "neighbour",
+   "cat": "家庭人物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0173",
+   "word": "book",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1105",
+   "word": "pen",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1107",
+   "word": "pencil",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0105",
+   "word": "bag",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1260",
+   "word": "ruler",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1257",
+   "word": "rubber",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0496",
+   "word": "eraser",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0410",
+   "word": "desk",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0272",
+   "word": "chair",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0159",
+   "word": "blackboard",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1026",
+   "word": "notebook",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1085",
+   "word": "paper",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1193",
+   "word": "pupil",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0740",
+   "word": "homework",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0858",
+   "word": "lesson",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1440",
+   "word": "subject",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1500",
+   "word": "test",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0414",
+   "word": "dictionary",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1079",
+   "word": "paint",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0207",
+   "word": "brush",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1285",
+   "word": "scissors",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0338",
+   "word": "computer",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0821",
+   "word": "keyboard",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1288",
+   "word": "screen",
+   "cat": "学校用品",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0437",
+   "word": "dog",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0257",
+   "word": "cat",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0746",
+   "word": "horse",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0361",
+   "word": "cow",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1312",
+   "word": "sheep",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0153",
+   "word": "bird",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0463",
+   "word": "duck",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1209",
+   "word": "rabbit",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0973",
+   "word": "mouse",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0962",
+   "word": "monkey",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0481",
+   "word": "elephant",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0871",
+   "word": "lion",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1533",
+   "word": "tiger",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0124",
+   "word": "bear",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1084",
+   "word": "panda",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1370",
+   "word": "snake",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0604",
+   "word": "frog",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0782",
+   "word": "insect",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0221",
+   "word": "butterfly",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0132",
+   "word": "bee",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1121",
+   "word": "pet",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1681",
+   "word": "wing",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1477",
+   "word": "tail",
+   "cat": "动物",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1573",
+   "word": "tree",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0576",
+   "word": "flower",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0671",
+   "word": "grass",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0591",
+   "word": "forest",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0972",
+   "word": "mountain",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1249",
+   "word": "river",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0835",
+   "word": "lake",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1289",
+   "word": "sea",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1033",
+   "word": "ocean",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0797",
+   "word": "island",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0727",
+   "word": "hill",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0553",
+   "word": "field",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1357",
+   "word": "sky",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1450",
+   "word": "sun",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0965",
+   "word": "moon",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1416",
+   "word": "star",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0315",
+   "word": "cloud",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1677",
+   "word": "wind",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1252",
+   "word": "rock",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0677",
+   "word": "ground",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1697",
+   "word": "world",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0355",
+   "word": "country",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0295",
+   "word": "city",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1617",
+   "word": "village",
+   "cat": "自然地理",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0751",
+   "word": "house",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0739",
+   "word": "home",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1254",
+   "word": "room",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0442",
+   "word": "door",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1678",
+   "word": "window",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1630",
+   "word": "wall",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0575",
+   "word": "floor",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1253",
+   "word": "roof",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1474",
+   "word": "table",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0130",
+   "word": "bed",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0830",
+   "word": "kitchen",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0118",
+   "word": "bathroom",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0131",
+   "word": "bedroom",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0877",
+   "word": "living room",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1379",
+   "word": "sofa",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0836",
+   "word": "lamp",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0309",
+   "word": "clock",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0950",
+   "word": "mirror",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1314",
+   "word": "shelf",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1413",
+   "word": "stairs",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0261",
+   "word": "ceiling",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0820",
+   "word": "key",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0189",
+   "word": "box",
+   "cat": "家具房间",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0293",
+   "word": "circle",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0713",
+   "word": "heart",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0850",
+   "word": "left",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1246",
+   "word": "right",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0606",
+   "word": "front",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0138",
+   "word": "behind",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1012",
+   "word": "next to",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0146",
+   "word": "between",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1060",
+   "word": "opposite",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0005",
+   "word": "above",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0141",
+   "word": "below",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1591",
+   "word": "under",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0998",
+   "word": "near",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0539",
+   "word": "far",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0939",
+   "word": "middle",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0350",
+   "word": "corner",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1554",
+   "word": "top",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0187",
+   "word": "bottom",
+   "cat": "形状方位",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1125",
+   "word": "phone",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0955",
+   "word": "mobile",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0484",
+   "word": "email",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0934",
+   "word": "message",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0791",
+   "word": "internet",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1647",
+   "word": "website",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1126",
+   "word": "photo",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0235",
+   "word": "camera",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1492",
+   "word": "television",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1212",
+   "word": "radio",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1010",
+   "word": "newspaper",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0902",
+   "word": "magazine",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1009",
+   "word": "news",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1190",
+   "word": "programme",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1614",
+   "word": "video",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0616",
+   "word": "game",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0987",
+   "word": "music",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1389",
+   "word": "song",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0557",
+   "word": "film",
+   "cat": "媒体通讯",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1542",
+   "word": "today",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1547",
+   "word": "tomorrow",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1713",
+   "word": "yesterday",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0967",
+   "word": "morning",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0026",
+   "word": "afternoon",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0500",
+   "word": "evening",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1014",
+   "word": "night",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1019",
+   "word": "noon",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0940",
+   "word": "midnight",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0750",
+   "word": "hour",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0949",
+   "word": "minute",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1649",
+   "word": "week",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0963",
+   "word": "month",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1710",
+   "word": "year",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1030",
+   "word": "now",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0471",
+   "word": "early",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0841",
+   "word": "late",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0050",
+   "word": "always",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1043",
+   "word": "often",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1386",
+   "word": "sometimes",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1608",
+   "word": "usually",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1007",
+   "word": "never",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0503",
+   "word": "every",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1515",
+   "word": "then",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0025",
+   "word": "after",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0134",
+   "word": "before",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1661",
+   "word": "when",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-1536",
+   "word": "time",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0388",
+   "word": "date",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0390",
+   "word": "day",
+   "cat": "时间频度",
+   "layer": "L1"
+  },
+  {
+   "id": "ket-0774",
+   "word": "in",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 227
+  },
+  {
+   "id": "ket-0702",
+   "word": "have",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 197
+  },
+  {
+   "id": "ket-1051",
+   "word": "on",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 128
+  },
+  {
+   "id": "ket-0643",
+   "word": "go",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 96
+  },
+  {
+   "id": "ket-0121",
+   "word": "be",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 95
+  },
+  {
+   "id": "ket-1516",
+   "word": "there",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 83
+  },
+  {
+   "id": "ket-0434",
+   "word": "do",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 80
+  },
+  {
+   "id": "ket-1024",
+   "word": "not",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 69
+  },
+  {
+   "id": "ket-0241",
+   "word": "can",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 68
+  },
+  {
+   "id": "ket-0624",
+   "word": "get",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 67
+  },
+  {
+   "id": "ket-1675",
+   "word": "will ('ll)",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 66
+  },
+  {
+   "id": "ket-0083",
+   "word": "as",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 62
+  },
+  {
+   "id": "ket-0868",
+   "word": "like",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 52
+  },
+  {
+   "id": "ket-1478",
+   "word": "take",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 51
+  },
+  {
+   "id": "ket-1613",
+   "word": "very",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 49
+  },
+  {
+   "id": "ket-1600",
+   "word": "up",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 45
+  },
+  {
+   "id": "ket-0038",
+   "word": "all",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 42
+  },
+  {
+   "id": "ket-1068",
+   "word": "out",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 42
+  },
+  {
+   "id": "ket-0905",
+   "word": "make",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 39
+  },
+  {
+   "id": "ket-0881",
+   "word": "look",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 38
+  },
+  {
+   "id": "ket-1325",
+   "word": "should",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 37
+  },
+  {
+   "id": "ket-1294",
+   "word": "see",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 34
+  },
+  {
+   "id": "ket-1151",
+   "word": "please",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 32
+  },
+  {
+   "id": "ket-0636",
+   "word": "give",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 31
+  },
+  {
+   "id": "ket-0966",
+   "word": "more",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 30
+  },
+  {
+   "id": "ket-1147",
+   "word": "play",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 30
+  },
+  {
+   "id": "ket-1632",
+   "word": "want",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 30
+  },
+  {
+   "id": "ket-0004",
+   "word": "about",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 28
+  },
+  {
+   "id": "ket-0330",
+   "word": "come",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 28
+  },
+  {
+   "id": "ket-0990",
+   "word": "must",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 27
+  },
+  {
+   "id": "ket-1693",
+   "word": "work",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 27
+  },
+  {
+   "id": "ket-0849",
+   "word": "leave",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 26
+  },
+  {
+   "id": "ket-1015",
+   "word": "no",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 26
+  },
+  {
+   "id": "ket-1702",
+   "word": "would",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 26
+  },
+  {
+   "id": "ket-0753",
+   "word": "how",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 24
+  },
+  {
+   "id": "ket-0834",
+   "word": "know",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 24
+  },
+  {
+   "id": "ket-1374",
+   "word": "so",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 24
+  },
+  {
+   "id": "ket-0817",
+   "word": "just",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 22
+  },
+  {
+   "id": "ket-1521",
+   "word": "think",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 22
+  },
+  {
+   "id": "ket-1605",
+   "word": "use",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 22
+  },
+  {
+   "id": "ket-1654",
+   "word": "well",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 22
+  },
+  {
+   "id": "ket-0145",
+   "word": "better",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 21
+  },
+  {
+   "id": "ket-0445",
+   "word": "down",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 21
+  },
+  {
+   "id": "ket-0876",
+   "word": "live",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 21
+  },
+  {
+   "id": "ket-0928",
+   "word": "meet",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 21
+  },
+  {
+   "id": "ket-1493",
+   "word": "tell",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 21
+  },
+  {
+   "id": "ket-1550",
+   "word": "too",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 21
+  },
+  {
+   "id": "ket-0982",
+   "word": "much",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 20
+  },
+  {
+   "id": "ket-1002",
+   "word": "need",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 20
+  },
+  {
+   "id": "ket-1040",
+   "word": "off",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 20
+  },
+  {
+   "id": "ket-1218",
+   "word": "read",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 20
+  },
+  {
+   "id": "ket-0721",
+   "word": "here",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 19
+  },
+  {
+   "id": "ket-1198",
+   "word": "put",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 19
+  },
+  {
+   "id": "ket-0477",
+   "word": "eat",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 18
+  },
+  {
+   "id": "ket-1277",
+   "word": "say",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 18
+  },
+  {
+   "id": "ket-0222",
+   "word": "buy",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 17
+  },
+  {
+   "id": "ket-1261",
+   "word": "run",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 17
+  },
+  {
+   "id": "ket-0233",
+   "word": "call",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 16
+  },
+  {
+   "id": "ket-1390",
+   "word": "soon",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 16
+  },
+  {
+   "id": "ket-1676",
+   "word": "win",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 16
+  },
+  {
+   "id": "ket-0696",
+   "word": "happen",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 15
+  },
+  {
+   "id": "ket-0718",
+   "word": "help",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 15
+  },
+  {
+   "id": "ket-0819",
+   "word": "keep",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 15
+  },
+  {
+   "id": "ket-1583",
+   "word": "turn",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 15
+  },
+  {
+   "id": "ket-1704",
+   "word": "write",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 15
+  },
+  {
+   "id": "ket-0084",
+   "word": "ask",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 14
+  },
+  {
+   "id": "ket-0354",
+   "word": "could",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 14
+  },
+  {
+   "id": "ket-0499",
+   "word": "even",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 14
+  },
+  {
+   "id": "ket-0859",
+   "word": "let",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 14
+  },
+  {
+   "id": "ket-1639",
+   "word": "watch",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 14
+  },
+  {
+   "id": "ket-0533",
+   "word": "fall",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 13
+  },
+  {
+   "id": "ket-0712",
+   "word": "hear",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 13
+  },
+  {
+   "id": "ket-1074",
+   "word": "over",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 13
+  },
+  {
+   "id": "ket-1398",
+   "word": "speak",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 13
+  },
+  {
+   "id": "ket-1643",
+   "word": "wear",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 13
+  },
+  {
+   "id": "ket-0455",
+   "word": "drink",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 12
+  },
+  {
+   "id": "ket-1011",
+   "word": "next",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 12
+  },
+  {
+   "id": "ket-1056",
+   "word": "only",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 12
+  },
+  {
+   "id": "ket-1057",
+   "word": "open",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 12
+  },
+  {
+   "id": "ket-1438",
+   "word": "study",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 12
+  },
+  {
+   "id": "ket-1469",
+   "word": "swim",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 12
+  },
+  {
+   "id": "ket-1578",
+   "word": "try",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 12
+  },
+  {
+   "id": "ket-0243",
+   "word": "cannot",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 11
+  },
+  {
+   "id": "ket-0699",
+   "word": "hard",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 11
+  },
+  {
+   "id": "ket-1417",
+   "word": "start",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 11
+  },
+  {
+   "id": "ket-1419",
+   "word": "stay",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 11
+  },
+  {
+   "id": "ket-1481",
+   "word": "talk",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 11
+  },
+  {
+   "id": "ket-0135",
+   "word": "begin",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 10
+  },
+  {
+   "id": "ket-0560",
+   "word": "find",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 10
+  },
+  {
+   "id": "ket-1222",
+   "word": "really",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 10
+  },
+  {
+   "id": "ket-1345",
+   "word": "sit",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 10
+  },
+  {
+   "id": "ket-1425",
+   "word": "stop",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 10
+  },
+  {
+   "id": "ket-1623",
+   "word": "wait",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 10
+  },
+  {
+   "id": "ket-0273",
+   "word": "change",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 9
+  },
+  {
+   "id": "ket-0757",
+   "word": "hurry",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 9
+  },
+  {
+   "id": "ket-0846",
+   "word": "learn",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 9
+  },
+  {
+   "id": "ket-0919",
+   "word": "matter",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 9
+  },
+  {
+   "id": "ket-1358",
+   "word": "sleep",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 9
+  },
+  {
+   "id": "ket-1403",
+   "word": "spend",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 9
+  },
+  {
+   "id": "ket-1415",
+   "word": "stand",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 9
+  },
+  {
+   "id": "ket-1628",
+   "word": "walk",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 9
+  },
+  {
+   "id": "ket-0096",
+   "word": "away",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 8
+  },
+  {
+   "id": "ket-0549",
+   "word": "feel",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 8
+  },
+  {
+   "id": "ket-0891",
+   "word": "love",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 8
+  },
+  {
+   "id": "ket-1240",
+   "word": "return",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 8
+  },
+  {
+   "id": "ket-1295",
+   "word": "seem",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 8
+  },
+  {
+   "id": "ket-1327",
+   "word": "show",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 8
+  },
+  {
+   "id": "ket-1366",
+   "word": "smoke",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 8
+  },
+  {
+   "id": "ket-1422",
+   "word": "still",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 8
+  },
+  {
+   "id": "ket-1635",
+   "word": "wash",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 8
+  },
+  {
+   "id": "ket-0028",
+   "word": "again",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 7
+  },
+  {
+   "id": "ket-0079",
+   "word": "arrive",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 7
+  },
+  {
+   "id": "ket-0310",
+   "word": "close",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 7
+  },
+  {
+   "id": "ket-0449",
+   "word": "draw",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 7
+  },
+  {
+   "id": "ket-1095",
+   "word": "pass",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 7
+  },
+  {
+   "id": "ket-1141",
+   "word": "plan",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 7
+  },
+  {
+   "id": "ket-1662",
+   "word": "where",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 7
+  },
+  {
+   "id": "ket-0044",
+   "word": "almost",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0061",
+   "word": "answer",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0129",
+   "word": "become",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0208",
+   "word": "build",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0252",
+   "word": "carry",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0279",
+   "word": "check",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0352",
+   "word": "cost",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0415",
+   "word": "die",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0456",
+   "word": "drive",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0842",
+   "word": "later",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0873",
+   "word": "listen (to)",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-1102",
+   "word": "pay",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-1544",
+   "word": "together",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-1593",
+   "word": "understand",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-1669",
+   "word": "why",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 6
+  },
+  {
+   "id": "ket-0033",
+   "word": "agree",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0078",
+   "word": "around",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0202",
+   "word": "bring",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0258",
+   "word": "catch",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0307",
+   "word": "climb",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0394",
+   "word": "decide",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0406",
+   "word": "design",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0577",
+   "word": "fly",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0595",
+   "word": "free",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0679",
+   "word": "grow",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0681",
+   "word": "guess",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0809",
+   "word": "join",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0945",
+   "word": "mind",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-0968",
+   "word": "most",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-1052",
+   "word": "once",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-1063",
+   "word": "order",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-1187",
+   "word": "probably",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-1305",
+   "word": "shall",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-1505",
+   "word": "thank",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  },
+  {
+   "id": "ket-1699",
+   "word": "worry",
+   "cat": "高频动词",
+   "layer": "L2",
+   "hits": 5
+  }
+ ]
+}

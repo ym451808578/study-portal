@@ -1,0 +1,34 @@
+# 本地配置与密钥
+.env
+.env.*
+!.env.example
+model_catalog.json
+**/model_catalog.json
+
+# Python
+__pycache__/
+*.py[cod]
+
+# macOS / 编辑器
+.DS_Store
+.vscode/
+.idea/
+
+# 运行时数据库、学习记录与家庭隐私
+backups/
+data/portal.db*
+data/af_wallet*.json
+data/*_progress.json
+data/child-account.txt
+data/uploads/
+
+# 大体积生成音频（需在本地自行生成）
+data/listening/audio/
+data/listening/dict/
+data/listening/vocab/
+
+# 临时与历史副本
+*.bak
+*.bak-*
+*.bak.*
+*.tmp

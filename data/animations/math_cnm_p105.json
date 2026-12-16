@@ -1,0 +1,33 @@
+{
+ "title": "平行四边形的对边",
+ "steps": [
+  {
+   "kind": "read",
+   "text": "读题：这道题问平行四边形的对边是什么样的。"
+  },
+  {
+   "kind": "model",
+   "text": "建模：平行四边形有两组对边，比比它们的方向和长短。"
+  },
+  {
+   "kind": "solve",
+   "text": "先看方向：上下对边互相平行，左右对边也互相平行。",
+   "formula": "AB ∥ CD，AD ∥ BC"
+  },
+  {
+   "kind": "solve",
+   "text": "再看长短：用尺子量一量，两组对边分别一样长。",
+   "formula": "AB = CD，AD = BC"
+  },
+  {
+   "kind": "answer",
+   "text": "答：平行四边形的对边平行且相等。",
+   "formula": "对边平行且相等"
+  }
+ ],
+ "topic_id": "cnm_p105",
+ "subject": "math",
+ "question": "平行四边形的对边怎样？",
+ "answer": "对边平行且相等",
+ "generated_at": "2026-12-15T22:14:51"
+}

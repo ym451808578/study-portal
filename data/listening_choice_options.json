@@ -1,0 +1,24 @@
+{
+  "_说明": "听力填空题在'选择题阶段'使用的选项。key=条目id，子key=题号(从0开始)。正确答案必须在列表中；顺序会按固定种子打乱。可随时编辑，热加载。",
+  "ket-l03": {
+    "0": ["lake", "hill", "river"],
+    "1": ["morning", "night", "afternoon"],
+    "2": ["breakfast", "lunch", "dinner"],
+    "3": ["bread", "rice", "noodles"],
+    "4": ["two", "four", "nine"]
+  },
+  "ket-l04": {
+    "0": ["ten", "eleven", "twelve"],
+    "1": ["football", "basketball", "tennis"],
+    "2": ["Art", "Maths", "Music"],
+    "3": ["Saturdays", "Sundays", "Tuesdays"],
+    "4": ["noodles", "rice", "cakes"]
+  },
+  "ket-l05": {
+    "0": ["family", "famliy", "fimaly"],
+    "1": ["115", "125", "152"],
+    "2": ["weather", "wheather", "wether"],
+    "3": ["Tuesday", "Thursday", "Saturday"],
+    "4": ["beautiful", "beatiful", "beautifull"]
+  }
+}
