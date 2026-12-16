@@ -70,6 +70,13 @@ def init_db() -> None:
             CREATE TABLE IF NOT EXISTS sessions(
               id TEXT PRIMARY KEY, subject TEXT, items TEXT, created_at TEXT
             );
+            CREATE TABLE IF NOT EXISTS exam_sessions(
+              id TEXT PRIMARY KEY, subject TEXT, paper_id TEXT, items TEXT, created_at TEXT
+            );
+            CREATE TABLE IF NOT EXISTS exam_results(
+              id INTEGER PRIMARY KEY AUTOINCREMENT, paper_id TEXT, subject TEXT,
+              score INTEGER, total INTEGER, created_at TEXT
+            );
             CREATE TABLE IF NOT EXISTS events(
               id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT, kind TEXT,
               subject TEXT, topic_id TEXT, detail TEXT, created_at TEXT
@@ -1083,10 +1090,84 @@ def ccl_judge(item: dict, user: str, correct: str) -> bool:
 
 class QuizStart(BaseModel):
     subject: str
-    mode: str = "diagnose"          # diagnose | practice | wrongbook
+    mode: str = "diagnose"          # diagnose | practice | wrongbook | exam
     topic_id: str = ""
     limit: int = 10
     week: int = 0                   # 四上复习计划第几周（1..5），仅 math/diagnose 生效
+    paper_id: str = ""              # 真题卷 ID，mode=exam 时必填
+
+
+# ---------------------------------------------------------------- 真题实战（广州各区期末卷）
+EXAM_DIR = DATA_DIR / "exam_papers"
+EXAM_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def _exam_load(paper_id: str) -> dict:
+    """读一份真题卷 JSON；id 只允许 [a-z0-9_] 防路径注入。"""
+    if not re.fullmatch(r"[a-z0-9_]+", paper_id or ""):
+        raise HTTPException(400, "bad paper id")
+    path = EXAM_DIR / f"{paper_id}.json"
+    if not path.exists():
+        raise HTTPException(404, "paper not found")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@app.get("/api/exam/papers")
+def exam_papers():
+    """列出可用的真题卷（含模块分值概览与做题记录）。"""
+    out = []
+    for path in sorted(EXAM_DIR.glob("*.json")):
+        try:
+            d = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        attempts = []
+        with closing(db()) as c:
+            attempts = [dict(r) for r in c.execute(
+                "SELECT * FROM exam_results WHERE paper_id=? ORDER BY created_at DESC LIMIT 5",
+                (d["id"],))]
+        best = max((a["score"] for a in attempts), default=None)
+        out.append({"id": d["id"], "subject": d["subject"], "title": d["title"],
+                    "source": d.get("source", ""), "minutes": d.get("minutes", 60),
+                    "total_score": d.get("total_score", 100),
+                    "modules": d.get("modules", []),
+                    "count": len(d.get("items", [])),
+                    "attempts": len(attempts), "best": best})
+    return {"papers": out}
+
+
+@app.post("/api/quiz/start")
+def quiz_start(body: QuizStart):
+    base, kg_subject, grade = route(body.subject)
+    items = []
+    if body.mode == "exam" and body.paper_id:
+        paper = _exam_load(body.paper_id)
+        if paper.get("subject") != body.subject:
+            raise HTTPException(400, "subject mismatch")
+        for it in paper["items"]:
+            if it.get("essay"):        # 习作题：在线只记提纲思路，交给家长纸笔评分
+                continue
+            row = {"id": it["id"], "topic_id": f"exam:{paper['id']}:{it['id']}",
+                   "name": it["module"], "item_subject": body.subject,
+                   "question": it["question"], "answer": it["answer"],
+                   "qtype": it["qtype"], "score": it.get("score", 0), "domain": ""}
+            if it["qtype"] == "choice":
+                row["options"] = it["options"]
+            row["explanation"] = it.get("explanation", "")
+            row["module"] = it["module"]
+            items.append(row)
+        qid = uuid.uuid4().hex[:12]
+        with closing(db()) as c:
+            c.execute("INSERT INTO exam_sessions(id,subject,paper_id,items,created_at) "
+                      "VALUES(?,?,?,?,?)",
+                      (qid, body.subject, paper["id"], json.dumps(items, ensure_ascii=False),
+                       datetime.now().isoformat(timespec="seconds")))
+            c.commit()
+        return {"quiz_id": qid, "subject": body.subject, "mode": "exam",
+                "paper": {"id": paper["id"], "title": paper["title"],
+                          "modules": paper.get("modules", []), "minutes": paper.get("minutes", 60),
+                          "total_score": paper.get("total_score", 100)},
+                "items": [{k: v for k, v in it.items() if k != "answer"} for it in items]}
 
 
 @app.post("/api/quiz/start")
@@ -1183,12 +1264,24 @@ class QuizSubmit(BaseModel):
 def quiz_submit(quiz_id: str, body: QuizSubmit):
     with closing(db()) as c:
         row = c.execute("SELECT * FROM sessions WHERE id=?", (quiz_id,)).fetchone()
+        is_exam = False
+        paper_id = ""
+        if not row:
+            row = c.execute("SELECT * FROM exam_sessions WHERE id=?", (quiz_id,)).fetchone()
+            if row:
+                is_exam = True
+                paper_id = row["paper_id"]
         if not row:
             raise HTTPException(404, "quiz not found or already submitted")
         items = json.loads(row["items"])
         subject = row["subject"]
-        c.execute("DELETE FROM sessions WHERE id=?", (quiz_id,))
+        if is_exam:
+            c.execute("DELETE FROM exam_sessions WHERE id=?", (quiz_id,))
+        else:
+            c.execute("DELETE FROM sessions WHERE id=?", (quiz_id,))
         c.commit()
+    if is_exam:
+        return _exam_submit(quiz_id, paper_id, subject, items, body)
     base, kg_subject, _ = route(subject)
     results, mastered_ids, failed_ids = [], [], []
     now = datetime.now().isoformat(timespec="seconds")
@@ -1265,6 +1358,92 @@ def quiz_submit(quiz_id: str, body: QuizSubmit):
             task_ev = _complete_task(["diagnose"], subject=subject, acc=acc, note="靶场战利品")
     return {"total": total, "mastered": len(mastered_ids), "accuracy": acc,
             "results": results, "root_gaps": root_gaps, "answered": answered, "task": task_ev}
+
+
+def _exam_submit(quiz_id: str, paper_id: str, subject: str,
+                 items: list, body: "QuizSubmit") -> dict:
+    """真题卷判分：按题分计分、按模块汇总；错题入错题本走 1/3/7 天间隔复习。"""
+    results, mod_stat = [], {}
+    mastered_ids, failed_ids = [], []
+    now = datetime.now().isoformat(timespec="seconds")
+    got_score = 0
+    for it in items:
+        tid = it["topic_id"]
+        user_ans = str(body.answers.get(it["id"], ""))
+        opts = it.get("options") or []
+        if it.get("qtype") in ("choice", "judge") and opts:
+            ua = norm(user_ans)
+            ca = norm(it["answer"])
+            if it["qtype"] == "judge":
+                ua = "对" if ua in _EQUIV["对"] else ("不对" if ua in _EQUIV["不对"] else ua)
+                ca = "对" if ca in _EQUIV["对"] else ("不对" if ca in _EQUIV["不对"] else ca)
+            ok = ua == ca
+        else:
+            score = grade_answer(user_ans, it["answer"])
+            ok = score >= 0.8
+        sc = it.get("score", 0)
+        got = sc if ok else 0
+        got_score += got
+        mod = it.get("module", "")
+        m = mod_stat.setdefault(mod, {"got": 0, "full": 0, "wrong": 0})
+        m["got"] += got
+        m["full"] += sc
+        m["wrong"] += 0 if ok else 1
+        results.append({"id": it["id"], "topic_id": tid, "subject": subject,
+                        "name": it["name"], "module": mod,
+                        "question": it["question"], "user_answer": user_ans,
+                        "correct_answer": it["answer"], "score": got, "full": sc,
+                        "mastered": ok, "explanation": it.get("explanation", "")})
+        (mastered_ids if ok else failed_ids).append((subject, tid))
+        with closing(db()) as c:
+            today_d = date.today()
+            if ok:
+                wb = c.execute("SELECT stage, next_review FROM wrongbook WHERE topic_id=?",
+                               (tid,)).fetchone()
+                if wb and wb["stage"] < SRS_DONE and (wb["next_review"] or "") <= today_d.isoformat():
+                    st, nxt = srs_after_right(wb["stage"], today_d)
+                    c.execute("UPDATE wrongbook SET stage=?, next_review=?, "
+                              "right_streak=right_streak+1 WHERE topic_id=?", (st, nxt, tid))
+            else:
+                c.execute(
+                    "INSERT INTO wrongbook(topic_id,subject,name,question,answer,last_wrong,"
+                    "right_streak,retries,stage,next_review) VALUES(?,?,?,?,?,?,0,1,0,?) "
+                    "ON CONFLICT(topic_id) DO UPDATE SET name=excluded.name, "
+                    "question=excluded.question, answer=excluded.answer, "
+                    "last_wrong=excluded.last_wrong, right_streak=0, stage=0, "
+                    "next_review=excluded.next_review, retries=wrongbook.retries+1",
+                    (tid, subject, it["name"], it["question"], it["answer"],
+                     today_d.isoformat(), (today_d + timedelta(days=SRS_GAPS[0])).isoformat()))
+            c.commit()
+    paper = _exam_load(paper_id)
+    paper_total = paper.get("total_score", 100)
+    # 习作分（家长纸笔评分）不计入在线得分，界面另行提示
+    acc = round(100 * got_score / max(1, paper_total - _essay_score(paper)), 1) \
+        if paper_total > _essay_score(paper) else round(100 * len(mastered_ids) / max(1, len(items)), 1)
+    with closing(db()) as c:
+        c.execute("INSERT INTO exam_results(paper_id,subject,score,total,created_at) "
+                  "VALUES(?,?,?,?,?)",
+                  (paper_id, subject, got_score, paper_total, now))
+        c.commit()
+    log_event("exam", subject, paper_id, {"quiz_id": quiz_id, "score": got_score,
+                                          "total": paper_total, "acc": acc})
+    answered = sum(1 for r in results if str(r["user_answer"]).strip())
+    task_ev = None
+    if results and answered >= max(1, round(len(results) * 0.6)):
+        task_ev = _complete_task(["diagnose"], subject=subject, acc=acc,
+                                 note=f"真题实战战利品（{paper['title']}）")
+    return {"mode": "exam", "paper": {"id": paper_id, "title": paper["title"]},
+            "total": len(results), "mastered": len(mastered_ids),
+            "score": got_score, "paper_total": paper_total,
+            "essay_score": _essay_score(paper), "accuracy": acc,
+            "modules": [{"label": k, "got": v["got"], "full": v["full"], "wrong": v["wrong"]}
+                        for k, v in mod_stat.items()],
+            "results": results, "answered": answered, "task": task_ev}
+
+
+def _essay_score(paper: dict) -> int:
+    """卷面习作题分值（家长纸笔部分，不在线计分）。"""
+    return sum(i.get("score", 0) for i in paper.get("items", []) if i.get("essay"))
 
 
 # ---------------------------------------------------------------- wrongbook / mastery

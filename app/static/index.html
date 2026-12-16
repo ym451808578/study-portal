@@ -338,6 +338,11 @@ h2{font-size:17px;margin-bottom:10px}
         <button class="btn ghost" onclick="startWrongQuiz()">清剿遗留错题</button>
       </div>
     </div>
+    <div class="card" id="exam-setup" style="margin-top:14px">
+      <h2>📋 真题实战 · 广州期末卷</h2>
+      <p class="muted">近三年广州各区（越秀/海珠/天河/番禺/白云/增城）期末卷结构改编 + 高质量模拟。整卷限时实战，按模块计分，错题自动进入 1/3/7 天复习队列。</p>
+      <div id="exam-list" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"></div>
+    </div>
     <div class="card hidden" id="quiz-box"></div>
     <div class="card hidden" id="quiz-result"></div>
   </section>
@@ -446,6 +451,7 @@ function activateTab(v){
   if(v==='today') loadHome();
   if(v==='vocab'){ loadVocab(); loadDictStats(); }
   if(v==='listen') loadListen();
+  if(v==='quiz') loadExamPapers();
   if(v==='prog') loadProg();
   if(v==='anim') animQuickList();
 }
@@ -976,6 +982,57 @@ async function retryListen(id){
 }
 
 // ---------- quiz（多题型） ----------
+// ---------- 真题实战 ----------
+let examTimer = null, examStart = 0;
+async function loadExamPapers(){
+  try{
+    const d = await j('/api/exam/papers');
+    const box = document.getElementById('exam-list');
+    if(!d.papers.length){ box.innerHTML = '<span class="muted">暂无真题卷。</span>'; return; }
+    box.innerHTML = d.papers.map(p=>`
+      <div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px">
+        <div class="row" style="align-items:center">
+          <b style="font-size:15px">${p.subject==='math'?'📐':p.subject==='chinese'?'📖':'🧪'} ${esc(p.title)}</b>
+          <span class="muted" style="margin-left:auto;font-size:12px">${p.minutes} 分钟 · ${p.count} 题 · 卷面 ${p.total_score} 分</span>
+        </div>
+        <div class="muted" style="font-size:12px;margin:6px 0">${esc(p.source)}</div>
+        <div class="muted" style="font-size:12px">${p.modules.map(m=>esc(m.label)).join(' · ')}</div>
+        <div class="row" style="margin-top:8px;align-items:center">
+          <button class="btn" onclick="startExam('${esc(p.id)}','${esc(p.subject)}')">开考</button>
+          <span class="muted" style="font-size:12px">${p.attempts?`已考 ${p.attempts} 次${p.best!=null?` · 最高 ${p.best} 分`:''}`:'还未挑战'}</span>
+        </div>
+      </div>`).join('');
+  }catch(e){ document.getElementById('exam-list').innerHTML =
+    '<span class="muted">真题卷加载失败：'+esc(e.message)+'</span>'; }
+}
+function fmtExamClock(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+async function startExam(pid, subj){
+  try{
+    const d = await j('/api/quiz/start', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({subject:subj, mode:'exam', paper_id:pid, limit:99})});
+    renderQuiz(d);
+    examStart = Date.now();
+    const clock = document.getElementById('exam-clock');
+    if(clock){
+      clock.classList.remove('hidden');
+      clearInterval(examTimer);
+      let left = (d.paper.minutes||60)*60;
+      clock.querySelector('b').textContent = fmtExamClock(left);
+      examTimer = setInterval(()=>{
+        left--;
+        if(left<=0){ clearInterval(examTimer); clock.querySelector('b').textContent='00:00';
+          lootToast('⏰ 时间到！','请立即交卷'); return; }
+        clock.querySelector('b').textContent = fmtExamClock(left);
+      }, 1000);
+    }
+  }catch(e){ alert('暂时没有试卷：' + e.message); }
+}
+function stopExamClock(){ clearInterval(examTimer); examTimer=null;
+  const clock = document.getElementById('exam-clock'); if(clock) clock.classList.add('hidden'); }
+
 async function startQuiz(week, n){
   week = (typeof week === 'number' && week >= 1 && week <= 5) ? week : 0;
   const subject = document.getElementById('quiz-subject').value;
@@ -998,8 +1055,22 @@ function renderQuiz(d){
   document.getElementById('quiz-result').classList.add('hidden');
   const box = document.getElementById('quiz-box');
   box.classList.remove('hidden');
-  box.innerHTML = `<h2>第 1 步：做题（点选作答）</h2>` + d.items.map((it,i)=>{
+  const isExam = d.mode==='exam';
+  let examInfo = '', examIds = new Set();
+  if(isExam){
+    stopExamClock();
+    examInfo = `<div class="card" style="margin:0 0 12px;padding:10px 14px;background:rgba(255,212,121,.12)">
+      <b>📋 ${esc(d.paper.title)}</b>
+      <span class="muted" style="float:right">卷面 ${d.paper.total_score} 分 · ${d.paper.minutes} 分钟</span>
+      <div class="muted" style="font-size:12px;margin-top:4px">${d.paper.modules.map(m=>`${esc(m.label)}（${esc(m.brief)}）`).join('　')}</div>
+      <div id="exam-clock" class="hidden" style="margin-top:8px;font-size:14px">⏱ 剩余时间 <b style="color:#e0533d;font-variant-numeric:tabular-nums">--:--</b></div>
+    </div>`;
+  }
+  let lastMod = '';
+  box.innerHTML = examInfo + `<h2>${isExam?'真题实战 · 第 1 步：整卷作答（点选/填写）':'第 1 步：做题（点选作答）'}</h2>` + d.items.map((it,i)=>{
     let inner, tag;
+    const modHeader = (isExam && it.module && it.module!==lastMod) ? (lastMod=it.module,
+      `<div style="margin:14px 0 6px;padding:6px 10px;border-radius:8px;background:rgba(87,117,241,.12);font-weight:700;font-size:13px">${esc(it.module)}</div>`) : '';
     if(it.qtype==='judge'){
       tag = '判断题';
       inner = `<div class="opts">
@@ -1013,15 +1084,16 @@ function renderQuiz(d){
       tag = '写一写';
       inner = `<input type="text" id="qa-${i}" placeholder="写下你的答案">`;
     }
-    return `<div class="q-item">
-      <span class="q-name">${esc(it.name)} · ${tag}</span>
+    const scoreTag = isExam && it.score ? `<span style="opacity:.6;font-weight:400">（${it.score} 分）</span>` : '';
+    return modHeader + `<div class="q-item">
+      <span class="q-name">${esc(it.name)} · ${tag}${scoreTag}</span>
       <div class="q-title">${i+1}. ${esc(it.question)}</div>${inner}</div>`;
   }).join('') +
-    `<button class="btn" onclick="submitQuiz()">提交战报</button>
+    `<button class="btn" onclick="submitQuiz()">${isExam?'交卷':'提交战报'}</button>
      <button class="btn ghost" onclick="cancelQuiz()">先不做</button>`;
   box.scrollIntoView();
 }
-function cancelQuiz(){ document.getElementById('quiz-box').classList.add('hidden'); quizState=null; }
+function cancelQuiz(){ document.getElementById('quiz-box').classList.add('hidden'); quizState=null; stopExamClock(); }
 function quizAnswer(it, i){
   if(it.qtype==='judge' || it.qtype==='choice'){
     const sel = document.querySelector(`#quiz-box .opt.sel[data-i="${i}"]`);
@@ -1033,14 +1105,37 @@ async function submitQuiz(){
   const answers = {};
   quizState.items.forEach((it,i)=> answers[it.id] = quizAnswer(it,i));
   const subject = quizState.subject;
+  const isExam = quizState.mode==='exam';
+  if(isExam && !confirm('确认交卷？交卷后不能修改。')) return;
   const r = await j(`/api/quiz/${quizState.quiz_id}/submit`,
     {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({answers})});
   quizState = null;
+  stopExamClock();
   showSettle(r.task);
   if(!r.task && r.answered < Math.round(r.total*0.6)) lootToast('⚠ 答题不足 60%', '本次不计入今日行动，补完再交一次');
   document.getElementById('quiz-box').classList.add('hidden');
   const res = document.getElementById('quiz-result');
   res.classList.remove('hidden');
+  if(isExam){
+    const essayNote = r.essay_score ? `<div class="card" style="padding:10px 14px;background:rgba(255,212,121,.15)">
+      ✍️ <b>习作 ${r.essay_score} 分</b>不计入在线得分——请在作文纸上完成，交给家长按评分表打分。</div>` : '';
+    const mods = r.modules && r.modules.length ? `<div style="margin:8px 0">${r.modules.map(m=>`
+      <div class="row" style="font-size:13px;padding:4px 0;border-bottom:1px dashed var(--line)">
+        <span style="flex:1">${esc(m.label)}</span>
+        <span>${m.got} / ${m.full} 分${m.wrong?` · <b style="color:#e0533d">错 ${m.wrong} 题</b>`:' · 全对 ✅'}</span>
+      </div>`).join('')}</div>` : '';
+    const face = r.accuracy>=85 ? '🎖 优' : r.accuracy>=70 ? '💪 良' : r.accuracy>=60 ? '🌱 及格' : '🧭 待加强';
+    res.innerHTML = `<h2>📊 ${face}：${r.score} / ${r.paper_total} 分（正确率 ${r.accuracy}%）</h2>` + essayNote + mods +
+      r.results.map(x=>`
+      <div class="q-item ${x.mastered?'ok':'bad'}">
+        <span class="q-name">${esc(x.module||x.name)}</span>
+        <div>${esc(x.question)}</div>
+        <div class="exp">你的答案：${esc(x.user_answer)||'（空）'} · 正确：<b>${esc(x.correct_answer)}</b>（${x.full} 分）
+        ${x.explanation? '<br><span style="opacity:.85">'+esc(x.explanation)+'</span>':''}</div>
+      </div>`).join('');
+    loadExamPapers();
+    return;
+  }
   const face = r.accuracy>=80 ? '🎖 战果辉煌' : r.accuracy>=60 ? '💪 站稳阵地，继续推进' : '🌱 摸清敌情就是收获';
   res.innerHTML = `<h2>${face}：答对 ${r.mastered} / ${r.total}</h2>` +
     r.results.map(x=>{
