@@ -77,6 +77,10 @@ def init_db() -> None:
               id INTEGER PRIMARY KEY AUTOINCREMENT, paper_id TEXT, subject TEXT,
               score INTEGER, total INTEGER, created_at TEXT
             );
+            CREATE TABLE IF NOT EXISTS wp_results(
+              id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT, wid TEXT, topic TEXT,
+              score REAL, full REAL, steps TEXT, created_at TEXT
+            );
             CREATE TABLE IF NOT EXISTS events(
               id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT, kind TEXT,
               subject TEXT, topic_id TEXT, detail TEXT, created_at TEXT
@@ -280,6 +284,9 @@ def generate_daily(day: str) -> int:
     if n_wrong >= 3:
         tasks.append(("review", "review", f"错题回访（今日到期 {n_wrong} 题）",
                       "错后第 1 / 3 / 7 天各回访一次，三关全过即清剿", min(15, 4 + n_wrong)))
+    if wd in (2, 5, 6):                   # 应用题特训：周三/周六/周日
+        tasks.append(("math", "wordproblem", "数学应用题特训（1 题 · 分步作答）",
+                      "广州期末风格 · 算式过程分 + 答案分", 10))
     inserted = 0
     with closing(db()) as c:
         for subj, ttype, title, reason, minutes in tasks:
@@ -464,7 +471,7 @@ class DoneBody(BaseModel):
 
 # ---------------------------------------------------------------- 交卷即结算
 LOOT_BASE = {"math": 15, "chinese": 15, "english": 15, "programming": 20, "review": 15}
-GATED_TYPES = {"diagnose", "review", "vocab", "dict", "listening", "ccl", "code"}
+GATED_TYPES = {"diagnose", "review", "vocab", "dict", "listening", "ccl", "code", "wordproblem"}
 GATE_HINT = {
     "diagnose": "先去靶场交卷，交卷后自动结算战利品",
     "review": "先完成错题清剿，交卷后自动结算",
@@ -473,6 +480,7 @@ GATE_HINT = {
     "listening": "先完成一段听力，正确率 60% 以上自动结算",
     "ccl": "先做随堂练，再点「学会了」自动结算",
     "code": "上传作品 .sb3 后自动结算",
+    "wordproblem": "先去应用题特训完成今日一题，交卷后自动结算",
 }
 
 
@@ -1444,6 +1452,113 @@ def _exam_submit(quiz_id: str, paper_id: str, subject: str,
 def _essay_score(paper: dict) -> int:
     """卷面习作题分值（家长纸笔部分，不在线计分）。"""
     return sum(i.get("score", 0) for i in paper.get("items", []) if i.get("essay"))
+
+
+# ---------------------------------------------------------------- 应用题特训（广州期末风格 · 分步作答）
+WP_PATH = DATA_DIR / "word_problems.json"
+
+
+def _wp_bank() -> list:
+    if not WP_PATH.exists():
+        return []
+    data = json.loads(WP_PATH.read_text(encoding="utf-8"))
+    return data.get("bank", [])
+
+
+def _wp_grade_step(step: dict, user: str) -> dict:
+    """评一步：accept 列表严格匹配（归一化后），没匹配上再走 grade_answer 模糊分。
+    返回 {ok, score, kind}——算式步允许文字算式，数值步取数字精确比。"""
+    u = norm(str(user or ""))
+    if not u.strip():
+        return {"ok": False, "score": 0, "kind": "blank"}
+    accepts = [norm(a) for a in ([step["answer"]] + step.get("accept", []))]
+    if u in accepts:
+        return {"ok": True, "score": step["score"], "kind": "exact"}
+    # 数值题：提取数字比（允许“48瓶”“约3600米”这类写法）
+    if step.get("kind") == "number":
+        nu, nc = _NUM_RE.findall(u), _NUM_RE.findall(norm(step["answer"]))
+        if nc and nu and nu[0] == nc[0]:
+            return {"ok": True, "score": step["score"], "kind": "num"}
+        # 数字对了但带单位写错——给一半过程分
+        if nc and nu and nu[0] != nc[0] and grade_answer(u, step["answer"]) >= 0.9:
+            return {"ok": False, "score": round(step["score"] * 0.5, 1), "kind": "near"}
+        return {"ok": False, "score": 0, "kind": "wrong"}
+    # 文本题：模糊匹配给 0.5~0.9 分
+    g = grade_answer(u, step["answer"])
+    if g >= 0.9:
+        return {"ok": True, "score": step["score"], "kind": "fuzzy"}
+    if g >= 0.5:
+        return {"ok": False, "score": round(step["score"] * 0.5, 1), "kind": "near"}
+    return {"ok": False, "score": 0, "kind": "wrong"}
+
+
+@app.get("/api/wordproblems/today")
+def wp_today():
+    """今日一题：按日期轮换；返回题干与分步问题（不含答案），含上次是否做过。"""
+    bank = _wp_bank()
+    if not bank:
+        raise HTTPException(404, "no word problems")
+    day = date.today().isoformat()
+    seed = int(day.replace("-", "")) % len(bank)
+    w = bank[seed]
+    done = None
+    with closing(db()) as c:
+        row = c.execute("SELECT * FROM wp_results WHERE day=? AND wid=? ORDER BY id DESC",
+                        (day, w["id"])).fetchone()
+        if row:
+            done = {"score": row["score"], "full": row["full"], "steps": json.loads(row["steps"])}
+    return {"id": w["id"], "topic": w["topic"], "source": w.get("source", ""),
+            "stem": w["stem"], "solution": "", "steps": [
+                {"idx": i, "q": s["q"], "kind": s.get("kind", "text"), "score": s["score"],
+                 "hint": s.get("hint", "")}
+                for i, s in enumerate(w["steps"])],
+            "full": sum(s["score"] for s in w["steps"]), "done": done}
+
+
+class WPSubmit(BaseModel):
+    answers: list
+
+
+@app.post("/api/wordproblems/submit")
+def wp_submit(body: WPSubmit):
+    """评卷：一步一评，过程分 + 答案分；全对才 complete 当日 wordproblem 任务。
+    answers: [{idx: 0, answer: "864"}]"""
+    bank = _wp_bank()
+    day = date.today().isoformat()
+    seed = int(day.replace("-", "")) % len(bank)
+    w = bank[seed]
+    idx_map = {a["idx"]: str(a.get("answer", "")).strip() for a in body.answers if isinstance(a, dict)}
+    got, step_results, all_ok = 0, [], True
+    for i, s in enumerate(w["steps"]):
+        u = idx_map.get(i, "")
+        g = _wp_grade_step(s, u)
+        got += g["score"]
+        if not g["ok"]:
+            all_ok = False
+        step_results.append({"idx": i, "q": s["q"], "user_answer": u,
+                             "answer": s["answer"], "ok": g["ok"],
+                             "got": g["score"], "full": s["score"],
+                             "hint": s.get("hint", "")})
+    full = sum(s["score"] for s in w["steps"])
+    acc = round(100 * got / max(1, full), 1)
+    now = datetime.now().isoformat(timespec="seconds")
+    with closing(db()) as c:
+        c.execute("INSERT INTO wp_results(day,wid,topic,score,full,steps,created_at) "
+                  "VALUES(?,?,?,?,?,?,?)",
+                  (day, w["id"], w["topic"], got, full,
+                   json.dumps(step_results, ensure_ascii=False), now))
+        c.commit()
+    log_event("wordproblem", "math", w["id"], {"score": got, "full": full, "acc": acc})
+    task_ev = None
+    answered = sum(1 for r in step_results if str(r["user_answer"]).strip())
+    if answered >= max(1, round(len(w["steps"]) * 0.6)):
+        task_ev = _complete_task(["wordproblem"], subject="math", acc=acc,
+                                 note="应用题特训战利品")
+    return {"id": w["id"], "topic": w["topic"], "source": w.get("source", ""),
+            "stem": w["stem"], "steps": step_results,
+            "solution": w["solution"], "check": w.get("check", ""),
+            "score": got, "full": full, "accuracy": acc, "all_ok": all_ok,
+            "task": task_ev}
 
 
 # ---------------------------------------------------------------- wrongbook / mastery

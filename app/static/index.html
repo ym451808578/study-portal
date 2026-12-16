@@ -190,7 +190,7 @@ h2{font-size:17px;margin-bottom:10px}
   .task{padding:14px 16px}
   .task h3{font-size:17px}
   #v-vocab .grid,#v-prog .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-  #v-listen,#v-quiz,#v-anim{max-width:1040px;margin:0 auto}
+  #v-listen,#v-quiz,#v-anim,#v-wordproblem{max-width:1040px;margin:0 auto}
   #v-parent #parent-body{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
   #v-parent #parent-body > #summary,#v-parent #parent-body > #learn-panel{grid-column:1 / -1}
 }
@@ -232,6 +232,7 @@ h2{font-size:17px;margin-bottom:10px}
   <button data-v="vocab">🎒 军械库·单词</button>
   <button data-v="listen">📡 情报站·听力</button>
   <button data-v="quiz">🎯 靶场·练习</button>
+  <button data-v="wordproblem">📐 作战推演·应用题</button>
   <button data-v="anim">🗺 战术沙盘</button>
   <button data-v="prog">🤖 工程学院</button>
   <button data-v="parent">🎖 特勤处</button>
@@ -322,9 +323,17 @@ h2{font-size:17px;margin-bottom:10px}
     <div id="listen-player"></div>
   </section>
 
+  <!-- 作战推演：应用题特训 -->
+  <section id="v-wordproblem" class="hidden">
+    <div class="card">
+      <h2>📐 作战推演 · 应用题特训</h2>
+      <p class="muted">广州各区期末风格的应用题，像阅卷老师一样分步给分：算式过程分 + 答案分。不会的步骤可以点「战术提示」，最后看完整解题思路。周三、周六、周日进入今日行动。</p>
+    </div>
+    <div id="wp-body"></div>
+  </section>
+
   <!-- 练习场 -->
-  <section id="v-quiz" class="hidden">
-    <div class="card" id="quiz-setup">
+  <section id="v-quiz" class="hidden">    <div class="card" id="quiz-setup">
       <h2>🎯 靶场 · 火力侦察</h2>
       <div class="row">
         <select id="quiz-subject">
@@ -446,12 +455,13 @@ async function j(url, opt){
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => activateTab(b.dataset.v));
 function activateTab(v){
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on', x.dataset.v===v));
-  ['today','vocab','listen','quiz','anim','prog','parent'].forEach(x =>
+  ['today','vocab','listen','quiz','wordproblem','anim','prog','parent'].forEach(x =>
     document.getElementById('v-'+x).classList.toggle('hidden', x!==v));
   if(v==='today') loadHome();
   if(v==='vocab'){ loadVocab(); loadDictStats(); }
   if(v==='listen') loadListen();
   if(v==='quiz') loadExamPapers();
+  if(v==='wordproblem') loadWordProblem();
   if(v==='prog') loadProg();
   if(v==='anim') animQuickList();
 }
@@ -514,6 +524,7 @@ async function loadHome(){
           ${x.type==='dict' ? '<button class="btn ghost" onclick="goTab(\'vocab\');startDict()">去校准</button>' : ''}
           ${x.type==='listening' ? '<button class="btn ghost" onclick="goTab(\'listen\')">接收情报</button>' : ''}
           ${x.type==='review' ? '<button class="btn ghost" onclick="startWrongQuiz()">开始清剿</button>' : ''}
+          ${x.type==='wordproblem' ? '<button class="btn ghost" onclick="goTab(\'wordproblem\')">分步作答</button>' : ''}
           <button class="btn ghost" style="font-size:12px;padding:6px 10px" title="纸面完成等情况，家长输入 PIN 代确认" onclick="parentConfirm(${x.id}, ${x.minutes})">家长确认</button>`}
       </div>
     </div>`).join('') || '<div class="card">今天还没有行动指令，明天再来吧。</div>';
@@ -982,6 +993,95 @@ async function retryListen(id){
 }
 
 // ---------- quiz（多题型） ----------
+// ---------- 作战推演（应用题分步作答） ----------
+let wpState = null;
+async function loadWordProblem(){
+  const box = document.getElementById('wp-body');
+  try{
+    const d = await j('/api/wordproblems/today');
+    wpState = d;
+    const doneBadge = d.done
+      ? `<div class="card" style="padding:10px 14px;background:rgba(126,188,89,.15);margin-bottom:12px">
+          ✅ 今日已完成：得分 <b>${d.done.score} / ${d.done.full}</b> · <span class="muted" style="font-size:12px">重做会刷新记录</span>
+        </div>` : '';
+    box.innerHTML = doneBadge + `
+      <div class="card">
+        <div class="row" style="align-items:center">
+          <span class="tag">${esc(d.topic)}</span>
+          <span class="muted" style="font-size:12px;margin-left:auto">${esc(d.source)} · 共 ${d.full} 分</span>
+        </div>
+        <div class="q-title" style="font-size:16px;margin:10px 0">${esc(d.stem)}</div>
+        ${d.steps.map((s,i)=>`
+          <div class="q-item" style="margin:10px 0">
+            <span class="q-name">第 ${i+1} 步 · ${s.kind==='number'?'填得数':s.kind==='expr'?'填得数/算式':'文字作答'}（${s.score} 分）</span>
+            <div class="q-title" style="font-size:14px">${esc(s.q)}</div>
+            <div class="row" style="margin-top:8px">
+              <input type="text" id="wp-input-${i}" style="flex:1;min-width:220px" placeholder="${s.kind==='text'?'把答案写在这里':'只填得数（写上单位也认）'}">
+              <button class="btn ghost" style="font-size:12px" onclick="wpHint(${i})">💡 战术提示</button>
+            </div>
+            <div id="wp-hint-${i}" class="muted" style="display:none;margin-top:6px;font-size:13px;background:rgba(255,212,121,.12);padding:8px 10px;border-radius:8px">💡 ${esc(s.hint)}</div>
+          </div>`).join('')}
+        <button class="btn" id="wp-submit-btn" onclick="submitWordProblem()">交卷</button>
+        ${d.done?'<button class="btn ghost" onclick="loadWordProblem()">重新加载</button>':''}
+      </div>`;
+    if(d.done){
+      document.getElementById('wp-submit-btn').style.display='none';
+      wpRenderResult(d.done);
+    } else {
+      document.getElementById('wp-submit-btn').style.display='';
+    }  }catch(e){
+    box.innerHTML = `<div class="card">应用题加载失败：${esc(e.message)}</div>`;
+  }
+}
+function wpHint(i){
+  const h = document.getElementById('wp-hint-'+i);
+  if(h) h.style.display = h.style.display==='none' ? '' : 'none';
+}
+async function submitWordProblem(){
+  if(!wpState) return;
+  const answers = wpState.steps.map((s,i)=>({idx:i, answer:(document.getElementById('wp-input-'+i)?.value||'').trim()}));
+  const empty = answers.filter(a=>!a.answer).length;
+  if(empty && !confirm(`还有 ${empty} 步没填，确定交卷？`)) return;
+  try{
+    const r = await j('/api/wordproblems/submit', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({answers})});
+    wpState = null;
+    showSettle(r.task);
+    if(!r.task) lootToast('📐 应用题已交', '答完 60% 以上步骤才计入今日行动');
+    const box = document.getElementById('wp-body');
+    box.querySelectorAll('input').forEach(x=>x.disabled=true);
+    document.getElementById('wp-submit-btn').style.display='none';
+    wpRenderResult(r);
+  }catch(e){ alert('提交失败：'+e.message); }
+}
+function wpRenderResult(res, fresh){
+  // res: submit 返回的完整结果对象（r），或 wp_today 的 done（含 step_results）
+  const r = res.detail || res;           // 兼容两种包装
+  const steps = r.steps || [];
+  const box = document.getElementById('wp-body');
+  if(!r.score && r.score !== 0) return;
+  const face = r.accuracy>=80?'🎖 过程漂亮':r.accuracy>=60?'💪 思路对了大半':'🌱 看思路再来';
+  const stepsHtml = steps.map(s=>`
+    <div class="q-item ${s.ok?'ok':'bad'}">
+      <span class="q-name">第 ${s.idx+1} 步（${s.full} 分）</span>
+      <div style="font-size:14px">${esc(s.q)}</div>
+      <div class="exp">你的答案：${esc(s.user_answer)||'（空）'} · 正确：<b>${esc(s.answer)}</b> · 得 ${s.got} 分</div>
+      ${!s.ok && s.hint? `<div class="muted" style="font-size:12px;margin-top:4px">💡 ${esc(s.hint)}</div>`:''}
+    </div>`).join('');
+  const sol = r.solution ? `
+    <div class="card" style="padding:10px 14px;background:rgba(87,117,241,.1);margin-top:10px">
+      <b>📖 完整解题思路</b>
+      <div style="font-size:14px;margin-top:6px">${esc(r.solution)}</div>
+      ${r.check? `<div style="font-size:14px;margin-top:4px;color:#7ebc59"><b>${esc(r.check)}</b></div>`:''}
+    </div>` : '';
+  box.insertAdjacentHTML('beforeend', `
+    <div class="card" id="wp-result">
+      <h2>${face}：${r.score} / ${r.full} 分（正确率 ${r.accuracy}%）</h2>
+      ${stepsHtml}${sol}
+    </div>`);
+  document.getElementById('wp-result').scrollIntoView({behavior:'smooth'});
+}
+
 // ---------- 真题实战 ----------
 let examTimer = null, examStart = 0;
 async function loadExamPapers(){
