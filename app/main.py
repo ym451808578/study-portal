@@ -1184,12 +1184,6 @@ def quiz_start(body: QuizStart):
                           "modules": paper.get("modules", []), "minutes": paper.get("minutes", 60),
                           "total_score": paper.get("total_score", 100)},
                 "items": [{k: v for k, v in it.items() if k != "answer"} for it in items]}
-
-
-@app.post("/api/quiz/start")
-def quiz_start(body: QuizStart):
-    base, kg_subject, grade = route(body.subject)
-    items = []
     if body.mode == "diagnose":
         # 数学/语文 + 周主题：按四上复习计划的单元过滤组卷（chapter 含关键词、且属于上册）
         wk = REVIEW_WEEKS[body.subject][body.week - 1] \
