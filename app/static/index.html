@@ -1189,10 +1189,10 @@ async function loadKetPlan(){
       </div>` : '';
     const weeks = `
       <div class="card">
-        <details><summary style="cursor:pointer;font-weight:700">📅 19 周总览（第 3–21 周 · 4 月场）</summary>
+        <details><summary style="cursor:pointer;font-weight:700">📅 19 周总览（第 3–21 周 · 4 月场 · 从第 ${d.start_week} 周开始）</summary>
           <div style="margin-top:10px">${d.weeks.map(w=>`
-            <div class="q-item">
-              <span class="q-name">第 ${w.week} 周 · ${esc(w.stage)} · ${esc(w.context)} · 上限 ${w.cap} 分</span>
+            <div class="q-item" style="${w.skipped?'opacity:.45':''}">
+              <span class="q-name">第 ${w.week} 周 · ${esc(w.stage)} · ${esc(w.context)} · 上限 ${w.cap} 分${w.skipped?' · ⏭ 已跳过':''}</span>
               <div style="font-size:14px">${esc(w.focus)}</div>
               <div class="exp">${w.days.map(x=>`${x.special?'★':''}D${x.day} ${esc((x.title||'').slice(0,14))}`).join(' ｜ ')}</div>
               ${w.parent ? `<div class="exp">家长：${esc(w.parent)}</div>`:''}

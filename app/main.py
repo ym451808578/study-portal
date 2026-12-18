@@ -253,7 +253,10 @@ def review_week_of(day: date) -> int:
 # ---------------------------------------------------------------- 周计划数据（KET 19 周 / 图形化四级 36 课）
 KET_PLAN_PATH = DATA_DIR / "ket_plan.json"
 CCL_PLAN_PATH = DATA_DIR / "ccl_plan.json"
-KET_W3_MONDAY = date(2026, 12, 14)      # KET 第 3 周周一（与期末复习第 1 周同周）
+# 实际开课日：资料第 3 周（计划里的第一周）内容忽略，今天起从第 4 周第 1 天逐日推进。
+# 想换开课日/起始周，只改下面两个常量即可。
+KET_START = date(2026, 12, 18)
+KET_START_WEEK = 4
 _plan_cache: dict = {}
 
 
@@ -272,8 +275,10 @@ def _ket_plan_data() -> dict:
 
 
 def _ket_week_of(day: date) -> int:
-    """日期落在 KET 第几周（3..21，夹紧到边界）。"""
-    return max(3, min(21, 3 + (day - KET_W3_MONDAY).days // 7))
+    """日期落在 KET 第几周（起始周..21，夹紧到边界）。开课日之前不提前排，按起始周算。"""
+    if day < KET_START:
+        return KET_START_WEEK
+    return max(KET_START_WEEK, min(21, KET_START_WEEK + (day - KET_START).days // 7))
 
 
 def _ket_day_ctx(day: date) -> dict:
@@ -285,7 +290,8 @@ def _ket_day_ctx(day: date) -> dict:
     w = next((x for x in weeks if x["week"] == wk), None)
     if not w:
         return {}
-    dnum = day.weekday() + 1                     # 周一 = 第 1 天
+    # 第 1 天 = 开课日当天，之后逐日 +1（不再按自然星期对齐，漏一天就顺延）
+    dnum = 1 if day < KET_START else (day - KET_START).days % 7 + 1
     dd = next((x for x in w["days"] if x["day"] == dnum), None) or {}
     return {"week": wk, "day": dnum, "week_info": w, "day_info": dd}
 
@@ -2185,7 +2191,8 @@ def ket_plan_api():
     weeks = []
     for x in data.get("weeks", []):
         weeks.append({
-            "week": x["week"], "stage": x.get("stage", ""), "context": x.get("context", ""),
+            "week": x["week"], "skipped": x["week"] < KET_START_WEEK,
+            "stage": x.get("stage", ""), "context": x.get("context", ""),
             "cap": x.get("cap", 0), "focus": x.get("focus", ""), "parent": x.get("parent", ""),
             "materials": x.get("materials", ""), "word_mode": x.get("word_mode", ""),
             "n_words": x.get("n_words", 0), "n_spell": len(x.get("spell", [])),
@@ -2211,6 +2218,8 @@ def ket_plan_api():
                       for i in spell_ids if i in words],
         },
         "weeks": weeks,
+        "start_week": KET_START_WEEK,
+        "start_date": KET_START.isoformat(),
     }
 
 
