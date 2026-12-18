@@ -1114,6 +1114,17 @@ async function selfCheckin(id, mins){
     loadKetPlan();
   }catch(e){ alert(e.message); }
 }
+function moveNote(t){
+  if(!t || !t.plan_date) return '';
+  const isWknd = [0,6].includes(new Date().getDay());
+  if(t.moved){
+    return `<p style="margin:8px 0 0;font-size:13px;color:var(--amber)">📅 这项原定 ${esc(t.plan_date)}（工作日），已挪到周末；被顶下来的内容换到了原来那天。</p>`;
+  }
+  if(t.kind==='weekend' && !isWknd){
+    return `<p style="margin:8px 0 0;font-size:13px;color:var(--amber)">⚠️ 这是需要整块时间的任务，但当周周末已排满（模考优先）。可以和孩子商量挪到周末，或分两天做。</p>`;
+  }
+  return '';
+}
 async function loadKetPlan(){
   const box = document.getElementById('ketplan-body');
   try{
@@ -1131,6 +1142,7 @@ async function loadKetPlan(){
           <span class="badge">普通天上限 ${t.cap} 分钟</span>
           <span class="badge">${esc(modeName)}</span>
         </div>
+        ${moveNote(t)}
         <p style="margin:8px 0 0;font-size:14px"><b>本周重点：</b>${esc(t.focus)}</p>
         ${t.parent ? `<p style="margin:6px 0 0;font-size:13px;color:var(--sub)"><b>家长要办：</b>${esc(t.parent)}</p>`:''}
         ${t.materials ? `<p style="margin:4px 0 0;font-size:13px;color:var(--sub)"><b>本周要备：</b>${esc(t.materials)}</p>`:''}
@@ -1189,12 +1201,12 @@ async function loadKetPlan(){
       </div>` : '';
     const weeks = `
       <div class="card">
-        <details><summary style="cursor:pointer;font-weight:700">📅 19 周总览（第 3–21 周 · 4 月场 · 从第 ${d.start_week} 周开始）</summary>
+        <details><summary style="cursor:pointer;font-weight:700">📅 19 周总览（第 3–21 周 · 4 月场 · 从第 ${d.start_week} 周开始 · 模考等整块任务已排在周末）</summary>
           <div style="margin-top:10px">${d.weeks.map(w=>`
             <div class="q-item" style="${w.skipped?'opacity:.45':''}">
               <span class="q-name">第 ${w.week} 周 · ${esc(w.stage)} · ${esc(w.context)} · 上限 ${w.cap} 分${w.skipped?' · ⏭ 已跳过':''}</span>
               <div style="font-size:14px">${esc(w.focus)}</div>
-              <div class="exp">${w.days.map(x=>`${x.special?'★':''}D${x.day} ${esc((x.title||'').slice(0,14))}`).join(' ｜ ')}</div>
+              <div class="exp">${w.days.map(x=>`${x.special?'★':''}${x.date ? esc(x.date.slice(5)) : 'D'+x.day} ${esc((x.title||'').slice(0,14))}`).join(' ｜ ')}</div>
               ${w.parent ? `<div class="exp">家长：${esc(w.parent)}</div>`:''}
             </div>`).join('')}</div>
         </details>

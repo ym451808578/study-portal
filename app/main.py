@@ -274,26 +274,123 @@ def _ket_plan_data() -> dict:
     return _plan_json(KET_PLAN_PATH)
 
 
-def _ket_week_of(day: date) -> int:
-    """日期落在 KET 第几周（起始周..21，夹紧到边界）。开课日之前不提前排，按起始周算。"""
-    if day < KET_START:
-        return KET_START_WEEK
-    return max(KET_START_WEEK, min(21, KET_START_WEEK + (day - KET_START).days // 7))
+# 特殊日分三类：
+#   weekend —— 需要整块时间（模考/整卷/计时…），落在工作日就挪到最近的周末
+#   pinned  —— 硬日期（缴费截止、赴考、准考证…），固定不动
+#   其余为普通日
+KET_WEEKEND_KW = ("模考", "整卷", "计时", "单项测", "合练", "全流程", "纸笔流程")
+KET_PINNED_KW = ("排工作日", "报名截止", "赴考", "减量周", "准考证", "考场地址")
+KET_FOLLOW_KW = ("归因", "复盘", "讲评", "订正")      # 模考挪动后，紧跟的复盘日跟着挪到次日
+KET_SWAP_WINDOW = 21                                  # 最多往后找 3 周的周末
+KET_LIGHT_WEEK = 20                                   # 考前减量周（含考试周）：周末只留给模考
+
+
+def _ket_special_kind(dd: dict) -> str:
+    """'' 普通日；'weekend' 需要整块时间（应放周末）；'pinned' 硬日期（固定不动）。"""
+    if not dd.get("special"):
+        return ""
+    t = dd.get("title", "")
+    if any(k in t for k in KET_PINNED_KW):
+        return "pinned"
+    return "weekend" if any(k in t for k in KET_WEEKEND_KW) else ""
+
+
+def _ket_weight(dd: dict) -> int:
+    """抢周末的优先级：模考 5 > 读写合卷 3 > 整卷/单项测 2 > 其他 1。"""
+    t = dd.get("title", "")
+    if "模考" in t:
+        return 5
+    if "合练" in t or "计时训练" in t or ("整卷" in t and ("读" in t or "写" in t)):
+        return 3
+    if "整卷" in t or "单项测" in t:
+        return 2
+    return 1
+
+
+_ket_sched: dict = {}
+
+
+def _ket_schedule() -> tuple:
+    """(seq, assign)：seq = 从起始周起的计划日序列；assign[i] = 开课日第 i 天放的计划日序号。
+
+    规则：默认逐日推进；需要整块时间的特殊日若落在工作日，就与最近一个
+    「周末且那天内容优先级更低」的日子对调；硬日期类固定不动；考前减量周的周末只留给模考；
+    总天数与起止日期不变（不整体顺延）。"""
+    weeks = _ket_plan_data().get("weeks") or []
+    key = (KET_PLAN_PATH.stat().st_mtime if KET_PLAN_PATH.exists() else 0, KET_START, KET_START_WEEK)
+    if _ket_sched.get("key") == key:
+        return _ket_sched["val"]
+    seq = [(w, d) for w in weeks if w["week"] >= KET_START_WEEK for d in w["days"]]
+    n = len(seq)
+    days = [KET_START + timedelta(days=i) for i in range(n)]
+    light_from = next((days[i] for i in range(n) if seq[i][0]["week"] == KET_LIGHT_WEEK), None)
+    assign = list(range(n))
+    pos = {i: i for i in range(n)}
+
+    def place(idx: int) -> bool:
+        p = pos[idx]
+        if days[p].weekday() in (5, 6):
+            return False
+        wcur = _ket_weight(seq[idx][1])
+        for off in range(1, KET_SWAP_WINDOW + 1):
+            q = p + off
+            if q >= n:
+                break
+            if days[q].weekday() not in (5, 6):
+                continue
+            if light_from and days[q] >= light_from and wcur < 5:
+                continue                       # 减量/考试周的周末只留给模考
+            j = assign[q]
+            kj = _ket_special_kind(seq[j][1])
+            if kj == "pinned":
+                continue
+            if kj == "weekend" and _ket_weight(seq[j][1]) >= wcur:
+                continue
+            assign[p], assign[q] = j, idx
+            pos[j], pos[idx] = p, q
+            return True
+        return False
+
+    order = sorted([i for i in range(n) if _ket_special_kind(seq[i][1]) == "weekend"],
+                   key=lambda i: (-_ket_weight(seq[i][1]), i))
+    for _ in range(4):                         # 抢占后可能把别的整卷挤到工作日，迭代到稳定
+        if not sum(1 for i in order if place(i)):
+            break
+    for i in order:                            # 复盘日跟随：模考挪到周末后，复盘内容跟到次日
+        if _ket_weight(seq[i][1]) < 5:
+            continue
+        p, nxt = pos[i], i + 1
+        q = p + 1
+        if q >= n or nxt >= n or pos[nxt] == q:
+            continue
+        if _ket_special_kind(seq[nxt][1]) != "" or not any(k in seq[nxt][1].get("title", "") for k in KET_FOLLOW_KW):
+            continue
+        j, pn = assign[q], pos[nxt]
+        kj = _ket_special_kind(seq[j][1])
+        if kj == "pinned" or (kj == "weekend" and _ket_weight(seq[j][1]) >= 5):
+            continue
+        assign[q], assign[pn] = nxt, j
+        pos[nxt], pos[j] = q, pn
+    _ket_sched.update(key=key, val=(seq, assign))
+    return seq, assign
 
 
 def _ket_day_ctx(day: date) -> dict:
-    """当天 KET 计划：{week, day(1..7), week_info, day_info}；无计划数据时返回 {}。"""
-    weeks = _ket_plan_data().get("weeks") or []
-    if not weeks:
+    """当天 KET 计划：{week, day, week_info, day_info, moved, plan_date}；计划用完返回 {}。"""
+    seq, assign = _ket_schedule()
+    if not seq:
         return {}
-    wk = _ket_week_of(day)
-    w = next((x for x in weeks if x["week"] == wk), None)
-    if not w:
+    if day < KET_START:                        # 开课日之前不提前排
+        w, dd = seq[0]
+        return {"week": w["week"], "day": dd["day"], "week_info": w, "day_info": dd,
+                "moved": False, "plan_date": KET_START.isoformat()}
+    i = (day - KET_START).days
+    if i >= len(seq):
         return {}
-    # 第 1 天 = 开课日当天，之后逐日 +1（不再按自然星期对齐，漏一天就顺延）
-    dnum = 1 if day < KET_START else (day - KET_START).days % 7 + 1
-    dd = next((x for x in w["days"] if x["day"] == dnum), None) or {}
-    return {"week": wk, "day": dnum, "week_info": w, "day_info": dd}
+    idx = assign[i]
+    w, dd = seq[idx]
+    return {"week": w["week"], "day": dd["day"], "week_info": w, "day_info": dd,
+            "moved": idx != i, "plan_date": (KET_START + timedelta(days=idx)).isoformat()}
 
 
 def _ket_day_word_ids(day: date, learned: dict | None = None) -> list:
@@ -402,8 +499,11 @@ def generate_daily(day: str) -> int:
         head = f"KET 第{kctx['week']}周第{kctx['day']}天"
         mode = kw.get("word_mode")
         if kd.get("special"):               # ★ 整卷/模考/口语课/考务日：认词与听英语清零
+            note = f"{kw.get('stage', '')} · 按当天时间表走，做完就停"
+            if kctx.get("moved"):
+                note += f"（原定 {kctx.get('plan_date', '')}，已挪到周末）"
             tasks.append(("english", "ketmain", f"{head} ★ {kd.get('title', '')}",
-                          f"{kw.get('stage', '')} · 按当天时间表走，做完就停", kd.get("minutes", kw.get("cap", 40))))
+                          note, kd.get("minutes", kw.get("cap", 40))))
         else:
             kid = kd.get("kid", [])
             n_new = len(_ket_day_word_ids(d_day))
@@ -2188,6 +2288,9 @@ def ket_plan_api():
     words = _ket_words()
     day_words = [{"word": w[0], "zh": w[1], "id": w[2]} for w in kd.get("words", [])]
     spell_ids = _ket_spell_ids(today)
+    seq, assign = _ket_schedule()
+    slot = {(w["week"], d["day"]): (KET_START + timedelta(days=i)).isoformat()
+            for i, (w, d) in ((i, seq[assign[i]]) for i in range(len(seq)))}
     weeks = []
     for x in data.get("weeks", []):
         weeks.append({
@@ -2200,7 +2303,9 @@ def ket_plan_api():
             "synonyms": x.get("synonyms", [])[:30],
             "days": [{"day": d["day"], "title": d.get("title", ""), "minutes": d.get("minutes", 0),
                       "special": bool(d.get("special")), "topic": d.get("topic", ""),
-                      "n_words": len(d.get("words", []))} for d in x["days"]],
+                      "n_words": len(d.get("words", [])),
+                      "date": slot.get((x["week"], d["day"]), ""),
+                      "kind": _ket_special_kind(d)} for d in x["days"]],
         })
     return {
         "today": {
@@ -2214,6 +2319,8 @@ def ket_plan_api():
             "kid": kd.get("kid", []), "schedule": kd.get("schedule", []),
             "prep": kd.get("prep", []), "leave": kd.get("leave", []),
             "topic": kd.get("topic", ""), "words": day_words,
+            "moved": bool(ctx.get("moved")), "plan_date": ctx.get("plan_date", ""),
+            "kind": _ket_special_kind(kd),
             "spell": [{"word": words[i]["word"], "zh": words[i].get("zh", ""), "id": i}
                       for i in spell_ids if i in words],
         },
