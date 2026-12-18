@@ -190,7 +190,7 @@ h2{font-size:17px;margin-bottom:10px}
   .task{padding:14px 16px}
   .task h3{font-size:17px}
   #v-vocab .grid,#v-prog .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-  #v-listen,#v-quiz,#v-anim,#v-wordproblem,#v-reading{max-width:1040px;margin:0 auto}
+  #v-listen,#v-quiz,#v-anim,#v-wordproblem,#v-reading,#v-ketplan{max-width:1040px;margin:0 auto}
   #v-parent #parent-body{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
   #v-parent #parent-body > #summary,#v-parent #parent-body > #learn-panel{grid-column:1 / -1}
 }
@@ -230,6 +230,7 @@ h2{font-size:17px;margin-bottom:10px}
 <nav>
   <button data-v="today" class="on">🏕 指挥部</button>
   <button data-v="vocab">🎒 军械库·单词</button>
+  <button data-v="ketplan">📘 KET 作战计划</button>
   <button data-v="listen">📡 情报站·听力</button>
   <button data-v="quiz">🎯 靶场·练习</button>
   <button data-v="wordproblem">📐 作战推演·应用题</button>
@@ -286,7 +287,7 @@ h2{font-size:17px;margin-bottom:10px}
       <div class="row"><h2 style="margin:0">🎧 弹药校准 · 听写</h2>
         <span class="muted" id="dict-stats">加载中…</span>
         <button class="btn" style="margin-left:auto" id="dict-start-btn" onclick="startDict()">开始听写</button></div>
-      <p class="muted" style="margin:8px 0 0" id="dict-src">题目来自：今天背过的单词 + 以前拼错还没消灭的词。听音拼词，重播最多 3 次。</p>
+      <p class="muted" style="margin:8px 0 0" id="dict-src">题目来自：本周计划要拼的词（拼写周）+ 今天背过/认错的词 + 以前拼错还没消灭的词。听音拼词，重播最多 3 次。</p>
     </div>
     <div class="card" id="ket-learned"></div>
   </section>
@@ -315,6 +316,10 @@ h2{font-size:17px;margin-bottom:10px}
   </div>
 
   <!-- 听力舱 -->
+  <section id="v-ketplan" class="hidden">
+    <div id="ketplan-body"></div>
+  </section>
+
   <section id="v-listen" class="hidden">
     <div class="card">
       <h2>📡 情报站 · KET 听力</h2>
@@ -397,6 +402,7 @@ h2{font-size:17px;margin-bottom:10px}
 
   <!-- 编程岛 -->
   <section id="v-prog" class="hidden">
+    <div id="ccl-plan"></div>
     <div id="prog-map">
       <div class="card" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5)">
         <div class="row"><h2 style="margin:0">🤖 工程学院 · Scratch 干员特训</h2>
@@ -465,10 +471,11 @@ async function j(url, opt){
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => activateTab(b.dataset.v));
 function activateTab(v){
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on', x.dataset.v===v));
-  ['today','vocab','listen','quiz','wordproblem','reading','anim','prog','parent'].forEach(x =>
+  ['today','vocab','ketplan','listen','quiz','wordproblem','reading','anim','prog','parent'].forEach(x =>
     document.getElementById('v-'+x).classList.toggle('hidden', x!==v));
   if(v==='today') loadHome();
   if(v==='vocab'){ loadVocab(); loadDictStats(); }
+  if(v==='ketplan') loadKetPlan();
   if(v==='listen') loadListen();
   if(v==='quiz') loadExamPapers();
   if(v==='wordproblem') loadWordProblem();
@@ -509,7 +516,10 @@ async function loadHome(){
     document.getElementById('menu-math').textContent = `第${d.review_week}周：${d.review_math}`;
     document.getElementById('menu-chinese').textContent = `第${d.review_week}周：${d.review_chinese}`;
   }
-  document.getElementById('menu-ket').textContent = `每天 ${d.ket_unit_size||10} 个新词 · 发音 + 例句 + 遗忘复习`;
+  document.getElementById('menu-ket').textContent = (d.ket_week
+      ? `KET 第${d.ket_week}周${d.ket_context?'（'+esc(d.ket_context)+'）':''} · ` +
+        (d.ket_unit_size ? `今日新词 ${d.ket_unit_size} 个` : '今日无新词（保温/拼写周）')
+      : `每天 ${d.ket_unit_size||10} 个新词`) + ' · 发音 + 例句 + 遗忘复习';
   const ms = Object.entries(d.mastery||{});
   document.getElementById('d-mastery').innerHTML = ms.length ? ms.map(([s,m])=>`
     <div class="mb"><div class="row" style="justify-content:space-between">
@@ -537,6 +547,8 @@ async function loadHome(){
           ${x.type==='review' ? '<button class="btn ghost" onclick="startWrongQuiz()">开始清剿</button>' : ''}
           ${x.type==='wordproblem' ? '<button class="btn ghost" onclick="goTab(\'wordproblem\')">分步作答</button>' : ''}
           ${x.type==='reading' ? '<button class="btn ghost" onclick="goTab(\'reading\')">开始研读</button>' : ''}
+          ${x.type==='ketmain' ? `<button class="btn ghost" onclick="goTab('ketplan')">看计划</button>
+            <button class="btn green" onclick="selfCheckin(${x.id}, ${x.minutes})">完成打卡</button>` : ''}
           <button class="btn ghost" style="font-size:12px;padding:6px 10px" title="纸面完成等情况，家长输入 PIN 代确认" onclick="parentConfirm(${x.id}, ${x.minutes})">家长确认</button>`}
       </div>
     </div>`).join('') || '<div class="card">今天还没有行动指令，明天再来吧。</div>';
@@ -738,6 +750,7 @@ async function loadVocab(){
     const left = d.cards.filter(c=>!c.answered).length;
     document.getElementById('ket-progress').textContent = `已背 ${d.learned} / ${d.total_words} 词`;
     document.getElementById('ket-plan').innerHTML =
+      (d.plan && d.plan.week ? `<span class="badge v">KET 第${d.plan.week}周第${d.plan.day}天${d.plan.topic?' · '+esc(d.plan.topic.split('（')[0]):''}</span>` : '') +
       `<span class="badge">🆕 新词 ${nNew}</span><span class="badge">🔁 到期复习 ${nRev}</span>` +
       `<span class="badge">${d.done ? '✅ 今日已入库' : left ? '还剩 ' + left + ' 张卡' : '卡片刷完，可以入库'}</span>` +
       (d.missed.length ? `<span class="badge">❗ 今天认错 ${d.missed.length} 个（听写会考）</span>` : '');
@@ -1090,6 +1103,191 @@ function wpRenderResult(r){
       <h2>📊 ${face}：三题合计 ${r.score} / ${r.full} 分（正确率 ${r.accuracy}%）</h2>
     </div>` + html);
   document.getElementById('wp-result').scrollIntoView({behavior:'smooth'});
+}
+
+// ---------- KET 作战计划（19 周 · 每天三件套） ----------
+async function selfCheckin(id, mins){
+  try{
+    const r = await j(`/api/tasks/${id}/done`, {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({minutes:mins})});
+    showSettle({loot:r.loot, extraction:r.extraction});
+    loadKetPlan();
+  }catch(e){ alert(e.message); }
+}
+async function loadKetPlan(){
+  const box = document.getElementById('ketplan-body');
+  try{
+    const [d, today] = await Promise.all([j('/api/ket/plan'), j('/api/today')]);
+    const t = d.today;
+    const mainTask = (today.tasks||[]).find(x=>x.type==='ketmain' && !x.done);
+    const modeName = {read:'认读词', spell:'拼写词', keep:'保温（无新词）', quick:'词表快过'}[t.word_mode] || '';
+    const kid = t.kid||[];
+    const head = `
+      <div class="card" style="background:linear-gradient(135deg,#eef2ff,#e5f8ee)">
+        <div class="row">
+          <h2 style="margin:0">📘 KET 第 ${t.week} 周 · 第 ${t.day} 天</h2>
+          <span class="badge">${esc(t.stage)}</span>
+          <span class="badge">${esc(t.context)}</span>
+          <span class="badge">普通天上限 ${t.cap} 分钟</span>
+          <span class="badge">${esc(modeName)}</span>
+        </div>
+        <p style="margin:8px 0 0;font-size:14px"><b>本周重点：</b>${esc(t.focus)}</p>
+        ${t.parent ? `<p style="margin:6px 0 0;font-size:13px;color:var(--sub)"><b>家长要办：</b>${esc(t.parent)}</p>`:''}
+        ${t.materials ? `<p style="margin:4px 0 0;font-size:13px;color:var(--sub)"><b>本周要备：</b>${esc(t.materials)}</p>`:''}
+      </div>`;
+    let body = '';
+    if(t.special){
+      body = `
+        <div class="card" style="border-color:var(--amber)">
+          <div class="row"><span class="badge s">★ 特殊日</span><b>${esc(t.title)}</b>
+            <span class="muted" style="margin-left:auto">${esc(t.minutes_note||(t.minutes+' 分钟'))}</span></div>
+          <p class="muted" style="margin:6px 0 10px">整卷 / 模考 / 口语课 / 考务日：当天认词与听英语清零，做完就停。</p>
+          ${(t.schedule||[]).map(s=>`
+            <div class="q-item">
+              <span class="q-name">${esc(s.step)} · ${esc(s.min)}</span>
+              <div style="font-size:14px">${esc(s.what)}</div>
+              ${s.with ? `<div class="exp">用什么：${esc(s.with)}</div>`:''}
+            </div>`).join('')}
+          ${mainTask ? `<button class="btn green" onclick="selfCheckin(${mainTask.id}, ${mainTask.minutes})">完成今日 ★ 任务打卡</button>`:''}
+        </div>`;
+    } else {
+      const actBtn = (i)=> i===0
+        ? (t.word_mode==='spell'
+            ? `<button class="btn ghost" onclick="goTab('vocab');startDict()">去听写</button>`
+            : `<button class="btn ghost" onclick="goTab('vocab')">去背词</button>`)
+        : i===1 ? (mainTask ? `<button class="btn green" onclick="selfCheckin(${mainTask.id}, ${mainTask.minutes})">完成打卡</button>`
+                          : `<span class="badge v">已打卡</span>`)
+        : `<button class="btn ghost" onclick="goTab('listen')">去听英语</button>`;
+      body = `
+        <div class="card">
+          <div class="row"><h2 style="margin:0">今天的任务</h2>
+            <span class="muted" style="margin-left:auto">孩子约 ${t.minutes} 分钟 · 家长约 5 分钟摆东西</span></div>
+          ${kid.map((k,i)=>`
+            <div class="q-item ${i===0?'ok':''}">
+              <span class="q-name">第 ${k.n} 件 · ${esc(k.min)}</span>
+              <div style="font-size:15px">${esc(k.what)}</div>
+              ${k.with ? `<div class="exp">用什么：${esc(k.with)}</div>`:''}
+              ${k.leave ? `<div class="exp">做完留下：${esc(k.leave)}</div>`:''}
+              <div class="row" style="margin-top:8px">${actBtn(i)}</div>
+            </div>`).join('') || '<p class="muted">今天没有安排任务。</p>'}
+          <p class="muted" style="margin-top:6px">做不完就先留「认词」和「听英语」两件，其余顺延；状态不好当天就减量，别攒到周末补。</p>
+        </div>`;
+    }
+    const words = (t.words&&t.words.length) ? t.words : (t.spell||[]);
+    const wordCard = words.length ? `
+      <div class="card">
+        <div class="row"><h2 style="margin:0">${t.words&&t.words.length?'今天要认的词':'今天要拼的词'}</h2>
+          <span class="muted">${words.length} 个${t.topic?' · '+esc(t.topic):''}</span></div>
+        <div style="margin-top:8px">${words.map(w=>`<span class="badge" style="margin:3px;display:inline-block">${esc(w.word)} · ${esc(w.zh)}</span>`).join('')}</div>
+        <p class="muted" style="margin-top:8px">认读词只看英文说中文，不要求默写；不熟的圈起来录进生词本。</p>
+      </div>` : '';
+    const prepCard = (t.prep&&t.prep.length) || (t.leave&&t.leave.length) ? `
+      <div class="card">
+        <h2 style="margin:0 0 8px">家长准备 / 今天要留下</h2>
+        ${(t.prep||[]).map(p=>`<div class="exp">□ <b>${esc(p[0])}</b>：${esc(p[1]||'')}</div>`).join('')}
+        ${(t.leave||[]).length ? `<div style="margin-top:8px">${t.leave.map(x=>`<div class="exp">□ ${esc(x)}</div>`).join('')}</div>`:''}
+      </div>` : '';
+    const weeks = `
+      <div class="card">
+        <details><summary style="cursor:pointer;font-weight:700">📅 19 周总览（第 3–21 周 · 4 月场）</summary>
+          <div style="margin-top:10px">${d.weeks.map(w=>`
+            <div class="q-item">
+              <span class="q-name">第 ${w.week} 周 · ${esc(w.stage)} · ${esc(w.context)} · 上限 ${w.cap} 分</span>
+              <div style="font-size:14px">${esc(w.focus)}</div>
+              <div class="exp">${w.days.map(x=>`${x.special?'★':''}D${x.day} ${esc((x.title||'').slice(0,14))}`).join(' ｜ ')}</div>
+              ${w.parent ? `<div class="exp">家长：${esc(w.parent)}</div>`:''}
+            </div>`).join('')}</div>
+        </details>
+      </div>`;
+    box.innerHTML = head + body + wordCard + prepCard + weeks;
+  }catch(e){
+    box.innerHTML = `<div class="card">KET 计划加载失败：${esc(e.message)}</div>`;
+  }
+}
+
+// ---------- 工程学院：图形化四级 36 课课表 ----------
+let cclPlanData = null, cclFocus = null;
+async function loadCclPlan(){
+  const box = document.getElementById('ccl-plan');
+  if(!box) return;
+  try{
+    const d = cclPlanData = await j('/api/programming/plan');
+    const focus = cclFocus ? d.lessons.find(l=>l.n===cclFocus)
+      : (d.today || (d.missed||[])[0] || d.next);
+    const tag = d.today ? '今天上课' : (d.missed||[]).length ? '有课没上，顺延' : '下一课';
+    box.innerHTML = `
+      <div class="card" style="background:linear-gradient(135deg,#ecfdf5,#eef2ff)">
+        <div class="row"><h2 style="margin:0">🤖 图形化四级 · 36 课教案</h2>
+          <span class="badge v">已上 ${d.done_count} / ${d.total} 课</span>
+          <span class="badge">本周已上 ${d.week_done||0} / 3 次</span>
+          <span class="muted" style="margin-left:auto">二/四/六各一次 · 35 分钟（模考 90 分钟）</span></div>
+        <p class="muted" style="margin:8px 0 0">${esc((d.meta&&d.meta.structure)||'')}</p>
+        <p class="muted" style="margin:4px 0 0">${esc((d.meta&&d.meta.rules||[]).join(' · '))}</p>
+      </div>
+      ${focus ? cclLessonCard(focus, tag) : '<div class="card">36 课已全部上完 🎉</div>'}
+      <div class="card">
+        <details><summary style="cursor:pointer;font-weight:700">📅 12 周 36 课日历（点一课看详案）</summary>
+          <div class="grid" style="margin-top:10px">${d.lessons.map(l=>`
+            <div class="card prog" style="cursor:pointer;margin-bottom:0;${l.done?'opacity:.6':''}${focus&&focus.n===l.n?';outline:2.5px solid var(--green)':''}"
+                 onclick="cclShowLesson(${l.n})">
+              <div class="row"><span class="lvl">${l.done?'✅':String(l.n).padStart(2,'0')}</span>
+                <b style="font-size:14px">${esc(l.title)}</b></div>
+              <div class="muted" style="margin-top:4px">${esc(l.iso)}（${esc(l.weekday)}）· ${l.minutes} 分 · ${esc(l.stage)}</div>
+              ${l.date_note ? `<div class="exp" style="color:var(--amber)">调期：${esc(l.date_note)}</div>`:''}
+            </div>`).join('')}</div>
+        </details>
+      </div>`;
+  }catch(e){
+    box.innerHTML = `<div class="card">课表加载失败：${esc(e.message)}</div>`;
+  }
+}
+function cclShowLesson(n){ cclFocus = n; loadCclPlan(); }
+function cclLessonCard(l, tag){
+  const steps = (l.steps||[]).map(s=>`
+    <div class="q-item">
+      <span class="q-name">${esc(s.time)} · ${esc(s.name)}${s.props?' · 道具 '+esc(s.props):''}</span>
+      ${s.parent_say ? `<div style="font-size:14px"><b>家长念：</b>${esc(s.parent_say)}</div>`:''}
+      ${s.kid_do ? `<div style="font-size:14px;margin-top:4px"><b>孩子做：</b>${esc(s.kid_do)}</div>`:''}
+      ${s.accept ? `<div class="exp" style="color:var(--green)">验收：${esc(s.accept)}</div>`:''}
+      ${s.stop_loss ? `<div class="exp" style="color:var(--amber)">止损：${esc(s.stop_loss)}</div>`:''}
+    </div>`).join('');
+  return `
+    <div class="card" id="ccl-lesson-card">
+      <div class="row"><span class="badge v">${esc(tag)}</span>
+        <b style="font-size:17px">第 ${String(l.n).padStart(2,'0')} 课《${esc(l.title)}》</b>
+        <span class="muted" style="margin-left:auto">${esc(l.iso)}（${esc(l.weekday)}）· ${l.minutes} 分钟</span></div>
+      <div class="row" style="margin-top:6px">
+        <span class="badge">${esc(l.stage)}</span>
+        ${l.pts ? `<span class="badge s">${esc(l.pts)}</span>`:''}
+        ${(l.points||[]).map(p=>`<span class="badge">${esc(p)}</span>`).join('')}
+      </div>
+      ${l.overdue ? `<div class="gap">⏭ 原定 ${esc(l.iso)} 没上，按教案顺延到今天（不补成一周 4 次）</div>`:''}
+      ${l.date_note ? `<div class="gap">📅 调期提醒：${esc(l.date_note)}</div>`:''}
+      <p style="margin:10px 0 0;font-size:15px"><b>本课目标：</b>${esc(l.goal)}</p>
+      ${(l.props||[]).length ? `<p class="exp">道具 / 平台：${l.props.map(esc).join('、')}</p>`:''}
+      <div style="margin-top:10px">${steps}</div>
+      ${(l.feynman||[]).length ? `<div class="gap"><b>费曼三问（合上电脑问，只听不纠正）</b>
+        <ol style="margin:6px 0 0 18px;font-size:14px">${l.feynman.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}
+      ${(l.traps||[]).length ? `<div class="gap" style="background:#fff4f4;border-color:#ffd0d0"><b>易错</b>
+        <ul style="margin:6px 0 0 18px;font-size:14px">${l.traps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+      ${l.debug ? `<p class="exp"><b>调试四步：</b>${esc(l.debug)}</p>`:''}
+      ${l.note ? `<p class="exp"><b>备注：</b>${esc(l.note)}</p>`:''}
+      <div class="row" style="margin-top:12px">
+        ${l.done ? `<span class="done-tag">✓ 已上完（${esc((l.done_at||'').slice(0,10))}）</span>`
+                 : `<button class="btn green" onclick="cclLessonDone(${l.n})">上完了，打卡</button>`}
+        <a class="btn ghost" style="text-decoration:none" href="https://turbowarp.org/editor" target="_blank">打开编程工作台</a>
+        ${(l.kg||[]).length ? `<span class="muted">加练知识点：${l.kg.map(id=>`<span class="chip" onclick="openLesson('${esc(id)}')">${esc(id)}</span>`).join('')}</span>`:''}
+      </div>
+    </div>`;
+}
+async function cclLessonDone(n){
+  try{
+    const r = await j(`/api/programming/plan/${n}/done`, {method:'POST'});
+    cclFocus = null;
+    showSettle(r.task);
+    if(!r.task) lootToast('🤖 本课已记录', '今天没有排编程任务，战利品明天再领');
+    loadCclPlan();
+  }catch(e){ alert('打卡失败：'+e.message); }
 }
 
 // ---------- 兵书研究院（阅读特训） ----------
@@ -1451,6 +1649,7 @@ function animReplay(){ animIdx=-1; animNext(); }
 // ---------- programming（学习模式：训练地图 + 讲解 + 随堂练 + 创作卡） ----------
 let CCL_ITEMS = [];   // 关卡列表（供创作卡关联知识点展示）
 async function loadProg(){
+  loadCclPlan();
   document.getElementById('prog-map').classList.remove('hidden');
   document.getElementById('prog-detail').classList.add('hidden');
   const d = await j('/api/programming/lessons');

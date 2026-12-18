@@ -85,6 +85,9 @@ def init_db() -> None:
               id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT, aid TEXT, title TEXT,
               score REAL, full REAL, results TEXT, created_at TEXT
             );
+            CREATE TABLE IF NOT EXISTS ccl_plan_state(
+              n INTEGER PRIMARY KEY, done_at TEXT, note TEXT
+            );
             CREATE TABLE IF NOT EXISTS events(
               id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT, kind TEXT,
               subject TEXT, topic_id TEXT, detail TEXT, created_at TEXT
@@ -247,22 +250,188 @@ def review_week_of(day: date) -> int:
     return max(1, min(5, (day - REVIEW_START).days // 7 + 1))
 
 
+# ---------------------------------------------------------------- 周计划数据（KET 19 周 / 图形化四级 36 课）
+KET_PLAN_PATH = DATA_DIR / "ket_plan.json"
+CCL_PLAN_PATH = DATA_DIR / "ccl_plan.json"
+KET_W3_MONDAY = date(2026, 12, 14)      # KET 第 3 周周一（与期末复习第 1 周同周）
+_plan_cache: dict = {}
+
+
+def _plan_json(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    mt = path.stat().st_mtime
+    key = path.name
+    if _plan_cache.get(key, {}).get("mt") != mt:
+        _plan_cache[key] = {"mt": mt, "data": json.loads(path.read_text(encoding="utf-8"))}
+    return _plan_cache[key]["data"]
+
+
+def _ket_plan_data() -> dict:
+    return _plan_json(KET_PLAN_PATH)
+
+
+def _ket_week_of(day: date) -> int:
+    """日期落在 KET 第几周（3..21，夹紧到边界）。"""
+    return max(3, min(21, 3 + (day - KET_W3_MONDAY).days // 7))
+
+
+def _ket_day_ctx(day: date) -> dict:
+    """当天 KET 计划：{week, day(1..7), week_info, day_info}；无计划数据时返回 {}。"""
+    weeks = _ket_plan_data().get("weeks") or []
+    if not weeks:
+        return {}
+    wk = _ket_week_of(day)
+    w = next((x for x in weeks if x["week"] == wk), None)
+    if not w:
+        return {}
+    dnum = day.weekday() + 1                     # 周一 = 第 1 天
+    dd = next((x for x in w["days"] if x["day"] == dnum), None) or {}
+    return {"week": wk, "day": dnum, "week_info": w, "day_info": dd}
+
+
+def _ket_day_word_ids(day: date, learned: dict | None = None) -> list:
+    """当天要认的词（门户词 id）：来自作业纸第 1 部分对应天。"""
+    dd = _ket_day_ctx(day).get("day_info") or {}
+    ids = [w[2] for w in dd.get("words", []) if w[2]]
+    if learned is not None:
+        ids = [i for i in ids if i not in learned]
+    return ids
+
+
+def _ket_spell_ids(day: date) -> list:
+    """当天要拼的词：整周拼写词表按 7 天均分。"""
+    ctx = _ket_day_ctx(day)
+    spell = [x[2] for x in (ctx.get("week_info") or {}).get("spell", []) if x[2]]
+    if not spell:
+        return []
+    d = ctx["day"]
+    per = -(-len(spell) // 7)
+    return spell[(d - 1) * per: d * per]
+
+
+def _ket_review_cap(day: date) -> int:
+    ctx = _ket_day_ctx(day)
+    w = ctx.get("week_info") or {}
+    if w.get("word_mode") == "quick":        # 词表快过周：多刷一些
+        return 40
+    if w.get("week") in (20, 21):            # 考前减量周 / 考试周
+        return 10
+    return KET_REVIEW_CAP
+
+
+def _plan_min(s, default: int) -> int:
+    m = re.search(r"(\d+)", str(s or ""))
+    return int(m.group(1)) if m else default
+
+
+def _ccl_plan() -> dict:
+    return _plan_json(CCL_PLAN_PATH)
+
+
+def _ccl_lessons() -> list:
+    return _ccl_plan().get("lessons") or []
+
+
+def _ccl_done_map() -> dict:
+    with closing(db()) as c:
+        return {r["n"]: r["done_at"] for r in c.execute("SELECT n, done_at FROM ccl_plan_state")}
+
+
+def _ccl_next_lesson() -> dict | None:
+    """最早一节没上的课（漏课自动排队，后面的课跟着顺延）。"""
+    done = _ccl_done_map()
+    return next((l for l in _ccl_lessons() if l["n"] not in done), None)
+
+
+def _ccl_done_in_week(day: date) -> int:
+    y, wk, _ = day.isocalendar()
+    n = 0
+    with closing(db()) as c:
+        rows = c.execute("SELECT done_at FROM ccl_plan_state").fetchall()
+    for r in rows:
+        try:
+            dd = date.fromisoformat((r["done_at"] or "")[:10])
+        except Exception:
+            continue
+        if dd.isocalendar()[:2] == (y, wk):
+            n += 1
+    return n
+
+
+# 法定节假日不上课（教案已把第 06 课调出元旦、第 21 课调出春节；这两天按教案放行）
+CCL_HOLIDAYS = {"2027-01-01", "2027-01-02", "2027-02-05", "2027-02-06"}
+
+
+def _ccl_lesson_for(day: date) -> dict | None:
+    """当天该上哪一课：
+    - 上课日 = 二/四/六，或日历上排了课的那天（含调期到周日的课）；
+    - 取最早没上的课（漏课自动顺延排队，后面的课跟着后移）；
+    - 还没到这一课的日子不提前上；本周已上满 3 次不加课（教案：不补成一周 4 次）。"""
+    iso = day.isoformat()
+    lessons = _ccl_lessons()
+    on_cal = next((l for l in lessons if l.get("iso") == iso), None)
+    if day.weekday() not in (1, 3, 5) and not on_cal:
+        return None
+    if iso in CCL_HOLIDAYS and not on_cal:      # 节假日不补课（顺延到下一个上课日）
+        return None
+    if _ccl_done_in_week(day) >= 3:
+        return None
+    nxt = _ccl_next_lesson()
+    if not nxt or nxt.get("iso", "") > iso:
+        return None
+    return nxt
+
+
 def generate_daily(day: str) -> int:
     wd = datetime.strptime(day, "%Y-%m-%d").weekday()  # 0=周一
     tasks = []
     wk = review_week_of(datetime.strptime(day, "%Y-%m-%d").date())
     m_label = REVIEW_WEEKS["math"][wk - 1]["label"]
     c_label = REVIEW_WEEKS["chinese"][wk - 1]["label"]
-    tasks.append(("english", "vocab", f"KET 背单词（新词 {_ket_unit_size()} + 复习）", "看图选义 · 自动发音 · A2 例句", 10))
-    if wd in (0, 2, 4):
-        tasks.append(("english", "dict", "KET 听写（今日词 + 错词）", "背完单词再来，拼写零容错", 6))
-    elif wd == 5:
-        try:
-            n_rev = sum(1 for w in _dict_state()["wrong"].values() if w["streak"] < 2)
-        except Exception:
-            n_rev = 0
-        if n_rev >= 3:
-            tasks.append(("english", "dict", f"错词重拼（待消灭 {n_rev} 词）", "复习队列自动优先", 8))
+    d_day = datetime.strptime(day, "%Y-%m-%d").date()
+    kctx = _ket_day_ctx(d_day)
+    if kctx:                                # 按《KET 19 周计划》排：认词/拼写 + 当天主项 + 听英语
+        kw, kd = kctx["week_info"], kctx["day_info"]
+        head = f"KET 第{kctx['week']}周第{kctx['day']}天"
+        mode = kw.get("word_mode")
+        if kd.get("special"):               # ★ 整卷/模考/口语课/考务日：认词与听英语清零
+            tasks.append(("english", "ketmain", f"{head} ★ {kd.get('title', '')}",
+                          f"{kw.get('stage', '')} · 按当天时间表走，做完就停", kd.get("minutes", kw.get("cap", 40))))
+        else:
+            kid = kd.get("kid", [])
+            n_new = len(_ket_day_word_ids(d_day))
+            n_spell = len(_ket_spell_ids(d_day))
+            topic = (kd.get("topic") or "").split("（")[0]
+            if mode == "read" and n_new:
+                tasks.append(("english", "vocab", f"{head} 认词：{topic}（{n_new} 词）",
+                              "看图选义 · 自动发音 · 不要求默写", _plan_min(kid[0]["min"] if kid else "", 10)))
+            elif mode == "spell" and n_spell:
+                tasks.append(("english", "dict", f"{head} 拼写听写（{n_spell} 词）",
+                              "听音/看中文拼写 · 写错抄 3 遍进错词本", _plan_min(kid[0]["min"] if kid else "", 10)))
+            elif mode == "quick":
+                tasks.append(("english", "vocab", f"{head} 词表快过（到期复习 {_ket_review_cap(d_day)} 词）",
+                              "官方单词表快过 · 只标完全陌生的，不抄不背", _plan_min(kid[0]["min"] if kid else "", 12)))
+            else:
+                tasks.append(("english", "vocab", f"{head} 保温：无新词，只过到期复习词",
+                              "翻错词本 · 复习队列自动优先", _plan_min(kid[0]["min"] if kid else "", 8)))
+            if len(kid) > 1:
+                tasks.append(("english", "ketmain", f"{head} 主项：{kid[1].get('what', '')[:30]}",
+                              "线下完成（作业纸 / 教材）· 做完点打卡", _plan_min(kid[1].get("min"), 15)))
+            if len(kid) > 2:
+                tasks.append(("english", "listening", f"{head} 听英语（{kid[2].get('min', '')}）",
+                              "精听一段 + 跟读 · 不必听懂每一句", _plan_min(kid[2].get("min"), 10)))
+            # 错词重拼：错词攒到 5 个以上、且不是减负周/模考日才加（计划里第 6、7 天常要补错词本）
+            try:
+                n_rev = sum(1 for w in _dict_state()["wrong"].values() if w["streak"] < 2)
+            except Exception:
+                n_rev = 0
+            if n_rev >= 5 and kw.get("cap", 40) >= 35 and mode != "spell":
+                tasks.append(("english", "dict", f"错词重拼（待消灭 {n_rev} 词）", "复习队列自动优先", 8))
+    else:                                   # 没有计划数据时退回固定节奏
+        tasks.append(("english", "vocab", f"KET 背单词（新词 {_ket_unit_size()} + 复习）", "看图选义 · 自动发音 · A2 例句", 10))
+        if wd in (0, 2, 4):
+            tasks.append(("english", "dict", "KET 听写（今日词 + 错词）", "背完单词再来，拼写零容错", 6))
     tasks.append(("math", "diagnose", f"数学复习：{m_label}（10 题）",
                   f"期末计划第 {wk} 周 · 上册单元自动组卷", 10))
     if wd % 2 == 0:
@@ -271,10 +440,18 @@ def generate_daily(day: str) -> int:
     else:                                  # 听力日：保留听力，另加 5 道语文小练，语文每天不断档
         tasks.append(("chinese", "diagnose", f"语文小练：{c_label}（5 题）",
                       f"期末计划第 {wk} 周 · 上册单元自动组卷", 5))
-        tasks.append(("english", "listening", "KET 听力 15 分钟", "精听一段 + 跟读", 15))
-    if wd in (1, 3):                       # 学习期：周二/周四各过一关知识点
+    if _ccl_lessons():                     # 图形化四级 36 课教案：二/四/六各一次，35 分钟（模考 90 分钟）
+        lesson = _ccl_lesson_for(d_day)     # 漏课自动顺延排队；本周上满 3 次就不再加课
+        if lesson:
+            over = lesson.get("iso", "") < day
+            tasks.append(("programming", "ccl",
+                          f"编程课：第{lesson['n']:02d}课《{lesson['title']}》" + ("（顺延）" if over else ""),
+                          (f"原定 {lesson.get('date', '')} 没上，按教案顺延到今天" if over
+                           else f"{lesson.get('stage', '')} · 目标：{lesson.get('goal', '')[:26]}"),
+                          lesson.get("minutes", 35)))
+    elif wd in (1, 3):                     # 没有教案数据时退回知识点闯关
         tasks.append(("programming", "ccl", "编程闯关：学一个新知识点", "看懂→动手做→点学会了", 15))
-    elif wd == 5:                          # 周六：创作课（想做复杂作品才做）
+    elif wd == 5:
         with closing(db()) as c:
             done_ids = {r["task_id"] for r in c.execute(
                 "SELECT task_id FROM prog_state WHERE status IN ('done','verified')")}
@@ -1994,6 +2171,99 @@ def prog_verify(task_id: str, body: VerifyBody, x_parent_pin: str | None = Heade
     return {"ok": True, "status": status}
 
 
+# ---------------------------------------------------------------- KET 周计划 / 图形化四级 36 课
+@app.get("/api/ket/plan")
+def ket_plan_api():
+    """当天 KET 计划（认词/主项/听英语三件套或 ★ 时间表）+ 19 周总览。"""
+    data = _ket_plan_data()
+    today = date.today()
+    ctx = _ket_day_ctx(today)
+    kw, kd = ctx.get("week_info") or {}, ctx.get("day_info") or {}
+    words = _ket_words()
+    day_words = [{"word": w[0], "zh": w[1], "id": w[2]} for w in kd.get("words", [])]
+    spell_ids = _ket_spell_ids(today)
+    weeks = []
+    for x in data.get("weeks", []):
+        weeks.append({
+            "week": x["week"], "stage": x.get("stage", ""), "context": x.get("context", ""),
+            "cap": x.get("cap", 0), "focus": x.get("focus", ""), "parent": x.get("parent", ""),
+            "materials": x.get("materials", ""), "word_mode": x.get("word_mode", ""),
+            "n_words": x.get("n_words", 0), "n_spell": len(x.get("spell", [])),
+            "n_syn": len(x.get("synonyms", [])),
+            "synonyms": x.get("synonyms", [])[:30],
+            "days": [{"day": d["day"], "title": d.get("title", ""), "minutes": d.get("minutes", 0),
+                      "special": bool(d.get("special")), "topic": d.get("topic", ""),
+                      "n_words": len(d.get("words", []))} for d in x["days"]],
+        })
+    return {
+        "today": {
+            "week": ctx.get("week"), "day": ctx.get("day"),
+            "stage": kw.get("stage", ""), "context": kw.get("context", ""),
+            "cap": kw.get("cap", 0), "focus": kw.get("focus", ""),
+            "parent": kw.get("parent", ""), "materials": kw.get("materials", ""),
+            "word_mode": kw.get("word_mode", ""),
+            "title": kd.get("title", ""), "minutes": kd.get("minutes", 0),
+            "minutes_note": kd.get("minutes_note", ""), "special": bool(kd.get("special")),
+            "kid": kd.get("kid", []), "schedule": kd.get("schedule", []),
+            "prep": kd.get("prep", []), "leave": kd.get("leave", []),
+            "topic": kd.get("topic", ""), "words": day_words,
+            "spell": [{"word": words[i]["word"], "zh": words[i].get("zh", ""), "id": i}
+                      for i in spell_ids if i in words],
+        },
+        "weeks": weeks,
+    }
+
+
+@app.get("/api/programming/plan")
+def ccl_plan_api():
+    """图形化四级 36 课教案：课表 + 今日课 / 漏课 / 下一课。"""
+    data = _ccl_plan()
+    done = _ccl_done_map()
+    today = date.today()
+    iso = today.isoformat()
+    lessons = []
+    for l in _ccl_lessons():
+        item = dict(l)
+        item["done"] = l["n"] in done
+        item["done_at"] = done.get(l["n"], "")
+        lessons.append(item)
+    sched = _ccl_lesson_for(today)
+    today_lesson = None
+    if sched:
+        today_lesson = dict(sched)
+        today_lesson["done"] = sched["n"] in done
+        today_lesson["done_at"] = done.get(sched["n"], "")
+        today_lesson["overdue"] = sched.get("iso", "") < iso
+    return {
+        "meta": data.get("meta", {}), "stages": data.get("stages", {}),
+        "lessons": lessons, "total": len(lessons), "done_count": len(done),
+        "today": today_lesson,
+        "missed": [l for l in lessons if l.get("iso", "") < iso and not l["done"]][:3],
+        "next": next((l for l in lessons if not l["done"]), None),
+        "week_done": _ccl_done_in_week(today),
+        "is_class_day": today.weekday() in (1, 3, 5) or any(
+            l.get("iso") == iso for l in lessons),
+    }
+
+
+@app.post("/api/programming/plan/{n}/done")
+def ccl_plan_done(n: int):
+    """上完第 n 课打卡（教案课，不是知识点闯关）：记状态并结算当天编程任务。"""
+    lesson = next((l for l in _ccl_lessons() if l["n"] == n), None)
+    if not lesson:
+        raise HTTPException(404, "没有这一课")
+    now = datetime.now().isoformat(timespec="seconds")
+    with closing(db()) as c:
+        c.execute("INSERT INTO ccl_plan_state(n, done_at, note) VALUES(?,?,?) "
+                  "ON CONFLICT(n) DO UPDATE SET done_at=excluded.done_at",
+                  (n, now, lesson["title"]))
+        c.commit()
+    log_event("ccl_plan", "programming", str(n), {"title": lesson["title"]})
+    task_ev = _complete_task(["ccl"], subject="programming", acc=100,
+                             note=f"图形化四级第{n:02d}课")
+    return {"ok": True, "n": n, "task": task_ev}
+
+
 # ---------------------------------------------------------------- KET listening
 LISTEN_DIR = DATA_DIR / "listening"
 LISTEN_LOG = DATA_DIR / "listening_progress.json"
@@ -2235,10 +2505,14 @@ def _ket_plan(st: dict, day: str) -> dict:
     log = st["log"].setdefault(day, {})
     if "new" not in log:
         learned = st["words"]
-        log["new"] = [i for i in _ket_order() if i not in learned][:KET_DAILY_NEW]
+        if _ket_plan_data().get("weeks"):
+            # 按周计划取词：认读周 = 作业纸当天那批；拼写/保温/快过周没有新认读词
+            log["new"] = _ket_day_word_ids(date.fromisoformat(day), learned)
+        else:
+            log["new"] = [i for i in _ket_order() if i not in learned][:KET_DAILY_NEW]
         due = sorted((i for i, s in learned.items() if s["next"] <= day),
                      key=lambda i: (learned[i]["next"], -learned[i].get("wrong", 0)))
-        log["review"] = due[:KET_REVIEW_CAP]
+        log["review"] = due[:_ket_review_cap(date.fromisoformat(day))]
         log.setdefault("answered", {})          # id -> 首答是否认对
         log.setdefault("missed", [])            # 今天认错/不认识过的词（听写优先）
         log.setdefault("done", False)
@@ -2259,8 +2533,16 @@ def ket_today():
             [_ket_card(i, rnd) | {"kind": "review"} for i in plan["review"]]
     for c in cards:
         c["answered"] = c["id"] in ans
+    ctx = _ket_day_ctx(date.today())
+    kw, kd = ctx.get("week_info") or {}, ctx.get("day_info") or {}
     return {"day": day, "done": plan["done"], "total_words": meta["total_words"],
-            "learned": len(st["words"]), "daily_new": KET_DAILY_NEW,
+            "learned": len(st["words"]), "daily_new": len(plan["new"]),
+            "plan": {"week": ctx.get("week"), "day": ctx.get("day"),
+                     "mode": kw.get("word_mode", ""), "stage": kw.get("stage", ""),
+                     "context": kw.get("context", ""), "cap": kw.get("cap", 0),
+                     "focus": kw.get("focus", ""), "special": bool(kd.get("special")),
+                     "title": kd.get("title", ""), "topic": kd.get("topic", ""),
+                     "n_spell": len(_ket_spell_ids(date.today()))},
             "cards": cards, "missed": plan["missed"],
             "deeptutor_hint": "KET 口语考官 persona 可以用这些词聊天"}
 
@@ -2383,8 +2665,10 @@ def _dict_queue(n: int = 10) -> list[dict]:
     today_dict = set((ds["log"].get(day) or {}).get("ids", []))   # 今天已经听写对过的不重复考
     prev_wrong = sorted((i for i, w in ds["wrong"].items() if w["streak"] < 2 and w["last"] < day),
                         key=lambda i: ds["wrong"][i]["last"])
+    spell_today = _ket_spell_ids(date.fromisoformat(day))     # 拼写周/含拼写词的周：当天那批
     groups = [("wrong", prev_wrong),
               ("missed", plan.get("missed", [])),
+              ("spell", spell_today),
               ("new", [i for i in plan.get("new", []) if i in plan.get("answered", {})]),
               ("review", [i for i in plan.get("review", []) if i in plan.get("answered", {})])]
     out, seen = [], set()
@@ -2545,8 +2829,11 @@ def dashboard():
     out["review_week"] = wk
     out["review_math"] = REVIEW_WEEKS["math"][wk - 1]["label"]
     out["review_chinese"] = REVIEW_WEEKS["chinese"][wk - 1]["label"]
-    try:  # 今日 KET 词卡单元词数（菜单动态显示）
-        out["ket_unit_size"] = _ket_unit_size()
+    try:  # 今日 KET 新词数（按周计划；菜单动态显示）
+        out["ket_unit_size"] = len(_ket_day_word_ids(date.today())) or _ket_unit_size()
+        kc = _ket_day_ctx(date.today())
+        out["ket_week"] = kc.get("week")
+        out["ket_context"] = (kc.get("week_info") or {}).get("context", "")
     except Exception:
         out["ket_unit_size"] = 15
     try:
