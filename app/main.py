@@ -1471,10 +1471,17 @@ def quiz_start(body: QuizStart):
         # 数学/语文 + 周主题：按四上复习计划的单元过滤组卷（chapter 含关键词、且属于上册）
         wk = REVIEW_WEEKS[body.subject][body.week - 1] \
             if body.subject in REVIEW_WEEKS and 1 <= body.week <= 5 else None
+        try:
+            if wk:
+                data = kg_get(base, "/api/topics",
+                              {"subject": kg_subject, "grade": grade,
+                               "semester": "上", "with_diag": True, "limit": 60})
+            else:
+                data = kg_get(base, f"/api/diagnose/grade/{grade}",
+                              {"subject": kg_subject, "limit": max(body.limit * 4, 40)})
+        except Exception as e:
+            raise HTTPException(502, f"知识图谱暂时连不上，请稍后再试（{e}）")
         if wk:
-            data = kg_get(base, "/api/topics",
-                          {"subject": kg_subject, "grade": grade,
-                           "semester": "上", "with_diag": True, "limit": 60})
             hit, rest = [], []
             for t in data["items"]:
                 row = {"id": t["id"], "name": t["name"], "domain": t.get("domain"),
@@ -1485,8 +1492,6 @@ def quiz_start(body: QuizStart):
             random.shuffle(rest)
             pool = hit + rest          # 周主题优先，不足 limit 时用上册其他单元保温补位
         else:
-            data = kg_get(base, f"/api/diagnose/grade/{grade}",
-                          {"subject": kg_subject, "limit": max(body.limit * 4, 40)})
             pool = data["items"]
         if not wk:
             random.shuffle(pool)
@@ -1501,7 +1506,12 @@ def quiz_start(body: QuizStart):
             items.append({"id": it["id"], "name": it["name"], "domain": it.get("domain"),
                           **shaped})
     elif body.mode == "practice" and body.topic_id:
-        data = kg_get(base, f"/api/topics/{body.topic_id}")
+        try:
+            data = kg_get(base, f"/api/topics/{body.topic_id}")
+        except urllib.error.HTTPError:
+            raise HTTPException(404, "知识点不存在")
+        except Exception as e:
+            raise HTTPException(502, f"知识图谱暂时连不上：{e}")
         tdom = data["topic"].get("domain", "")
         distractor_pool = [(qz["answer"], tdom) for qz in data.get("questions", [])]
         # 跨题干扰项：同域其他知识点答案
