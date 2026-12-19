@@ -3,11 +3,11 @@
   "id": "ket-l01",
   "part": 1,
   "title": "Phone call to Grandma",
-  "brief": "听电话对话，选出正确答案。",
+  "brief": "听一段电话对话，选出正确答案。",
   "script": [
    [
     "N",
-    "Question one. You will hear a boy calling his grandma."
+    "You will hear a boy calling his grandma."
    ],
    [
     "M",
@@ -31,23 +31,23 @@
    ],
    [
     "N",
-    "What day will Grandma come to school?"
+    "Now listen and answer the questions."
    ],
    [
-    "M",
-    "And what time does it start?"
+    "N",
+    "Which day will Grandma come to school?"
    ],
    [
-    "F",
+    "N",
+    "What time does the Sports Day start?"
+   ],
+   [
+    "N",
     "Where is the Sports Day?"
    ],
    [
     "N",
-    "You will hear the recording twice."
-   ],
-   [
-    "N",
-    "Now listen again."
+    "You will hear the recording again."
    ],
    [
     "M",
@@ -71,36 +71,48 @@
    ],
    [
     "N",
-    "That is the end of question one."
+    "That is the end of Part 1."
    ]
   ],
   "questions": [
    {
     "q": "Which day will Grandma come to school?",
+    "kind": "choice",
+    "answer": "Saturday",
     "options": [
-     "Friday",
      "Saturday",
+     "Friday",
      "Sunday"
     ],
-    "answer": "Saturday"
+    "heard": [
+     "what about saturday"
+    ]
    },
    {
     "q": "What time does the Sports Day start?",
+    "kind": "choice",
+    "answer": "9 o'clock",
     "options": [
-     "8 o'clock",
      "9 o'clock",
+     "8 o'clock",
      "10 o'clock"
     ],
-    "answer": "9 o'clock"
+    "heard": [
+     "it starts at nine o'clock"
+    ]
    },
    {
     "q": "Where is the Sports Day?",
+    "kind": "choice",
+    "answer": "On the school playground",
     "options": [
+     "On the school playground",
      "In the classroom",
-     "In the park",
-     "On the school playground"
+     "In the park"
     ],
-    "answer": "On the school playground"
+    "heard": [
+     "on the school playground"
+    ]
    }
   ]
  },
@@ -108,11 +120,11 @@
   "id": "ket-l02",
   "part": 1,
   "title": "At the library",
-  "brief": "听通知，选出正确答案。",
+  "brief": "听两个朋友的对话，选出正确答案。",
   "script": [
    [
     "N",
-    "Question two. You will hear a girl talking to her friend about the school library."
+    "You will hear a girl talking to her friend about the school library."
    ],
    [
     "M",
@@ -133,22 +145,26 @@
    [
     "M",
     "Yes, two weeks. But don't forget: no food or drinks inside."
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
    ],
    [
     "N",
     "Why is the library closed today?"
    ],
    [
-    "M",
+    "N",
     "When can the girl go to the library?"
    ],
    [
-    "F",
+    "N",
     "How long can she keep the book?"
    ],
    [
     "N",
-    "You will hear the recording twice. Now listen again."
+    "You will hear the recording again."
    ],
    [
     "M",
@@ -172,262 +188,48 @@
    ],
    [
     "N",
-    "That is the end of question two."
+    "That is the end of Part 1."
    ]
   ],
   "questions": [
    {
     "q": "Why is the library closed today?",
+    "kind": "choice",
+    "answer": "Because of a big clean",
     "options": [
      "Because of a big clean",
      "Because it's Sunday",
      "Because of a test"
     ],
-    "answer": "Because of a big clean"
+    "heard": [
+     "there's a big clean today"
+    ]
    },
    {
     "q": "When can the girl go to the library?",
+    "kind": "choice",
+    "answer": "Tomorrow",
     "options": [
-     "Today",
      "Tomorrow",
+     "Today",
      "Next week"
     ],
-    "answer": "Tomorrow"
+    "heard": [
+     "we can go tomorrow"
+    ]
    },
    {
     "q": "How long can she keep the book?",
+    "kind": "choice",
+    "answer": "Two weeks",
     "options": [
-     "One week",
      "Two weeks",
+     "One week",
      "Three weeks"
     ],
-    "answer": "Two weeks"
-   }
-  ]
- },
- {
-  "id": "ket-l03",
-  "part": 3,
-  "title": "Camping weekend",
-  "brief": "听一段关于露营的对话，补全句子，每空一词。",
-  "script": [
-   [
-    "N",
-    "Question three. You will hear a teacher talking to students about a camping weekend."
-   ],
-   [
-    "M",
-    "Right, everyone! On Saturday we're going camping by Green Lake. Please meet at school at half past eight, because the bus leaves at nine."
-   ],
-   [
-    "F",
-    "What should we bring, Mr. Green?"
-   ],
-   [
-    "M",
-    "Good question. Bring warm clothes — it gets cold at night near the lake. And bring a hat, because the sun is strong in the morning."
-   ],
-   [
-    "F",
-    "Can we swim in the lake?"
-   ],
-   [
-    "M",
-    "No, the water is too cold. But you can ride bikes — don't forget your bike if you want! And one more thing: bring your own lunch for Saturday."
-   ],
-   [
-    "F",
-    "What about dinner?"
-   ],
-   [
-    "M",
-    "We'll cook dinner together in the evening. We'll make soup and bread. Sunday morning we walk in the hills, and we come back to school at four in the afternoon."
-   ],
-   [
-    "N",
-    "Now read the questions and write a word for each space. You will hear the talk twice."
-   ],
-   [
-    "M",
-    "Right, everyone! On Saturday we're going camping by Green Lake. Please meet at school at half past eight, because the bus leaves at nine."
-   ],
-   [
-    "F",
-    "What should we bring, Mr. Green?"
-   ],
-   [
-    "M",
-    "Good question. Bring warm clothes — it gets cold at night near the lake. And bring a hat, because the sun is strong in the morning."
-   ],
-   [
-    "F",
-    "Can we swim in the lake?"
-   ],
-   [
-    "M",
-    "No, the water is too cold. But you can ride bikes — don't forget your bike if you want! And one more thing: bring your own lunch for Saturday."
-   ],
-   [
-    "F",
-    "What about dinner?"
-   ],
-   [
-    "M",
-    "We'll cook dinner together in the evening. We'll make soup and bread. Sunday morning we walk in the hills, and we come back to school at four in the afternoon."
-   ],
-   [
-    "N",
-    "That is the end of the recording."
-   ]
-  ],
-  "questions": [
-   {
-    "q": "The students will go camping near a ____.",
-    "answer": "lake"
-   },
-   {
-    "q": "They must bring warm clothes because it is cold at ____.",
-    "answer": "night"
-   },
-   {
-    "q": "The students need to bring their ____ for Saturday.",
-    "answer": "lunch"
-   },
-   {
-    "q": "For dinner, they will make soup and ____.",
-    "answer": "bread"
-   },
-   {
-    "q": "The students come back to school at ____ o'clock on Sunday.",
-    "answer": "four"
-   }
-  ]
- },
- {
-  "id": "ket-l04",
-  "part": 4,
-  "title": "My best friend",
-  "brief": "听独白填空，每空一词。",
-  "script": [
-   [
-    "N",
-    "Question four. You will hear a girl talking about her best friend. Listen and write a word for each space. You will hear this twice."
-   ],
-   [
-    "F",
-    "Hi, my name is Lucy. My best friend is May. She is eleven years old, one year older than me. May is tall and she has long black hair."
-   ],
-   [
-    "F",
-    "May likes sports very much. She plays basketball every Tuesday and Thursday after school. She is in our school team!"
-   ],
-   [
-    "F",
-    "I like sport too, but my favourite subject at school is Art. May helps me with Maths, and I help her with Drawing. We often do homework together at my house on Sundays."
-   ],
-   [
-    "F",
-    "Next month, May wants to learn how to cook. I will teach her to make noodles. It's my favourite food!"
-   ],
-   [
-    "F",
-    "Hi, my name is Lucy. My best friend is May. She is eleven years old, one year older than me. May is tall and she has long black hair."
-   ],
-   [
-    "F",
-    "May likes sports very much. She plays basketball every Tuesday and Thursday after school. She is in our school team!"
-   ],
-   [
-    "F",
-    "I like sport too, but my favourite subject at school is Art. May helps me with Maths, and I help her with Drawing. We often do homework together at my house on Sundays."
-   ],
-   [
-    "F",
-    "Next month, May wants to learn how to cook. I will teach her to make noodles. It's my favourite food!"
-   ],
-   [
-    "N",
-    "That is the end of question four."
-   ]
-  ],
-  "questions": [
-   {
-    "q": "May is ____ years old.",
-    "answer": "eleven"
-   },
-   {
-    "q": "May plays ____ after school on Tuesday and Thursday.",
-    "answer": "basketball"
-   },
-   {
-    "q": "Lucy's favourite subject is ____.",
-    "answer": "Art"
-   },
-   {
-    "q": "They do homework together on ____.",
-    "answer": "Sundays"
-   },
-   {
-    "q": "Lucy will teach May to make ____.",
-    "answer": "noodles"
-   }
-  ]
- },
- {
-  "id": "ket-l05",
-  "part": 5,
-  "title": "Spelling time",
-  "brief": "听写单词和数字。",
-  "script": [
-   [
-    "N",
-    "Question five. Listen and write the words and numbers you hear. You will hear each one twice."
-   ],
-   [
-    "F",
-    "Number one. Family. F-A-M-I-L-Y. Family."
-   ],
-   [
-    "M",
-    "Number two. Please write the number: one hundred and twenty-five. 125."
-   ],
-   [
-    "F",
-    "Number three. Weather. W-E-A-T-H-E-R. Weather."
-   ],
-   [
-    "M",
-    "Number four. Please write the day: Thursday. Thursday."
-   ],
-   [
-    "F",
-    "Number five. Beautiful. B-E-A-U-T-I-F-U-L. Beautiful."
-   ],
-   [
-    "N",
-    "That is the end of question five."
-   ]
-  ],
-  "questions": [
-   {
-    "q": "1. Write the word:",
-    "answer": "family"
-   },
-   {
-    "q": "2. Write the number:",
-    "answer": "125"
-   },
-   {
-    "q": "3. Write the word:",
-    "answer": "weather"
-   },
-   {
-    "q": "4. Write the day:",
-    "answer": "Thursday"
-   },
-   {
-    "q": "5. Write the word:",
-    "answer": "beautiful"
+    "heard": [
+     "yes two weeks"
+    ]
    }
   ]
  },
@@ -435,11 +237,11 @@
   "id": "ket-l06",
   "part": 1,
   "title": "Birthday present",
-  "brief": "听对话选出正确答案。",
+  "brief": "听一段对话，选出正确答案。",
   "script": [
    [
     "N",
-    "Question six. You will hear a boy and his dad planning a present."
+    "You will hear a girl and her dad planning a present for Mum."
    ],
    [
     "F",
@@ -460,22 +262,26 @@
    [
     "F",
     "Great. We can buy them on Saturday. Mum doesn't know anything!"
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
    ],
    [
     "N",
     "When is Mum's birthday?"
    ],
    [
-    "M",
-    "What did the dad want to buy first?"
+    "N",
+    "What did Dad want first?"
    ],
    [
-    "F",
+    "N",
     "When will they buy the presents?"
    ],
    [
     "N",
-    "You will hear the recording twice. Now listen again."
+    "You will hear the recording again."
    ],
    [
     "F",
@@ -499,36 +305,3719 @@
    ],
    [
     "N",
-    "That is the end of question six."
+    "That is the end of Part 1."
    ]
   ],
   "questions": [
    {
     "q": "When is Mum's birthday?",
+    "kind": "choice",
+    "answer": "Monday",
     "options": [
-     "Saturday",
      "Monday",
+     "Saturday",
      "Sunday"
     ],
-    "answer": "Monday"
+    "heard": [
+     "mum's birthday is next monday"
+    ]
    },
    {
     "q": "What did Dad want first?",
+    "kind": "choice",
+    "answer": "A book",
     "options": [
      "A book",
      "Flowers",
      "A card"
     ],
-    "answer": "A book"
+    "heard": [
+     "let's get her a book from the bookshop"
+    ]
    },
    {
     "q": "When will they buy the presents?",
+    "kind": "choice",
+    "answer": "Saturday",
     "options": [
      "Saturday",
      "Monday",
      "Friday"
     ],
-    "answer": "Saturday"
+    "heard": [
+     "we can buy them on saturday"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l07",
+  "part": 1,
+  "title": "The school trip",
+  "brief": "听两个同学的对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear two children talking about a school trip."
+   ],
+   [
+    "M",
+    "Are you coming on the school trip to the museum next week?"
+   ],
+   [
+    "F",
+    "Yes! Which day is it?"
+   ],
+   [
+    "M",
+    "It's on Wednesday. The bus leaves at ten o'clock, so we must be at school by nine."
+   ],
+   [
+    "F",
+    "Ten o'clock? I thought it was at nine. OK. How much does it cost?"
+   ],
+   [
+    "M",
+    "It's five pounds. Please bring the money to Mr Brown tomorrow."
+   ],
+   [
+    "F",
+    "Five pounds. Great. What should I bring?"
+   ],
+   [
+    "M",
+    "A pencil and your notebook. And please don't bring any food. We'll eat at the museum café."
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "Which day is the school trip?"
+   ],
+   [
+    "N",
+    "What time does the bus leave?"
+   ],
+   [
+    "N",
+    "How much does the trip cost?"
+   ],
+   [
+    "N",
+    "Who will the children give the money to?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "M",
+    "Are you coming on the school trip to the museum next week?"
+   ],
+   [
+    "F",
+    "Yes! Which day is it?"
+   ],
+   [
+    "M",
+    "It's on Wednesday. The bus leaves at ten o'clock, so we must be at school by nine."
+   ],
+   [
+    "F",
+    "Ten o'clock? I thought it was at nine. OK. How much does it cost?"
+   ],
+   [
+    "M",
+    "It's five pounds. Please bring the money to Mr Brown tomorrow."
+   ],
+   [
+    "F",
+    "Five pounds. Great. What should I bring?"
+   ],
+   [
+    "M",
+    "A pencil and your notebook. And please don't bring any food. We'll eat at the museum café."
+   ],
+   [
+    "N",
+    "That is the end of Part 1."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Which day is the school trip?",
+    "kind": "choice",
+    "answer": "Wednesday",
+    "options": [
+     "Wednesday",
+     "Thursday",
+     "Tuesday"
+    ],
+    "heard": [
+     "it's on wednesday"
+    ]
+   },
+   {
+    "q": "What time does the bus leave?",
+    "kind": "choice",
+    "answer": "10 o'clock",
+    "options": [
+     "10 o'clock",
+     "9 o'clock",
+     "11 o'clock"
+    ],
+    "heard": [
+     "the bus leaves at ten o'clock"
+    ]
+   },
+   {
+    "q": "How much does the trip cost?",
+    "kind": "choice",
+    "answer": "5 pounds",
+    "options": [
+     "5 pounds",
+     "4 pounds",
+     "6 pounds"
+    ],
+    "heard": [
+     "it's five pounds"
+    ]
+   },
+   {
+    "q": "Who will the children give the money to?",
+    "kind": "choice",
+    "answer": "Mr Brown",
+    "options": [
+     "Mr Brown",
+     "Mr Green",
+     "Miss Taylor"
+    ],
+    "heard": [
+     "bring the money to mr brown"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l08",
+  "part": 1,
+  "title": "At the pet shop",
+  "brief": "听一段对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear a boy and his mum talking in a pet shop."
+   ],
+   [
+    "M",
+    "Mum, look at these fish! Can we take some home?"
+   ],
+   [
+    "F",
+    "Hmm. How many do you want?"
+   ],
+   [
+    "M",
+    "Three. They're only two pounds each."
+   ],
+   [
+    "F",
+    "OK. But you must feed them every day."
+   ],
+   [
+    "M",
+    "I promise. What about that big fish?"
+   ],
+   [
+    "F",
+    "That one is too big for our tank. Let's take the small orange ones."
+   ],
+   [
+    "M",
+    "OK. And can we get a cat next year?"
+   ],
+   [
+    "F",
+    "Let's talk about that next year!"
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "How many fish does the boy want?"
+   ],
+   [
+    "N",
+    "How much is each fish?"
+   ],
+   [
+    "N",
+    "What must the boy do every day?"
+   ],
+   [
+    "N",
+    "Which fish will they take?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "M",
+    "Mum, look at these fish! Can we take some home?"
+   ],
+   [
+    "F",
+    "Hmm. How many do you want?"
+   ],
+   [
+    "M",
+    "Three. They're only two pounds each."
+   ],
+   [
+    "F",
+    "OK. But you must feed them every day."
+   ],
+   [
+    "M",
+    "I promise. What about that big fish?"
+   ],
+   [
+    "F",
+    "That one is too big for our tank. Let's take the small orange ones."
+   ],
+   [
+    "M",
+    "OK. And can we get a cat next year?"
+   ],
+   [
+    "F",
+    "Let's talk about that next year!"
+   ],
+   [
+    "N",
+    "That is the end of Part 1."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "How many fish does the boy want?",
+    "kind": "choice",
+    "answer": "Three",
+    "options": [
+     "Three",
+     "Two",
+     "Four"
+    ],
+    "heard": [
+     "three they're only two pounds each"
+    ]
+   },
+   {
+    "q": "How much is each fish?",
+    "kind": "choice",
+    "answer": "2 pounds",
+    "options": [
+     "2 pounds",
+     "1 pound",
+     "3 pounds"
+    ],
+    "heard": [
+     "they're only two pounds each"
+    ]
+   },
+   {
+    "q": "What must the boy do every day?",
+    "kind": "choice",
+    "answer": "Feed the fish",
+    "options": [
+     "Feed the fish",
+     "Clean the tank",
+     "Play with the fish"
+    ],
+    "heard": [
+     "you must feed them every day"
+    ]
+   },
+   {
+    "q": "Which fish will they take?",
+    "kind": "choice",
+    "answer": "The small orange ones",
+    "options": [
+     "The small orange ones",
+     "The big one",
+     "The small black ones"
+    ],
+    "heard": [
+     "let's take the small orange ones"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l09",
+  "part": 1,
+  "title": "Weekend plans",
+  "brief": "听两个朋友的电话对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear two friends talking on the phone."
+   ],
+   [
+    "F",
+    "Do you want to play football on Saturday morning?"
+   ],
+   [
+    "M",
+    "Sorry, I can't. I'm going to my grandpa's house on Saturday morning. But I'm free in the afternoon."
+   ],
+   [
+    "F",
+    "Great. Let's play at two o'clock in the park."
+   ],
+   [
+    "M",
+    "Two o'clock is OK. Is Ben coming too?"
+   ],
+   [
+    "F",
+    "No, Ben is ill. But Kim can come."
+   ],
+   [
+    "M",
+    "Oh no, I hope Ben is better soon. OK, see you at two."
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "Where is the boy going on Saturday morning?"
+   ],
+   [
+    "N",
+    "What time will they play football?"
+   ],
+   [
+    "N",
+    "Who is ill?"
+   ],
+   [
+    "N",
+    "Where will they play football?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "F",
+    "Do you want to play football on Saturday morning?"
+   ],
+   [
+    "M",
+    "Sorry, I can't. I'm going to my grandpa's house on Saturday morning. But I'm free in the afternoon."
+   ],
+   [
+    "F",
+    "Great. Let's play at two o'clock in the park."
+   ],
+   [
+    "M",
+    "Two o'clock is OK. Is Ben coming too?"
+   ],
+   [
+    "F",
+    "No, Ben is ill. But Kim can come."
+   ],
+   [
+    "M",
+    "Oh no, I hope Ben is better soon. OK, see you at two."
+   ],
+   [
+    "N",
+    "That is the end of Part 1."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Where is the boy going on Saturday morning?",
+    "kind": "choice",
+    "answer": "His grandpa's house",
+    "options": [
+     "His grandpa's house",
+     "The park",
+     "Ben's house"
+    ],
+    "heard": [
+     "i'm going to my grandpa's house on saturday morning"
+    ]
+   },
+   {
+    "q": "What time will they play football?",
+    "kind": "choice",
+    "answer": "2 o'clock",
+    "options": [
+     "2 o'clock",
+     "12 o'clock",
+     "3 o'clock"
+    ],
+    "heard": [
+     "let's play at two o'clock in the park"
+    ]
+   },
+   {
+    "q": "Who is ill?",
+    "kind": "choice",
+    "answer": "Ben",
+    "options": [
+     "Ben",
+     "Kim",
+     "The girl's brother"
+    ],
+    "heard": [
+     "ben is ill"
+    ]
+   },
+   {
+    "q": "Where will they play football?",
+    "kind": "choice",
+    "answer": "In the park",
+    "options": [
+     "In the park",
+     "At school",
+     "On the playground"
+    ],
+    "heard": [
+     "at two o'clock in the park"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l10",
+  "part": 1,
+  "title": "The lost bag",
+  "brief": "听一段对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear a boy talking to a woman at the bus station."
+   ],
+   [
+    "F",
+    "Good morning. Can I help you?"
+   ],
+   [
+    "M",
+    "Yes, please. I can't find my bag."
+   ],
+   [
+    "F",
+    "Oh dear. What colour is it?"
+   ],
+   [
+    "M",
+    "It's blue. It has a picture of a robot on it."
+   ],
+   [
+    "F",
+    "I see. What is in the bag?"
+   ],
+   [
+    "M",
+    "My English book and my lunch."
+   ],
+   [
+    "F",
+    "A blue bag with a robot? Yes, here it is. Someone found it on the number six bus."
+   ],
+   [
+    "M",
+    "Oh, thank you!"
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "What colour is the bag?"
+   ],
+   [
+    "N",
+    "What is on the bag?"
+   ],
+   [
+    "N",
+    "What is in the bag?"
+   ],
+   [
+    "N",
+    "Where was the bag found?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "F",
+    "Good morning. Can I help you?"
+   ],
+   [
+    "M",
+    "Yes, please. I can't find my bag."
+   ],
+   [
+    "F",
+    "Oh dear. What colour is it?"
+   ],
+   [
+    "M",
+    "It's blue. It has a picture of a robot on it."
+   ],
+   [
+    "F",
+    "I see. What is in the bag?"
+   ],
+   [
+    "M",
+    "My English book and my lunch."
+   ],
+   [
+    "F",
+    "A blue bag with a robot? Yes, here it is. Someone found it on the number six bus."
+   ],
+   [
+    "M",
+    "Oh, thank you!"
+   ],
+   [
+    "N",
+    "That is the end of Part 1."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "What colour is the bag?",
+    "kind": "choice",
+    "answer": "Blue",
+    "options": [
+     "Blue",
+     "Red",
+     "Green"
+    ],
+    "heard": [
+     "it's blue it has a picture of a robot"
+    ]
+   },
+   {
+    "q": "What is on the bag?",
+    "kind": "choice",
+    "answer": "A picture of a robot",
+    "options": [
+     "A picture of a robot",
+     "A picture of a cat",
+     "A picture of a car"
+    ],
+    "heard": [
+     "it has a picture of a robot on it"
+    ]
+   },
+   {
+    "q": "What is in the bag?",
+    "kind": "choice",
+    "answer": "An English book and a lunch",
+    "options": [
+     "An English book and a lunch",
+     "A Maths book and a lunch",
+     "An English book and a ball"
+    ],
+    "heard": [
+     "my english book and my lunch"
+    ]
+   },
+   {
+    "q": "Where was the bag found?",
+    "kind": "choice",
+    "answer": "On the number six bus",
+    "options": [
+     "On the number six bus",
+     "At school",
+     "In a shop"
+    ],
+    "heard": [
+     "someone found it on the number six bus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l11",
+  "part": 1,
+  "title": "The new pupil",
+  "brief": "听两个同学的对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear two children talking about a new girl in their class."
+   ],
+   [
+    "F",
+    "Is that the new girl in our class?"
+   ],
+   [
+    "M",
+    "Yes, her name is Maria. She's from Spain."
+   ],
+   [
+    "F",
+    "How old is she?"
+   ],
+   [
+    "M",
+    "She's ten, like us. She lives near the park, in Green Street."
+   ],
+   [
+    "F",
+    "Does she like sport?"
+   ],
+   [
+    "M",
+    "Yes, she plays tennis, and she can swim very fast."
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "Where is Maria from?"
+   ],
+   [
+    "N",
+    "How old is Maria?"
+   ],
+   [
+    "N",
+    "Where does Maria live?"
+   ],
+   [
+    "N",
+    "What can Maria do very fast?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "F",
+    "Is that the new girl in our class?"
+   ],
+   [
+    "M",
+    "Yes, her name is Maria. She's from Spain."
+   ],
+   [
+    "F",
+    "How old is she?"
+   ],
+   [
+    "M",
+    "She's ten, like us. She lives near the park, in Green Street."
+   ],
+   [
+    "F",
+    "Does she like sport?"
+   ],
+   [
+    "M",
+    "Yes, she plays tennis, and she can swim very fast."
+   ],
+   [
+    "N",
+    "That is the end of Part 1."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Where is Maria from?",
+    "kind": "choice",
+    "answer": "Spain",
+    "options": [
+     "Spain",
+     "Italy",
+     "France"
+    ],
+    "heard": [
+     "she's from spain"
+    ]
+   },
+   {
+    "q": "How old is Maria?",
+    "kind": "choice",
+    "answer": "10",
+    "options": [
+     "10",
+     "9",
+     "11"
+    ],
+    "heard": [
+     "she's ten like us"
+    ]
+   },
+   {
+    "q": "Where does Maria live?",
+    "kind": "choice",
+    "answer": "In Green Street",
+    "options": [
+     "In Green Street",
+     "In Park Street",
+     "Near the school"
+    ],
+    "heard": [
+     "she lives near the park in green street"
+    ]
+   },
+   {
+    "q": "What can Maria do very fast?",
+    "kind": "choice",
+    "answer": "Swim",
+    "options": [
+     "Swim",
+     "Run",
+     "Ride a bike"
+    ],
+    "heard": [
+     "she can swim very fast"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l03",
+  "part": 2,
+  "title": "Camping weekend",
+  "brief": "听一段师生对话，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a teacher telling students about a camping weekend."
+   ],
+   [
+    "M",
+    "Right, everyone! On Saturday we're going camping by Green Lake. Please meet at school at half past eight, because the bus leaves at nine."
+   ],
+   [
+    "F",
+    "What should we bring, Mr Green?"
+   ],
+   [
+    "M",
+    "Good question. Bring warm clothes. It gets cold at night near the lake. And bring a hat, because the sun is strong in the morning."
+   ],
+   [
+    "F",
+    "Can we swim in the lake?"
+   ],
+   [
+    "M",
+    "No, the water is too cold. But you can ride bikes, so don't forget your bike if you want! And one more thing: bring your own lunch for Saturday."
+   ],
+   [
+    "F",
+    "What about dinner?"
+   ],
+   [
+    "M",
+    "We'll cook dinner together in the evening. We'll make soup and bread. Sunday morning we walk in the hills, and we come back to school at four in the afternoon."
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the talk again."
+   ],
+   [
+    "M",
+    "Right, everyone! On Saturday we're going camping by Green Lake. Please meet at school at half past eight, because the bus leaves at nine."
+   ],
+   [
+    "F",
+    "What should we bring, Mr Green?"
+   ],
+   [
+    "M",
+    "Good question. Bring warm clothes. It gets cold at night near the lake. And bring a hat, because the sun is strong in the morning."
+   ],
+   [
+    "F",
+    "Can we swim in the lake?"
+   ],
+   [
+    "M",
+    "No, the water is too cold. But you can ride bikes, so don't forget your bike if you want! And one more thing: bring your own lunch for Saturday."
+   ],
+   [
+    "F",
+    "What about dinner?"
+   ],
+   [
+    "M",
+    "We'll cook dinner together in the evening. We'll make soup and bread. Sunday morning we walk in the hills, and we come back to school at four in the afternoon."
+   ],
+   [
+    "N",
+    "That is the end of Part 2."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "The students will go camping near a ____.",
+    "kind": "gap",
+    "answer": "lake",
+    "options": [
+     "lake",
+     "hill",
+     "river"
+    ],
+    "heard": [
+     "we're going camping by green lake"
+    ]
+   },
+   {
+    "q": "It gets cold at ____.",
+    "kind": "gap",
+    "answer": "night",
+    "options": [
+     "night",
+     "morning",
+     "afternoon"
+    ],
+    "heard": [
+     "it gets cold at night near the lake"
+    ]
+   },
+   {
+    "q": "The students need to bring their own ____ for Saturday.",
+    "kind": "gap",
+    "answer": "lunch",
+    "options": [
+     "lunch",
+     "breakfast",
+     "dinner"
+    ],
+    "heard": [
+     "bring your own lunch for saturday"
+    ]
+   },
+   {
+    "q": "For dinner, they will make soup and ____.",
+    "kind": "gap",
+    "answer": "bread",
+    "options": [
+     "bread",
+     "rice",
+     "noodles"
+    ],
+    "heard": [
+     "we'll make soup and bread"
+    ]
+   },
+   {
+    "q": "They come back to school at ____ o'clock on Sunday.",
+    "kind": "gap",
+    "answer": "four",
+    "options": [
+     "four",
+     "two",
+     "nine"
+    ],
+    "heard": [
+     "we come back to school at four in the afternoon"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l12",
+  "part": 2,
+  "title": "Art club",
+  "brief": "听一段独白，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a teacher telling students about an art club. Listen and complete each question."
+   ],
+   [
+    "F",
+    "Hello everyone. I'm Miss Taylor, and I want to tell you about our art club. We meet on Tuesdays after school, from four to five o'clock, in Room twelve. It doesn't cost anything, but you need to bring your own pencils. This month we are learning to draw animals, and next month we will paint pictures of the sea. At the end of the term we'll visit the city museum to look at some famous paintings. So come and join us. It's a lot of fun!"
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the talk again."
+   ],
+   [
+    "F",
+    "Hello everyone. I'm Miss Taylor, and I want to tell you about our art club. We meet on Tuesdays after school, from four to five o'clock, in Room twelve. It doesn't cost anything, but you need to bring your own pencils. This month we are learning to draw animals, and next month we will paint pictures of the sea. At the end of the term we'll visit the city museum to look at some famous paintings. So come and join us. It's a lot of fun!"
+   ],
+   [
+    "N",
+    "That is the end of Part 2."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "The art club meets on ____ after school.",
+    "kind": "gap",
+    "answer": "Tuesdays",
+    "options": [
+     "Tuesdays",
+     "Mondays",
+     "Fridays"
+    ],
+    "heard": [
+     "we meet on tuesdays after school"
+    ]
+   },
+   {
+    "q": "The club is in Room ____.",
+    "kind": "gap",
+    "answer": "12",
+    "options": [
+     "12",
+     "14",
+     "20"
+    ],
+    "heard": [
+     "in room twelve"
+    ]
+   },
+   {
+    "q": "Students need to bring their own ____.",
+    "kind": "gap",
+    "answer": "pencils",
+    "options": [
+     "pencils",
+     "paints",
+     "paper"
+    ],
+    "heard": [
+     "bring your own pencils"
+    ]
+   },
+   {
+    "q": "This month they are learning to draw ____.",
+    "kind": "gap",
+    "answer": "animals",
+    "options": [
+     "animals",
+     "trees",
+     "people"
+    ],
+    "heard": [
+     "we are learning to draw animals"
+    ]
+   },
+   {
+    "q": "At the end of the term they will visit the city ____.",
+    "kind": "gap",
+    "answer": "museum",
+    "options": [
+     "museum",
+     "zoo",
+     "park"
+    ],
+    "heard": [
+     "we'll visit the city museum"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l13",
+  "part": 2,
+  "title": "Harry's party",
+  "brief": "听一段电话留言，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a boy leaving a phone message about his birthday party. Listen and complete each question."
+   ],
+   [
+    "M",
+    "Hi, this is Harry. I'm calling about my birthday party. It's on Saturday, the fifteenth of June. No, wait. I'm sorry, I mean the fifteenth of July. My birthday is in July."
+   ],
+   [
+    "M",
+    "We're having a party in my garden from three o'clock to six. My mum will make pizza and a big chocolate cake."
+   ],
+   [
+    "M",
+    "Please bring your swimming clothes. We have a new pool in the garden! And could you bring some juice? Call me before Friday, so I know how many people are coming."
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the message again."
+   ],
+   [
+    "M",
+    "Hi, this is Harry. I'm calling about my birthday party. It's on Saturday, the fifteenth of June. No, wait. I'm sorry, I mean the fifteenth of July. My birthday is in July."
+   ],
+   [
+    "M",
+    "We're having a party in my garden from three o'clock to six. My mum will make pizza and a big chocolate cake."
+   ],
+   [
+    "M",
+    "Please bring your swimming clothes. We have a new pool in the garden! And could you bring some juice? Call me before Friday, so I know how many people are coming."
+   ],
+   [
+    "N",
+    "That is the end of Part 2."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Harry's party is on the fifteenth of ____.",
+    "kind": "gap",
+    "answer": "July",
+    "options": [
+     "July",
+     "June",
+     "May"
+    ],
+    "heard": [
+     "i mean the fifteenth of july"
+    ]
+   },
+   {
+    "q": "The party is in Harry's ____.",
+    "kind": "gap",
+    "answer": "garden",
+    "options": [
+     "garden",
+     "house",
+     "park"
+    ],
+    "heard": [
+     "a party in my garden"
+    ]
+   },
+   {
+    "q": "The party starts at ____ o'clock.",
+    "kind": "gap",
+    "answer": "3",
+    "options": [
+     "3",
+     "5",
+     "6"
+    ],
+    "heard": [
+     "from three o'clock to six"
+    ]
+   },
+   {
+    "q": "Harry's mum will make pizza and a chocolate ____.",
+    "kind": "gap",
+    "answer": "cake",
+    "options": [
+     "cake",
+     "ice cream",
+     "biscuits"
+    ],
+    "heard": [
+     "pizza and a big chocolate cake"
+    ]
+   },
+   {
+    "q": "There is a new ____ in the garden.",
+    "kind": "gap",
+    "answer": "pool",
+    "options": [
+     "pool",
+     "tent",
+     "treehouse"
+    ],
+    "heard": [
+     "we have a new pool in the garden"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l14",
+  "part": 2,
+  "title": "Swimming lessons",
+  "brief": "听一段通知，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear some information about swimming lessons for children. Listen and complete each question."
+   ],
+   [
+    "F",
+    "Hello. Here is some information about swimming lessons for children this summer. The lessons are at the River Pool, on Market Street. There are lessons every day, but the lessons for eight to ten year olds are on Mondays and Thursdays, at nine o'clock in the morning."
+   ],
+   [
+    "F",
+    "Each lesson is forty-five minutes and costs three pounds. Children need to bring a towel and a swimming hat. The pool sells hats for one pound, if you need one. The first lesson is on the first of July."
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the information again."
+   ],
+   [
+    "F",
+    "Hello. Here is some information about swimming lessons for children this summer. The lessons are at the River Pool, on Market Street. There are lessons every day, but the lessons for eight to ten year olds are on Mondays and Thursdays, at nine o'clock in the morning."
+   ],
+   [
+    "F",
+    "Each lesson is forty-five minutes and costs three pounds. Children need to bring a towel and a swimming hat. The pool sells hats for one pound, if you need one. The first lesson is on the first of July."
+   ],
+   [
+    "N",
+    "That is the end of Part 2."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "The lessons are at the ____ Pool.",
+    "kind": "gap",
+    "answer": "River",
+    "options": [
+     "River",
+     "Green",
+     "City"
+    ],
+    "heard": [
+     "the lessons are at the river pool"
+    ]
+   },
+   {
+    "q": "Lessons for eight to ten year olds are on Mondays and ____.",
+    "kind": "gap",
+    "answer": "Thursdays",
+    "options": [
+     "Thursdays",
+     "Tuesdays",
+     "Fridays"
+    ],
+    "heard": [
+     "on mondays and thursdays"
+    ]
+   },
+   {
+    "q": "Each lesson costs ____.",
+    "kind": "gap",
+    "answer": "3 pounds",
+    "options": [
+     "3 pounds",
+     "4 pounds",
+     "5 pounds"
+    ],
+    "heard": [
+     "costs three pounds"
+    ]
+   },
+   {
+    "q": "Children need to bring a towel and a swimming ____.",
+    "kind": "gap",
+    "answer": "hat",
+    "options": [
+     "hat",
+     "bag",
+     "suit"
+    ],
+    "heard": [
+     "a towel and a swimming hat"
+    ]
+   },
+   {
+    "q": "The first lesson is on the first of ____.",
+    "kind": "gap",
+    "answer": "July",
+    "options": [
+     "July",
+     "June",
+     "August"
+    ],
+    "heard": [
+     "the first lesson is on the first of july"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l15",
+  "part": 2,
+  "title": "Welcome to our school",
+  "brief": "听校长介绍学校，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear the head teacher of a school talking to new students. Listen and complete each question."
+   ],
+   [
+    "M",
+    "Good morning, and welcome to Green Park School. I'm Mr Lee, the head teacher, and I'm going to tell you about our school day. School starts at twenty-five past eight, and the first lesson is English. Lunch is at twelve o'clock in the dining hall. Children can buy food there, or bring their own."
+   ],
+   [
+    "M",
+    "In the afternoon there are two more lessons, and school finishes at three o'clock. After school there are clubs, like chess, art and football. They finish at four thirty. If you have any questions, please come and see me in my office. It's next to the library."
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the talk again."
+   ],
+   [
+    "M",
+    "Good morning, and welcome to Green Park School. I'm Mr Lee, the head teacher, and I'm going to tell you about our school day. School starts at twenty-five past eight, and the first lesson is English. Lunch is at twelve o'clock in the dining hall. Children can buy food there, or bring their own."
+   ],
+   [
+    "M",
+    "In the afternoon there are two more lessons, and school finishes at three o'clock. After school there are clubs, like chess, art and football. They finish at four thirty. If you have any questions, please come and see me in my office. It's next to the library."
+   ],
+   [
+    "N",
+    "That is the end of Part 2."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "School starts at ____ past eight.",
+    "kind": "gap",
+    "answer": "25",
+    "options": [
+     "25",
+     "20",
+     "15"
+    ],
+    "heard": [
+     "school starts at twenty five past eight"
+    ]
+   },
+   {
+    "q": "Lunch is in the ____.",
+    "kind": "gap",
+    "answer": "dining hall",
+    "options": [
+     "dining hall",
+     "classroom",
+     "playground"
+    ],
+    "heard": [
+     "lunch is at twelve o'clock in the dining hall"
+    ]
+   },
+   {
+    "q": "School finishes at ____ o'clock.",
+    "kind": "gap",
+    "answer": "3",
+    "options": [
+     "3",
+     "2",
+     "4"
+    ],
+    "heard": [
+     "school finishes at three o'clock"
+    ]
+   },
+   {
+    "q": "The after-school clubs finish at ____.",
+    "kind": "gap",
+    "answer": "4:30",
+    "options": [
+     "4:30",
+     "4:00",
+     "5:30"
+    ],
+    "heard": [
+     "they finish at four thirty"
+    ]
+   },
+   {
+    "q": "Mr Lee's office is next to the ____.",
+    "kind": "gap",
+    "answer": "library",
+    "options": [
+     "library",
+     "hall",
+     "dining hall"
+    ],
+    "heard": [
+     "it's next to the library"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l16",
+  "part": 2,
+  "title": "The new sports centre",
+  "brief": "听一段介绍，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a woman talking about a new sports centre. Listen and complete each question."
+   ],
+   [
+    "F",
+    "Hello. I want to tell you about the new sports centre in our town. It opened last Saturday, and it's really great. It's on Station Road, next to the train station. It's open every day from seven in the morning until nine at night."
+   ],
+   [
+    "F",
+    "On Saturdays and Sundays there are special classes for children. My son does karate on Saturday mornings, and my daughter plays basketball on Sunday afternoons. The classes are five pounds each, but your first class is free. So come and try it!"
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the talk again."
+   ],
+   [
+    "F",
+    "Hello. I want to tell you about the new sports centre in our town. It opened last Saturday, and it's really great. It's on Station Road, next to the train station. It's open every day from seven in the morning until nine at night."
+   ],
+   [
+    "F",
+    "On Saturdays and Sundays there are special classes for children. My son does karate on Saturday mornings, and my daughter plays basketball on Sunday afternoons. The classes are five pounds each, but your first class is free. So come and try it!"
+   ],
+   [
+    "N",
+    "That is the end of Part 2."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "The sports centre is on ____ Road.",
+    "kind": "gap",
+    "answer": "Station",
+    "options": [
+     "Station",
+     "Market",
+     "School"
+    ],
+    "heard": [
+     "it's on station road"
+    ]
+   },
+   {
+    "q": "It opens at ____ in the morning.",
+    "kind": "gap",
+    "answer": "7 o'clock",
+    "options": [
+     "7 o'clock",
+     "6 o'clock",
+     "8 o'clock"
+    ],
+    "heard": [
+     "from seven in the morning"
+    ]
+   },
+   {
+    "q": "The sports centre is next to the ____.",
+    "kind": "gap",
+    "answer": "train station",
+    "options": [
+     "train station",
+     "bus station",
+     "hospital"
+    ],
+    "heard": [
+     "next to the train station"
+    ]
+   },
+   {
+    "q": "The woman's son does ____ on Saturday mornings.",
+    "kind": "gap",
+    "answer": "karate",
+    "options": [
+     "karate",
+     "tennis",
+     "football"
+    ],
+    "heard": [
+     "my son does karate on saturday mornings"
+    ]
+   },
+   {
+    "q": "Your first class is ____.",
+    "kind": "gap",
+    "answer": "free",
+    "options": [
+     "free",
+     "5 pounds",
+     "2 pounds"
+    ],
+    "heard": [
+     "your first class is free"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l17",
+  "part": 3,
+  "title": "Which film?",
+  "brief": "听一段对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear a boy and a girl talking about films."
+   ],
+   [
+    "F",
+    "What do you want to do this afternoon?"
+   ],
+   [
+    "M",
+    "Let's go to the cinema. There's a new film about a dog that can fly."
+   ],
+   [
+    "F",
+    "Hmm. I don't like that kind of film. I'd like to see the one about the princess in the mountain."
+   ],
+   [
+    "M",
+    "But that's too long. It's three hours! Let's see the funny film about the family on holiday."
+   ],
+   [
+    "F",
+    "OK, good idea. What time does it start?"
+   ],
+   [
+    "M",
+    "At half past two. Let's get there at two, and buy some popcorn."
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "Which film will they see?"
+   ],
+   [
+    "N",
+    "Why doesn't the boy want to see the film about the princess?"
+   ],
+   [
+    "N",
+    "What time does the film start?"
+   ],
+   [
+    "N",
+    "What will they buy?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "F",
+    "What do you want to do this afternoon?"
+   ],
+   [
+    "M",
+    "Let's go to the cinema. There's a new film about a dog that can fly."
+   ],
+   [
+    "F",
+    "Hmm. I don't like that kind of film. I'd like to see the one about the princess in the mountain."
+   ],
+   [
+    "M",
+    "But that's too long. It's three hours! Let's see the funny film about the family on holiday."
+   ],
+   [
+    "F",
+    "OK, good idea. What time does it start?"
+   ],
+   [
+    "M",
+    "At half past two. Let's get there at two, and buy some popcorn."
+   ],
+   [
+    "N",
+    "That is the end of Part 3."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Which film will they see?",
+    "kind": "choice",
+    "answer": "A funny film about a family on holiday",
+    "options": [
+     "A funny film about a family on holiday",
+     "A film about a flying dog",
+     "A film about a princess"
+    ],
+    "heard": [
+     "the funny film about the family on holiday"
+    ]
+   },
+   {
+    "q": "Why doesn't the boy want to see the film about the princess?",
+    "kind": "choice",
+    "answer": "It's too long",
+    "options": [
+     "It's too long",
+     "It's too old",
+     "It's too frightening"
+    ],
+    "heard": [
+     "but that's too long it's three hours"
+    ]
+   },
+   {
+    "q": "What time does the film start?",
+    "kind": "choice",
+    "answer": "2:30",
+    "options": [
+     "2:30",
+     "2:00",
+     "3:00"
+    ],
+    "heard": [
+     "at half past two"
+    ]
+   },
+   {
+    "q": "What will they buy?",
+    "kind": "choice",
+    "answer": "Popcorn",
+    "options": [
+     "Popcorn",
+     "Ice cream",
+     "Juice"
+    ],
+    "heard": [
+     "buy some popcorn"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l18",
+  "part": 3,
+  "title": "Homework",
+  "brief": "听两个同学的对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear two children talking about their homework."
+   ],
+   [
+    "F",
+    "Did you do the Maths homework?"
+   ],
+   [
+    "M",
+    "Not yet. I don't understand question three."
+   ],
+   [
+    "F",
+    "I can help you. It's about time. You have to change hours into minutes."
+   ],
+   [
+    "M",
+    "Oh, I see. One hour is sixty minutes. Is the English homework difficult?"
+   ],
+   [
+    "F",
+    "No, it's easy. We have to write five sentences about our family."
+   ],
+   [
+    "M",
+    "Great. I'll do that tonight. I want to play football first!"
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "Which Maths question does the boy not understand?"
+   ],
+   [
+    "N",
+    "What is question three about?"
+   ],
+   [
+    "N",
+    "How many sentences do they need to write?"
+   ],
+   [
+    "N",
+    "What does the boy want to do first?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "F",
+    "Did you do the Maths homework?"
+   ],
+   [
+    "M",
+    "Not yet. I don't understand question three."
+   ],
+   [
+    "F",
+    "I can help you. It's about time. You have to change hours into minutes."
+   ],
+   [
+    "M",
+    "Oh, I see. One hour is sixty minutes. Is the English homework difficult?"
+   ],
+   [
+    "F",
+    "No, it's easy. We have to write five sentences about our family."
+   ],
+   [
+    "M",
+    "Great. I'll do that tonight. I want to play football first!"
+   ],
+   [
+    "N",
+    "That is the end of Part 3."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Which Maths question does the boy not understand?",
+    "kind": "choice",
+    "answer": "Question 3",
+    "options": [
+     "Question 3",
+     "Question 2",
+     "Question 4"
+    ],
+    "heard": [
+     "i don't understand question three"
+    ]
+   },
+   {
+    "q": "What is question three about?",
+    "kind": "choice",
+    "answer": "Changing hours into minutes",
+    "options": [
+     "Changing hours into minutes",
+     "Adding numbers",
+     "Telling the time"
+    ],
+    "heard": [
+     "you have to change hours into minutes"
+    ]
+   },
+   {
+    "q": "How many sentences do they need to write?",
+    "kind": "choice",
+    "answer": "Five",
+    "options": [
+     "Five",
+     "Three",
+     "Six"
+    ],
+    "heard": [
+     "write five sentences about our family"
+    ]
+   },
+   {
+    "q": "What does the boy want to do first?",
+    "kind": "choice",
+    "answer": "Play football",
+    "options": [
+     "Play football",
+     "Do his homework",
+     "Watch television"
+    ],
+    "heard": [
+     "i want to play football first"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l19",
+  "part": 3,
+  "title": "The picnic",
+  "brief": "听一段对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear two friends planning a picnic."
+   ],
+   [
+    "M",
+    "Let's have a picnic on Sunday."
+   ],
+   [
+    "F",
+    "Good idea. Let's go to the lake."
+   ],
+   [
+    "M",
+    "No, not there. It's too far away. It's an hour on the bus. Let's go to the park behind the school."
+   ],
+   [
+    "F",
+    "OK. I'll make sandwiches and bring some fruit. Can you bring something to drink?"
+   ],
+   [
+    "M",
+    "Yes, I'll bring some orange juice. And what time shall we meet?"
+   ],
+   [
+    "F",
+    "At eleven o'clock, at my house. Don't be late!"
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "Where will they have the picnic?"
+   ],
+   [
+    "N",
+    "Why doesn't the boy want to go to the lake?"
+   ],
+   [
+    "N",
+    "What will the girl bring?"
+   ],
+   [
+    "N",
+    "What time will they meet?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "M",
+    "Let's have a picnic on Sunday."
+   ],
+   [
+    "F",
+    "Good idea. Let's go to the lake."
+   ],
+   [
+    "M",
+    "No, not there. It's too far away. It's an hour on the bus. Let's go to the park behind the school."
+   ],
+   [
+    "F",
+    "OK. I'll make sandwiches and bring some fruit. Can you bring something to drink?"
+   ],
+   [
+    "M",
+    "Yes, I'll bring some orange juice. And what time shall we meet?"
+   ],
+   [
+    "F",
+    "At eleven o'clock, at my house. Don't be late!"
+   ],
+   [
+    "N",
+    "That is the end of Part 3."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Where will they have the picnic?",
+    "kind": "choice",
+    "answer": "In the park behind the school",
+    "options": [
+     "In the park behind the school",
+     "By the lake",
+     "In a garden"
+    ],
+    "heard": [
+     "the park behind the school"
+    ]
+   },
+   {
+    "q": "Why doesn't the boy want to go to the lake?",
+    "kind": "choice",
+    "answer": "It's too far away",
+    "options": [
+     "It's too far away",
+     "It's too cold",
+     "There are no buses"
+    ],
+    "heard": [
+     "it's too far away"
+    ]
+   },
+   {
+    "q": "What will the girl bring?",
+    "kind": "choice",
+    "answer": "Sandwiches and fruit",
+    "options": [
+     "Sandwiches and fruit",
+     "Juice and cake",
+     "Sandwiches and juice"
+    ],
+    "heard": [
+     "i'll make sandwiches and bring some fruit"
+    ]
+   },
+   {
+    "q": "What time will they meet?",
+    "kind": "choice",
+    "answer": "11 o'clock",
+    "options": [
+     "11 o'clock",
+     "10 o'clock",
+     "12 o'clock"
+    ],
+    "heard": [
+     "at eleven o'clock at my house"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l20",
+  "part": 3,
+  "title": "A new bike",
+  "brief": "听一段对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear a girl talking to her dad about a new bike."
+   ],
+   [
+    "F",
+    "Dad, my bike is too small now. Can I have a new one?"
+   ],
+   [
+    "M",
+    "Well, your birthday is next month. What kind do you want?"
+   ],
+   [
+    "F",
+    "A red one, with big wheels, like Emma's."
+   ],
+   [
+    "M",
+    "Red? I thought your favourite colour was purple."
+   ],
+   [
+    "F",
+    "It was, but now I like red best. How much is a new bike?"
+   ],
+   [
+    "M",
+    "About eighty pounds. That's a lot of money. Maybe for your birthday we can buy one together. You pay half, with the money from your grandpa."
+   ],
+   [
+    "F",
+    "Great! I'll take good care of it."
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "What colour bike does the girl want?"
+   ],
+   [
+    "N",
+    "When is the girl's birthday?"
+   ],
+   [
+    "N",
+    "How much is a new bike?"
+   ],
+   [
+    "N",
+    "Who gave the girl some money?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "F",
+    "Dad, my bike is too small now. Can I have a new one?"
+   ],
+   [
+    "M",
+    "Well, your birthday is next month. What kind do you want?"
+   ],
+   [
+    "F",
+    "A red one, with big wheels, like Emma's."
+   ],
+   [
+    "M",
+    "Red? I thought your favourite colour was purple."
+   ],
+   [
+    "F",
+    "It was, but now I like red best. How much is a new bike?"
+   ],
+   [
+    "M",
+    "About eighty pounds. That's a lot of money. Maybe for your birthday we can buy one together. You pay half, with the money from your grandpa."
+   ],
+   [
+    "F",
+    "Great! I'll take good care of it."
+   ],
+   [
+    "N",
+    "That is the end of Part 3."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "What colour bike does the girl want?",
+    "kind": "choice",
+    "answer": "Red",
+    "options": [
+     "Red",
+     "Purple",
+     "Blue"
+    ],
+    "heard": [
+     "a red one with big wheels"
+    ]
+   },
+   {
+    "q": "When is the girl's birthday?",
+    "kind": "choice",
+    "answer": "Next month",
+    "options": [
+     "Next month",
+     "Next week",
+     "Next year"
+    ],
+    "heard": [
+     "your birthday is next month"
+    ]
+   },
+   {
+    "q": "How much is a new bike?",
+    "kind": "choice",
+    "answer": "About 80 pounds",
+    "options": [
+     "About 80 pounds",
+     "About 18 pounds",
+     "About 100 pounds"
+    ],
+    "heard": [
+     "about eighty pounds"
+    ]
+   },
+   {
+    "q": "Who gave the girl some money?",
+    "kind": "choice",
+    "answer": "Her grandpa",
+    "options": [
+     "Her grandpa",
+     "Her grandma",
+     "Her uncle"
+    ],
+    "heard": [
+     "with the money from your grandpa"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l21",
+  "part": 3,
+  "title": "The school play",
+  "brief": "听两个同学的对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear two children talking about the school play."
+   ],
+   [
+    "M",
+    "Are you in the school play this year?"
+   ],
+   [
+    "F",
+    "Yes! I'm the queen."
+   ],
+   [
+    "M",
+    "The queen? That's great. Do you have to say a lot of words?"
+   ],
+   [
+    "F",
+    "Yes, and I have to sing a song too. I'm a little nervous."
+   ],
+   [
+    "M",
+    "When is the play?"
+   ],
+   [
+    "F",
+    "It's on Friday evening at seven o'clock, in the school hall. My parents are coming to watch. Are you coming?"
+   ],
+   [
+    "M",
+    "I'd love to, but I have a football match on Friday evening. Sorry!"
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "Who is the girl in the play?"
+   ],
+   [
+    "N",
+    "What does the girl have to do?"
+   ],
+   [
+    "N",
+    "When is the play?"
+   ],
+   [
+    "N",
+    "Why can't the boy come to the play?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "M",
+    "Are you in the school play this year?"
+   ],
+   [
+    "F",
+    "Yes! I'm the queen."
+   ],
+   [
+    "M",
+    "The queen? That's great. Do you have to say a lot of words?"
+   ],
+   [
+    "F",
+    "Yes, and I have to sing a song too. I'm a little nervous."
+   ],
+   [
+    "M",
+    "When is the play?"
+   ],
+   [
+    "F",
+    "It's on Friday evening at seven o'clock, in the school hall. My parents are coming to watch. Are you coming?"
+   ],
+   [
+    "M",
+    "I'd love to, but I have a football match on Friday evening. Sorry!"
+   ],
+   [
+    "N",
+    "That is the end of Part 3."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Who is the girl in the play?",
+    "kind": "choice",
+    "answer": "The queen",
+    "options": [
+     "The queen",
+     "A teacher",
+     "A singer"
+    ],
+    "heard": [
+     "i'm the queen"
+    ]
+   },
+   {
+    "q": "What does the girl have to do?",
+    "kind": "choice",
+    "answer": "Say words and sing a song",
+    "options": [
+     "Say words and sing a song",
+     "Dance",
+     "Play music"
+    ],
+    "heard": [
+     "i have to sing a song too"
+    ]
+   },
+   {
+    "q": "When is the play?",
+    "kind": "choice",
+    "answer": "On Friday evening",
+    "options": [
+     "On Friday evening",
+     "On Saturday evening",
+     "On Friday afternoon"
+    ],
+    "heard": [
+     "it's on friday evening at seven o'clock"
+    ]
+   },
+   {
+    "q": "Why can't the boy come to the play?",
+    "kind": "choice",
+    "answer": "He has a football match",
+    "options": [
+     "He has a football match",
+     "He is ill",
+     "He has too much homework"
+    ],
+    "heard": [
+     "i have a football match on friday evening"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l22",
+  "part": 3,
+  "title": "A new jacket",
+  "brief": "听一段对话，选出正确答案。",
+  "script": [
+   [
+    "N",
+    "You will hear two friends talking about buying a jacket."
+   ],
+   [
+    "F",
+    "I need a new jacket for the winter."
+   ],
+   [
+    "M",
+    "Me too. Look at this blue one. It's only twenty pounds."
+   ],
+   [
+    "F",
+    "It's nice, but I need a bigger size. This one is too small. I like the green one."
+   ],
+   [
+    "M",
+    "The green one is thirty pounds. That's quite expensive."
+   ],
+   [
+    "F",
+    "I know, but I've saved my pocket money for three months. And green is my favourite colour."
+   ],
+   [
+    "M",
+    "OK! Let's ask for a bigger size."
+   ],
+   [
+    "N",
+    "Now listen and answer the questions."
+   ],
+   [
+    "N",
+    "How much is the blue jacket?"
+   ],
+   [
+    "N",
+    "Why doesn't the girl like the blue jacket?"
+   ],
+   [
+    "N",
+    "What is the girl's favourite colour?"
+   ],
+   [
+    "N",
+    "How did the girl get her money?"
+   ],
+   [
+    "N",
+    "You will hear the recording again."
+   ],
+   [
+    "F",
+    "I need a new jacket for the winter."
+   ],
+   [
+    "M",
+    "Me too. Look at this blue one. It's only twenty pounds."
+   ],
+   [
+    "F",
+    "It's nice, but I need a bigger size. This one is too small. I like the green one."
+   ],
+   [
+    "M",
+    "The green one is thirty pounds. That's quite expensive."
+   ],
+   [
+    "F",
+    "I know, but I've saved my pocket money for three months. And green is my favourite colour."
+   ],
+   [
+    "M",
+    "OK! Let's ask for a bigger size."
+   ],
+   [
+    "N",
+    "That is the end of Part 3."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "How much is the blue jacket?",
+    "kind": "choice",
+    "answer": "20 pounds",
+    "options": [
+     "20 pounds",
+     "30 pounds",
+     "13 pounds"
+    ],
+    "heard": [
+     "it's only twenty pounds"
+    ]
+   },
+   {
+    "q": "Why doesn't the girl like the blue jacket?",
+    "kind": "choice",
+    "answer": "It's too small",
+    "options": [
+     "It's too small",
+     "It's too expensive",
+     "It's the wrong colour"
+    ],
+    "heard": [
+     "this one is too small i like the green one"
+    ]
+   },
+   {
+    "q": "What is the girl's favourite colour?",
+    "kind": "choice",
+    "answer": "Green",
+    "options": [
+     "Green",
+     "Blue",
+     "White"
+    ],
+    "heard": [
+     "green is my favourite colour"
+    ]
+   },
+   {
+    "q": "How did the girl get her money?",
+    "kind": "choice",
+    "answer": "She saved her pocket money",
+    "options": [
+     "She saved her pocket money",
+     "Her grandmother gave it to her",
+     "She sold her old clothes"
+    ],
+    "heard": [
+     "i've saved my pocket money for three months"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l04",
+  "part": 4,
+  "title": "My best friend",
+  "brief": "听一段独白，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a girl talking about her best friend. Listen and complete each question."
+   ],
+   [
+    "F",
+    "Hi, my name is Lucy. My best friend is May. She is eleven years old, one year older than me. May is tall and she has long black hair."
+   ],
+   [
+    "F",
+    "May likes sports very much. She plays basketball every Tuesday and Thursday after school. She is in our school team!"
+   ],
+   [
+    "F",
+    "I like sport too, but my favourite subject at school is Art. May helps me with Maths, and I help her with Drawing. We often do homework together at my house on Sundays."
+   ],
+   [
+    "F",
+    "Next month, May wants to learn how to cook. I will teach her to make noodles. It's my favourite food!"
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the talk again."
+   ],
+   [
+    "F",
+    "Hi, my name is Lucy. My best friend is May. She is eleven years old, one year older than me. May is tall and she has long black hair."
+   ],
+   [
+    "F",
+    "May likes sports very much. She plays basketball every Tuesday and Thursday after school. She is in our school team!"
+   ],
+   [
+    "F",
+    "I like sport too, but my favourite subject at school is Art. May helps me with Maths, and I help her with Drawing. We often do homework together at my house on Sundays."
+   ],
+   [
+    "F",
+    "Next month, May wants to learn how to cook. I will teach her to make noodles. It's my favourite food!"
+   ],
+   [
+    "N",
+    "That is the end of Part 4."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "May is ____ years old.",
+    "kind": "gap",
+    "answer": "11",
+    "options": [
+     "11",
+     "10",
+     "12"
+    ],
+    "heard": [
+     "she is eleven years old"
+    ]
+   },
+   {
+    "q": "May plays ____ after school.",
+    "kind": "gap",
+    "answer": "basketball",
+    "options": [
+     "basketball",
+     "football",
+     "tennis"
+    ],
+    "heard": [
+     "she plays basketball every tuesday and thursday after school"
+    ]
+   },
+   {
+    "q": "Lucy's favourite subject is ____.",
+    "kind": "gap",
+    "answer": "Art",
+    "options": [
+     "Art",
+     "Maths",
+     "Music"
+    ],
+    "heard": [
+     "my favourite subject at school is art"
+    ]
+   },
+   {
+    "q": "They do homework together on ____.",
+    "kind": "gap",
+    "answer": "Sundays",
+    "options": [
+     "Sundays",
+     "Saturdays",
+     "Tuesdays"
+    ],
+    "heard": [
+     "we often do homework together at my house on sundays"
+    ]
+   },
+   {
+    "q": "Lucy will teach May to make ____.",
+    "kind": "gap",
+    "answer": "noodles",
+    "options": [
+     "noodles",
+     "rice",
+     "cakes"
+    ],
+    "heard": [
+     "i will teach her to make noodles"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l23",
+  "part": 4,
+  "title": "My town",
+  "brief": "听一段独白，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a boy talking about the town where he lives. Listen and complete each question."
+   ],
+   [
+    "M",
+    "Hi, my name is Tom, and I live in a small town called Bridgeport. It's near the sea. There are about five thousand people living here. The town has one school, a hospital, two parks and a market."
+   ],
+   [
+    "M",
+    "The market is open every Saturday morning, and you can buy fruit, vegetables and fresh fish there. My favourite place is the beach. In the summer, my friends and I swim and play volleyball there. I like my town because it's quiet, and everyone is friendly."
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the talk again."
+   ],
+   [
+    "M",
+    "Hi, my name is Tom, and I live in a small town called Bridgeport. It's near the sea. There are about five thousand people living here. The town has one school, a hospital, two parks and a market."
+   ],
+   [
+    "M",
+    "The market is open every Saturday morning, and you can buy fruit, vegetables and fresh fish there. My favourite place is the beach. In the summer, my friends and I swim and play volleyball there. I like my town because it's quiet, and everyone is friendly."
+   ],
+   [
+    "N",
+    "That is the end of Part 4."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Tom lives in a town called ____.",
+    "kind": "gap",
+    "answer": "Bridgeport",
+    "options": [
+     "Bridgeport",
+     "Newtown",
+     "Kingston"
+    ],
+    "heard": [
+     "i live in a small town called bridgeport"
+    ]
+   },
+   {
+    "q": "About ____ people live in the town.",
+    "kind": "gap",
+    "answer": "5,000",
+    "options": [
+     "5,000",
+     "500",
+     "50,000"
+    ],
+    "heard": [
+     "there are about five thousand people living here"
+    ]
+   },
+   {
+    "q": "The town has one school, a hospital, two parks and a ____.",
+    "kind": "gap",
+    "answer": "market",
+    "options": [
+     "market",
+     "cinema",
+     "swimming pool"
+    ],
+    "heard": [
+     "two parks and a market"
+    ]
+   },
+   {
+    "q": "The market is open every ____ morning.",
+    "kind": "gap",
+    "answer": "Saturday",
+    "options": [
+     "Saturday",
+     "Sunday",
+     "Wednesday"
+    ],
+    "heard": [
+     "the market is open every saturday morning"
+    ]
+   },
+   {
+    "q": "Tom's favourite place is the ____.",
+    "kind": "gap",
+    "answer": "beach",
+    "options": [
+     "beach",
+     "park",
+     "market"
+    ],
+    "heard": [
+     "my favourite place is the beach"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l24",
+  "part": 4,
+  "title": "My pet rabbit",
+  "brief": "听一段独白，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a girl talking about her pet rabbit. Listen and complete each question."
+   ],
+   [
+    "F",
+    "Hello. I'm Alice, and I want to tell you about my pet rabbit, Snowy. He's two years old, and he's white, with long ears. He lives in a small house in the garden. But every evening he comes into the house, and plays in the living room."
+   ],
+   [
+    "F",
+    "Snowy eats carrots, apples and special rabbit food. He drinks a lot of water too. In the morning my brother cleans the rabbit house, and in the evening I give Snowy his food. He's really funny, and I love him a lot."
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the talk again."
+   ],
+   [
+    "F",
+    "Hello. I'm Alice, and I want to tell you about my pet rabbit, Snowy. He's two years old, and he's white, with long ears. He lives in a small house in the garden. But every evening he comes into the house, and plays in the living room."
+   ],
+   [
+    "F",
+    "Snowy eats carrots, apples and special rabbit food. He drinks a lot of water too. In the morning my brother cleans the rabbit house, and in the evening I give Snowy his food. He's really funny, and I love him a lot."
+   ],
+   [
+    "N",
+    "That is the end of Part 4."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Alice's pet is a ____.",
+    "kind": "gap",
+    "answer": "rabbit",
+    "options": [
+     "rabbit",
+     "hamster",
+     "cat"
+    ],
+    "heard": [
+     "my pet rabbit snowy"
+    ]
+   },
+   {
+    "q": "Snowy is ____ years old.",
+    "kind": "gap",
+    "answer": "2",
+    "options": [
+     "2",
+     "3",
+     "1"
+    ],
+    "heard": [
+     "he's two years old"
+    ]
+   },
+   {
+    "q": "Snowy plays in the ____.",
+    "kind": "gap",
+    "answer": "living room",
+    "options": [
+     "living room",
+     "kitchen",
+     "bedroom"
+    ],
+    "heard": [
+     "plays in the living room"
+    ]
+   },
+   {
+    "q": "In the morning, Alice's brother cleans the rabbit ____.",
+    "kind": "gap",
+    "answer": "house",
+    "options": [
+     "house",
+     "food",
+     "water"
+    ],
+    "heard": [
+     "my brother cleans the rabbit house"
+    ]
+   },
+   {
+    "q": "Alice gives Snowy his food in the ____.",
+    "kind": "gap",
+    "answer": "evening",
+    "options": [
+     "evening",
+     "morning",
+     "afternoon"
+    ],
+    "heard": [
+     "in the evening i give snowy his food"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l25",
+  "part": 4,
+  "title": "A famous footballer",
+  "brief": "听一段独白，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a man talking about a famous football player. Listen and complete each question."
+   ],
+   [
+    "M",
+    "Today I'm going to tell you about a famous football player, Jack King. He was born on the fourth of May, in nineteen ninety-eight, in London. He started playing football when he was six years old, at his school."
+   ],
+   [
+    "M",
+    "He's very tall, one metre ninety, and very fast. His team plays in a big stadium with sixty thousand seats. Jack scores a lot of goals. In his free time he likes cooking for his family, and reading books about history."
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the talk again."
+   ],
+   [
+    "M",
+    "Today I'm going to tell you about a famous football player, Jack King. He was born on the fourth of May, in nineteen ninety-eight, in London. He started playing football when he was six years old, at his school."
+   ],
+   [
+    "M",
+    "He's very tall, one metre ninety, and very fast. His team plays in a big stadium with sixty thousand seats. Jack scores a lot of goals. In his free time he likes cooking for his family, and reading books about history."
+   ],
+   [
+    "N",
+    "That is the end of Part 4."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Jack King was born in ____.",
+    "kind": "gap",
+    "answer": "London",
+    "options": [
+     "London",
+     "Liverpool",
+     "Manchester"
+    ],
+    "heard": [
+     "in london"
+    ]
+   },
+   {
+    "q": "He was born in ____.",
+    "kind": "gap",
+    "answer": "1998",
+    "options": [
+     "1998",
+     "1989",
+     "1988"
+    ],
+    "heard": [
+     "in nineteen ninety eight in london"
+    ]
+   },
+   {
+    "q": "He started playing football when he was ____.",
+    "kind": "gap",
+    "answer": "6",
+    "options": [
+     "6",
+     "9",
+     "16"
+    ],
+    "heard": [
+     "when he was six years old"
+    ]
+   },
+   {
+    "q": "His team plays in a stadium with ____ seats.",
+    "kind": "gap",
+    "answer": "60,000",
+    "options": [
+     "60,000",
+     "16,000",
+     "6,000"
+    ],
+    "heard": [
+     "a big stadium with sixty thousand seats"
+    ]
+   },
+   {
+    "q": "In his free time, Jack likes cooking and ____.",
+    "kind": "gap",
+    "answer": "reading books",
+    "options": [
+     "reading books",
+     "swimming",
+     "playing tennis"
+    ],
+    "heard": [
+     "and reading books about history"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l26",
+  "part": 4,
+  "title": "A day at the castle",
+  "brief": "听一段独白，补全笔记，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a girl talking about a school trip. Listen and complete each question."
+   ],
+   [
+    "F",
+    "Last Friday my class went to a castle. It was the best school trip ever! We left school at eight o'clock in the morning, and travelled there by coach. The journey took about an hour and a half."
+   ],
+   [
+    "F",
+    "When we arrived, a guide called Mrs Black showed us the castle. We saw the old kitchen, some very big bedrooms, and lots of very old weapons. Then we ate our lunch in the garden."
+   ],
+   [
+    "F",
+    "After lunch we climbed to the top of the tower. I counted one hundred and twenty steps! We came back to school at four o'clock. I was very tired, but very happy."
+   ],
+   [
+    "N",
+    "Now complete the notes. You will hear the talk again."
+   ],
+   [
+    "F",
+    "Last Friday my class went to a castle. It was the best school trip ever! We left school at eight o'clock in the morning, and travelled there by coach. The journey took about an hour and a half."
+   ],
+   [
+    "F",
+    "When we arrived, a guide called Mrs Black showed us the castle. We saw the old kitchen, some very big bedrooms, and lots of very old weapons. Then we ate our lunch in the garden."
+   ],
+   [
+    "F",
+    "After lunch we climbed to the top of the tower. I counted one hundred and twenty steps! We came back to school at four o'clock. I was very tired, but very happy."
+   ],
+   [
+    "N",
+    "That is the end of Part 4."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "The class went to a ____.",
+    "kind": "gap",
+    "answer": "castle",
+    "options": [
+     "castle",
+     "museum",
+     "zoo"
+    ],
+    "heard": [
+     "my class went to a castle"
+    ]
+   },
+   {
+    "q": "They travelled there by ____.",
+    "kind": "gap",
+    "answer": "coach",
+    "options": [
+     "coach",
+     "train",
+     "boat"
+    ],
+    "heard": [
+     "travelled there by coach"
+    ]
+   },
+   {
+    "q": "The guide was called Mrs ____.",
+    "kind": "gap",
+    "answer": "Black",
+    "options": [
+     "Black",
+     "Brown",
+     "Green"
+    ],
+    "heard": [
+     "a guide called mrs black"
+    ]
+   },
+   {
+    "q": "They ate their lunch in the ____.",
+    "kind": "gap",
+    "answer": "garden",
+    "options": [
+     "garden",
+     "kitchen",
+     "classroom"
+    ],
+    "heard": [
+     "we ate our lunch in the garden"
+    ]
+   },
+   {
+    "q": "The girl counted ____ steps.",
+    "kind": "gap",
+    "answer": "120",
+    "options": [
+     "120",
+     "100",
+     "200"
+    ],
+    "heard": [
+     "i counted one hundred and twenty steps"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l27",
+  "part": 5,
+  "title": "Joining the chess club",
+  "brief": "听一段对话，补全登记表，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a boy talking to a woman about joining a chess club. Listen and complete each question."
+   ],
+   [
+    "M",
+    "Hello, I'd like to join the chess club, please."
+   ],
+   [
+    "F",
+    "Of course. What's your name?"
+   ],
+   [
+    "M",
+    "It's David. D, A, V, I, D."
+   ],
+   [
+    "F",
+    "Thank you, David. How old are you?"
+   ],
+   [
+    "M",
+    "I'm eleven."
+   ],
+   [
+    "F",
+    "And what's your address?"
+   ],
+   [
+    "M",
+    "It's fourteen, Park Road."
+   ],
+   [
+    "F",
+    "Can you say that again? Fourteen?"
+   ],
+   [
+    "M",
+    "That's right. Fourteen, Park Road."
+   ],
+   [
+    "F",
+    "OK. The club meets on Friday evenings. Can you come on Friday?"
+   ],
+   [
+    "M",
+    "No, sorry, I play football on Fridays. I can come on Thursdays."
+   ],
+   [
+    "F",
+    "Hmm, let me see. Yes, there's also a Thursday group. It costs six pounds a month."
+   ],
+   [
+    "N",
+    "Now listen and complete the questions. You will hear the conversation again."
+   ],
+   [
+    "M",
+    "Hello, I'd like to join the chess club, please."
+   ],
+   [
+    "F",
+    "Of course. What's your name?"
+   ],
+   [
+    "M",
+    "It's David. D, A, V, I, D."
+   ],
+   [
+    "F",
+    "Thank you, David. How old are you?"
+   ],
+   [
+    "M",
+    "I'm eleven."
+   ],
+   [
+    "F",
+    "And what's your address?"
+   ],
+   [
+    "M",
+    "It's fourteen, Park Road."
+   ],
+   [
+    "F",
+    "Can you say that again? Fourteen?"
+   ],
+   [
+    "M",
+    "That's right. Fourteen, Park Road."
+   ],
+   [
+    "F",
+    "OK. The club meets on Friday evenings. Can you come on Friday?"
+   ],
+   [
+    "M",
+    "No, sorry, I play football on Fridays. I can come on Thursdays."
+   ],
+   [
+    "F",
+    "Hmm, let me see. Yes, there's also a Thursday group. It costs six pounds a month."
+   ],
+   [
+    "N",
+    "That is the end of Part 5."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Name: ____ (D-A-V-I-D)",
+    "kind": "gap",
+    "answer": "David",
+    "options": [
+     "David",
+     "Davit",
+     "Daved"
+    ],
+    "heard": [
+     "it's david d a v i d"
+    ]
+   },
+   {
+    "q": "Age: ____",
+    "kind": "gap",
+    "answer": "11",
+    "options": [
+     "11",
+     "12",
+     "10"
+    ],
+    "heard": [
+     "i'm eleven"
+    ]
+   },
+   {
+    "q": "Address: ____ Park Road",
+    "kind": "gap",
+    "answer": "14",
+    "options": [
+     "14",
+     "40",
+     "41"
+    ],
+    "heard": [
+     "it's fourteen park road"
+    ]
+   },
+   {
+    "q": "Day: ____",
+    "kind": "gap",
+    "answer": "Thursday",
+    "options": [
+     "Thursday",
+     "Friday",
+     "Wednesday"
+    ],
+    "heard": [
+     "i can come on thursdays"
+    ]
+   },
+   {
+    "q": "Price: ____ pounds a month",
+    "kind": "gap",
+    "answer": "6",
+    "options": [
+     "6",
+     "5",
+     "60"
+    ],
+    "heard": [
+     "it costs six pounds a month"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l28",
+  "part": 5,
+  "title": "Tennis lessons",
+  "brief": "听一段对话，补全信息，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a girl talking to a man about tennis lessons. Listen and complete each question."
+   ],
+   [
+    "F",
+    "Hello, I'd like to come to the tennis lessons at your club."
+   ],
+   [
+    "M",
+    "Great! What's your name, please?"
+   ],
+   [
+    "F",
+    "It's Emma. E, M, M, A."
+   ],
+   [
+    "M",
+    "Emma. And how old are you?"
+   ],
+   [
+    "F",
+    "I'm nine. I'll be ten in April."
+   ],
+   [
+    "M",
+    "Fine. We have lessons for eight to eleven year olds. Which day can you come?"
+   ],
+   [
+    "F",
+    "On Mondays. I'm busy on Wednesdays."
+   ],
+   [
+    "M",
+    "OK, Monday. The lessons are from four o'clock to five."
+   ],
+   [
+    "F",
+    "And how much are they?"
+   ],
+   [
+    "M",
+    "It's eight pounds a lesson. Please bring your own racket, and some water."
+   ],
+   [
+    "N",
+    "Now listen and complete the questions. You will hear the conversation again."
+   ],
+   [
+    "F",
+    "Hello, I'd like to come to the tennis lessons at your club."
+   ],
+   [
+    "M",
+    "Great! What's your name, please?"
+   ],
+   [
+    "F",
+    "It's Emma. E, M, M, A."
+   ],
+   [
+    "M",
+    "Emma. And how old are you?"
+   ],
+   [
+    "F",
+    "I'm nine. I'll be ten in April."
+   ],
+   [
+    "M",
+    "Fine. We have lessons for eight to eleven year olds. Which day can you come?"
+   ],
+   [
+    "F",
+    "On Mondays. I'm busy on Wednesdays."
+   ],
+   [
+    "M",
+    "OK, Monday. The lessons are from four o'clock to five."
+   ],
+   [
+    "F",
+    "And how much are they?"
+   ],
+   [
+    "M",
+    "It's eight pounds a lesson. Please bring your own racket, and some water."
+   ],
+   [
+    "N",
+    "That is the end of Part 5."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Name: ____ (E-M-M-A)",
+    "kind": "gap",
+    "answer": "Emma",
+    "options": [
+     "Emma",
+     "Ema",
+     "Emmha"
+    ],
+    "heard": [
+     "it's emma e m m a"
+    ]
+   },
+   {
+    "q": "Age: ____",
+    "kind": "gap",
+    "answer": "9",
+    "options": [
+     "9",
+     "10",
+     "8"
+    ],
+    "heard": [
+     "i'm nine i'll be ten in april"
+    ]
+   },
+   {
+    "q": "Day: ____",
+    "kind": "gap",
+    "answer": "Monday",
+    "options": [
+     "Monday",
+     "Wednesday",
+     "Friday"
+    ],
+    "heard": [
+     "on mondays i'm busy on wednesdays"
+    ]
+   },
+   {
+    "q": "Lesson time: from ____ o'clock",
+    "kind": "gap",
+    "answer": "4",
+    "options": [
+     "4",
+     "5",
+     "3"
+    ],
+    "heard": [
+     "the lessons are from four o'clock to five"
+    ]
+   },
+   {
+    "q": "Price: ____ pounds a lesson",
+    "kind": "gap",
+    "answer": "8",
+    "options": [
+     "8",
+     "5",
+     "18"
+    ],
+    "heard": [
+     "it's eight pounds a lesson"
+    ]
+   },
+   {
+    "q": "Bring: your own racket and some ____",
+    "kind": "gap",
+    "answer": "water",
+    "options": [
+     "water",
+     "juice",
+     "food"
+    ],
+    "heard": [
+     "your own racket and some water"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l29",
+  "part": 5,
+  "title": "A boat trip",
+  "brief": "听一段对话，补全信息，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a boy talking to a woman about a boat trip. Listen and complete each question."
+   ],
+   [
+    "M",
+    "Hello. I'd like to buy a ticket for the boat trip to the island."
+   ],
+   [
+    "F",
+    "Certainly. What's your name?"
+   ],
+   [
+    "M",
+    "It's Sam. S, A, M."
+   ],
+   [
+    "F",
+    "Thank you, Sam. There's a trip this afternoon at three o'clock, and one on Saturday morning at ten."
+   ],
+   [
+    "M",
+    "The one this afternoon, please."
+   ],
+   [
+    "F",
+    "OK. How old are you?"
+   ],
+   [
+    "M",
+    "I'm twelve."
+   ],
+   [
+    "F",
+    "So you need a child's ticket. That's four pounds. And what's your phone number?"
+   ],
+   [
+    "M",
+    "It's seven four five, eight nine two."
+   ],
+   [
+    "F",
+    "Seven four five, eight nine two. Thank you. Have a good trip!"
+   ],
+   [
+    "N",
+    "Now listen and complete the questions. You will hear the conversation again."
+   ],
+   [
+    "M",
+    "Hello. I'd like to buy a ticket for the boat trip to the island."
+   ],
+   [
+    "F",
+    "Certainly. What's your name?"
+   ],
+   [
+    "M",
+    "It's Sam. S, A, M."
+   ],
+   [
+    "F",
+    "Thank you, Sam. There's a trip this afternoon at three o'clock, and one on Saturday morning at ten."
+   ],
+   [
+    "M",
+    "The one this afternoon, please."
+   ],
+   [
+    "F",
+    "OK. How old are you?"
+   ],
+   [
+    "M",
+    "I'm twelve."
+   ],
+   [
+    "F",
+    "So you need a child's ticket. That's four pounds. And what's your phone number?"
+   ],
+   [
+    "M",
+    "It's seven four five, eight nine two."
+   ],
+   [
+    "F",
+    "Seven four five, eight nine two. Thank you. Have a good trip!"
+   ],
+   [
+    "N",
+    "That is the end of Part 5."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Name: ____ (S-A-M)",
+    "kind": "gap",
+    "answer": "Sam",
+    "options": [
+     "Sam",
+     "Ben",
+     "Dan"
+    ],
+    "heard": [
+     "it's sam s a m"
+    ]
+   },
+   {
+    "q": "Trip: ____",
+    "kind": "gap",
+    "answer": "This afternoon",
+    "options": [
+     "This afternoon",
+     "Saturday morning",
+     "Sunday morning"
+    ],
+    "heard": [
+     "the one this afternoon please"
+    ]
+   },
+   {
+    "q": "Age: ____",
+    "kind": "gap",
+    "answer": "12",
+    "options": [
+     "12",
+     "11",
+     "13"
+    ],
+    "heard": [
+     "i'm twelve"
+    ]
+   },
+   {
+    "q": "Ticket price: ____ pounds",
+    "kind": "gap",
+    "answer": "4",
+    "options": [
+     "4",
+     "14",
+     "5"
+    ],
+    "heard": [
+     "that's four pounds"
+    ]
+   },
+   {
+    "q": "Phone number: ____",
+    "kind": "gap",
+    "answer": "745892",
+    "options": [
+     "745892",
+     "745829",
+     "754892"
+    ],
+    "heard": [
+     "it's seven four five eight nine two"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l30",
+  "part": 5,
+  "title": "Lily's party",
+  "brief": "听一段电话对话，补全信息，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear two friends talking on the phone about a party. Listen and complete each question."
+   ],
+   [
+    "F",
+    "Hi Jack. It's Lily. Are you coming to my party on Saturday?"
+   ],
+   [
+    "M",
+    "Yes, I'd love to. What time does it start?"
+   ],
+   [
+    "F",
+    "At two o'clock. My address is fifty-seven, Station Road."
+   ],
+   [
+    "M",
+    "Five seven, or five one?"
+   ],
+   [
+    "F",
+    "Five seven. S, T, A, T, I, O, N. Station Road."
+   ],
+   [
+    "M",
+    "OK. Shall I bring something to eat?"
+   ],
+   [
+    "F",
+    "Yes, please. Could you bring some biscuits? My cousin Lucy is coming too. She's allergic to chocolate, so please, no chocolate."
+   ],
+   [
+    "M",
+    "OK, biscuits without chocolate. I'll also bring my new football game."
+   ],
+   [
+    "F",
+    "Great! See you on Saturday."
+   ],
+   [
+    "N",
+    "Now listen and complete the questions. You will hear the conversation again."
+   ],
+   [
+    "F",
+    "Hi Jack. It's Lily. Are you coming to my party on Saturday?"
+   ],
+   [
+    "M",
+    "Yes, I'd love to. What time does it start?"
+   ],
+   [
+    "F",
+    "At two o'clock. My address is fifty-seven, Station Road."
+   ],
+   [
+    "M",
+    "Five seven, or five one?"
+   ],
+   [
+    "F",
+    "Five seven. S, T, A, T, I, O, N. Station Road."
+   ],
+   [
+    "M",
+    "OK. Shall I bring something to eat?"
+   ],
+   [
+    "F",
+    "Yes, please. Could you bring some biscuits? My cousin Lucy is coming too. She's allergic to chocolate, so please, no chocolate."
+   ],
+   [
+    "M",
+    "OK, biscuits without chocolate. I'll also bring my new football game."
+   ],
+   [
+    "F",
+    "Great! See you on Saturday."
+   ],
+   [
+    "N",
+    "That is the end of Part 5."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Party day: ____",
+    "kind": "gap",
+    "answer": "Saturday",
+    "options": [
+     "Saturday",
+     "Sunday",
+     "Friday"
+    ],
+    "heard": [
+     "my party on saturday"
+    ]
+   },
+   {
+    "q": "Time: ____ o'clock",
+    "kind": "gap",
+    "answer": "2",
+    "options": [
+     "2",
+     "12",
+     "3"
+    ],
+    "heard": [
+     "at two o'clock my address is fifty seven station road"
+    ]
+   },
+   {
+    "q": "Address: ____ Station Road",
+    "kind": "gap",
+    "answer": "57",
+    "options": [
+     "57",
+     "51",
+     "75"
+    ],
+    "heard": [
+     "my address is fifty seven station road"
+    ]
+   },
+   {
+    "q": "Bring: some ____",
+    "kind": "gap",
+    "answer": "biscuits",
+    "options": [
+     "biscuits",
+     "cake",
+     "chocolate"
+    ],
+    "heard": [
+     "could you bring some biscuits"
+    ]
+   },
+   {
+    "q": "Lucy is Lily's ____",
+    "kind": "gap",
+    "answer": "cousin",
+    "options": [
+     "cousin",
+     "sister",
+     "friend"
+    ],
+    "heard": [
+     "my cousin lucy is coming too"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-l31",
+  "part": 5,
+  "title": "A train ticket",
+  "brief": "听一段对话，补全信息，每空一词。",
+  "script": [
+   [
+    "N",
+    "You will hear a girl buying a train ticket. Listen and complete each question."
+   ],
+   [
+    "F",
+    "Hello. A ticket to Cambridge, please."
+   ],
+   [
+    "M",
+    "Single or return?"
+   ],
+   [
+    "F",
+    "A return ticket, please. How much is it?"
+   ],
+   [
+    "M",
+    "A return ticket is thirteen pounds. How old are you?"
+   ],
+   [
+    "F",
+    "I'm thirteen."
+   ],
+   [
+    "M",
+    "Oh, for thirteen year olds it's cheaper. It's only ten pounds."
+   ],
+   [
+    "F",
+    "OK. What time is the next train?"
+   ],
+   [
+    "M",
+    "There's one at half past nine, and one at ten past ten."
+   ],
+   [
+    "F",
+    "I'll take the half past nine. When does it arrive in Cambridge?"
+   ],
+   [
+    "M",
+    "At eleven."
+   ],
+   [
+    "N",
+    "Now listen and complete the questions. You will hear the conversation again."
+   ],
+   [
+    "F",
+    "Hello. A ticket to Cambridge, please."
+   ],
+   [
+    "M",
+    "Single or return?"
+   ],
+   [
+    "F",
+    "A return ticket, please. How much is it?"
+   ],
+   [
+    "M",
+    "A return ticket is thirteen pounds. How old are you?"
+   ],
+   [
+    "F",
+    "I'm thirteen."
+   ],
+   [
+    "M",
+    "Oh, for thirteen year olds it's cheaper. It's only ten pounds."
+   ],
+   [
+    "F",
+    "OK. What time is the next train?"
+   ],
+   [
+    "M",
+    "There's one at half past nine, and one at ten past ten."
+   ],
+   [
+    "F",
+    "I'll take the half past nine. When does it arrive in Cambridge?"
+   ],
+   [
+    "M",
+    "At eleven."
+   ],
+   [
+    "N",
+    "That is the end of Part 5."
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Going to: ____",
+    "kind": "gap",
+    "answer": "Cambridge",
+    "options": [
+     "Cambridge",
+     "Oxford",
+     "London"
+    ],
+    "heard": [
+     "a ticket to cambridge please"
+    ]
+   },
+   {
+    "q": "Ticket type: ____",
+    "kind": "gap",
+    "answer": "return",
+    "options": [
+     "return",
+     "single",
+     "student"
+    ],
+    "heard": [
+     "a return ticket please"
+    ]
+   },
+   {
+    "q": "Girl's age: ____",
+    "kind": "gap",
+    "answer": "13",
+    "options": [
+     "13",
+     "12",
+     "30"
+    ],
+    "heard": [
+     "i'm thirteen"
+    ]
+   },
+   {
+    "q": "Train time: ____",
+    "kind": "gap",
+    "answer": "half past nine",
+    "options": [
+     "half past nine",
+     "ten past ten",
+     "half past ten"
+    ],
+    "heard": [
+     "i'll take the half past nine"
+    ]
+   },
+   {
+    "q": "Arrives at ____ o'clock",
+    "kind": "gap",
+    "answer": "11",
+    "options": [
+     "11",
+     "10",
+     "12"
+    ],
+    "heard": [
+     "at eleven"
+    ]
    }
   ]
  }

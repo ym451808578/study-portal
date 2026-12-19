@@ -90,7 +90,7 @@ study-portal/
 │   ├── README.md
 │   ├── animations/             # 数学动画讲题配置
 │   ├── ccl_lessons/            # Scratch 四级课程
-│   ├── listening/items.json    # 听力题元数据
+│   ├── listening/items.json    # 听力题库：30 段仿 A2 Key 题型的材料（Part 1–5），由 tools/build_ket_listening.py 生成
 │   ├── ket_wordlist.json
 │   ├── ket_examples_v2.json
 │   ├── ket_p0_manifest.json
@@ -294,7 +294,7 @@ docker compose start study-portal
 | 练习与错题 | `/api/quiz/start`、`/api/quiz/{id}/submit`、`/api/wrongbook`、`/api/mastery` |
 | 编程 | `/api/programming/lessons`、`/lesson/{id}`、`/lesson/{id}/learned`、`/lesson/{id}/submit`、`/tasks`、`/{id}/upload` |
 | 编程验收（家长） | `/api/programming/{id}/verify` |
-| 听力 | `/api/listening/items`、`/api/listening/{id}/audio`、`/api/listening/{id}/submit` |
+| 听力 | `/api/listening/items`、`/api/listening/today`（当日推荐的一段）、`/api/listening/{id}/audio`、`/api/listening/{id}/submit` |
 | KET 背词与听写 | `/api/ket/today`、`/audio/{wid}/{kind}`、`/learn/answer`、`/done`、`/dict/queue`、`/dict/audio/{wid}`、`/dict/submit`、`/dict/stats` |
 | 统计与讲题 | `/api/dashboard`、`/api/animate/{topic_id}`、`/api/animate/ask` |
 | 学习汇总（家长） | `/api/stats/summary` |
@@ -312,7 +312,7 @@ docker compose start study-portal
 
 ## 内容与版权
 
-本项目中的 KET 词表、例句、听力题、知识图谱内容和 Scratch 课程资料可能涉及第三方版权或授权限制。公开发布前，请确认你拥有这些内容的再分发权利；如无法确认，建议：
+本项目中的 KET 词表、例句、知识图谱内容和 Scratch 课程资料可能涉及第三方版权或授权限制。听力题（`data/listening/items.json`）是仿照 A2 Key 听力题型自行编写的，不取自官方真题。公开发布前，请确认你拥有受版权保护内容的再分发权利；如无法确认，建议：
 
 - 将仓库设为私有；或
 - 仅公开代码，用示例数据替换受版权保护的内容。
@@ -320,3 +320,10 @@ docker compose start study-portal
 ## License
 
 尚未指定。公开仓库前请根据代码和数据的授权情况选择合适的许可证，例如 MIT、Apache-2.0，或另行声明数据部分的使用条款。
+
+## 听力题库与音频维护
+
+- **题库**：`data/listening/items.json` 共 30 段，五种题型轮流出现（Part 1、3 对话选择；Part 2、4 独白笔记填空；Part 5 对话信息填空）。每段材料读两遍，旁白读题，三位合成音色。
+- **每日推荐**：`/api/listening/today` 按日期在 30 段里轮换，14 天内做过的不再推荐；选择题的选项每次打开都重新打乱。正确率 ≥ 60% 即完成当天听力任务，其他材料可自由加练。
+- **修改题目**：改 `tools/build_ket_listening.py` 后运行它，自检通过才会写入题库（答案必须在录音原话里出现、选项为 3 个、材料完整读两遍）。
+- **重新合成音频**：`python3 tools/tts_ket_listening.py [item_id] [--force]`，然后必须运行 `python3 tools/fix_ket_listening.py`，它用听音模型逐句核对录音与原文是否一致，读错或多读的句子会自动重合成。

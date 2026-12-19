@@ -2441,11 +2441,84 @@ LISTEN_DIR = DATA_DIR / "listening"
 LISTEN_LOG = DATA_DIR / "listening_progress.json"
 
 
+_LISTEN = {"key": None, "items": [], "bad": {}}
+LISTEN_PART_NAME = {1: "短对话 · 选择", 2: "独白 · 笔记填空", 3: "对话 · 选择",
+                    4: "独白 · 笔记填空", 5: "对话 · 信息填空"}
+LISTEN_EPOCH = date(2026, 12, 20)      # 每日推荐轮换的起点
+LISTEN_RECENT_DAYS = 14               # 做过的材料多少天内不再推荐
+
+
+def _listen_valid(it) -> bool:
+    """材料结构完整才能上架：题型、台词、每题 3 个选项且含答案。"""
+    if not isinstance(it, dict) or not isinstance(it.get("id"), str):
+        return False
+    if it.get("part") not in LISTEN_PART_NAME or not isinstance(it.get("title"), str):
+        return False
+    if not isinstance(it.get("script"), list) or not it["script"]:
+        return False
+    qs = it.get("questions")
+    if not isinstance(qs, list) or len(qs) < 3:
+        return False
+    for q in qs:
+        opts = [str(x) for x in (q.get("options") or [])]
+        if len(opts) != 3 or len(set(norm(x) for x in opts)) != 3:
+            return False
+        if norm(str(q.get("answer", ""))) not in [norm(x) for x in opts]:
+            return False
+        if not isinstance(q.get("q"), str) or "answer" not in q:
+            return False
+    return True
+
+
 def _listen_items():
     p = LISTEN_DIR / "items.json"
     if not p.exists():
         return []
-    return json.load(open(p, encoding="utf-8"))
+    st = p.stat()
+    key = (st.st_mtime_ns, st.st_size)
+    if _LISTEN["key"] == key:
+        return _LISTEN["items"]
+    try:
+        raw = json.load(open(p, encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        raw = []
+    good = [it for it in raw if _listen_valid(it)]
+    bad = {str(it.get("id") if isinstance(it, dict) else it) for it in raw} - {it["id"] for it in good}
+    _LISTEN.update(key=key, items=good, bad=bad)
+    if bad:
+        print(f"[听力题库] 有 {len(bad)} 段材料格式不完整，已下架：{sorted(bad)}")
+    return good
+
+
+def _listen_order(items: list) -> list:
+    """每日推荐的顺序：五种题型轮流出现，同一题型内按编号。"""
+    by_part = {}
+    for it in sorted(items, key=lambda x: x["id"]):
+        by_part.setdefault(it["part"], []).append(it["id"])
+    order = []
+    while any(by_part.values()):
+        for part in sorted(by_part):
+            if by_part[part]:
+                order.append(by_part[part].pop(0))
+    return order
+
+
+def _listen_today_id(day: str, items: list) -> str | None:
+    """今天推荐哪一段：从当天在轮换表里的位置往后找，跳过 14 天内做过的和还没音频的。
+    30 段正好 30 天轮完一圈；做过的材料两周内不会再被推荐。"""
+    order = [i for i in _listen_order(items)
+             if (LISTEN_DIR / "audio" / f"{i}_normal.wav").exists()] or _listen_order(items)
+    if not order:
+        return None
+    d = date.fromisoformat(day)
+    cutoff = (d - timedelta(days=LISTEN_RECENT_DAYS)).isoformat()
+    log = _listen_log()
+    base = (d - LISTEN_EPOCH).days
+    for k in range(len(order)):
+        wid = order[(base + k) % len(order)]
+        if (log.get(wid) or {}).get("last", "") < cutoff:
+            return wid
+    return order[base % len(order)]
 
 
 def _listen_log() -> dict:
@@ -2456,9 +2529,11 @@ def _listen_log() -> dict:
 
 LISTEN_CHOICE_PATH = DATA_DIR / "listening_choice_options.json"
 LISTEN_CHOICE_BRIEF = {
-    "ket-l03": "听一段关于露营的对话，为每句话选出正确的词。",
-    "ket-l04": "听独白，为每句话选出正确的词。",
-    "ket-l05": "听单词和数字，选出正确拼写或数字。",
+    1: "听对话，选出正确答案。",
+    2: "听一段独白，选出正确的词补全笔记。",
+    3: "听对话，选出正确答案。",
+    4: "听一段独白，选出正确的词补全笔记。",
+    5: "听对话，选出正确的信息。",
 }
 
 
@@ -2488,37 +2563,59 @@ def _listen_question(item_id: str, idx: int, qz: dict, choice_map: dict | None =
     answer = str(qz.get("answer", ""))
     opts = [str(x) for x in (qz.get("options") or [])]
     if not opts and not (_listen_fill_enabled() if fill_enabled is None else fill_enabled):
+        # 旧材料的填空题：选择题阶段的选项取自 listening_choice_options.json
         cmap = _listen_choice_map() if choice_map is None else choice_map
         opts = [str(x) for x in cmap.get(item_id, {}).get(str(idx), [])]
         if opts and norm(answer) not in [norm(x) for x in opts]:
             opts = [answer] + opts[:2]
-        if opts:
-            rnd = random.Random(f"listen:{item_id}:{idx}:{answer}")
-            opts = list(dict.fromkeys(opts))
-            rnd.shuffle(opts)
-    return {"q": qz["q"], "options": opts, "answer": answer, "kind": "choice" if opts else "fill"}
+    opts = list(dict.fromkeys(opts))
+    # 填空题在选择题阶段以选择题出现；选项每次都重新打乱，答案位置不固定
+    is_choice = bool(opts) and not (_listen_fill_enabled() if fill_enabled is None else fill_enabled)
+    if is_choice:
+        random.shuffle(opts)
+    return {"q": qz["q"], "options": opts if is_choice else [], "answer": answer,
+            "kind": "choice" if is_choice else "fill"}
+
+
+def _listen_shape(it: dict, log: dict, cmap: dict, fill_on: bool) -> dict:
+    """给前端的材料：题干、选项（不含答案）、做过的记录。"""
+    shaped = [_listen_question(it["id"], i, q, cmap, fill_on) for i, q in enumerate(it["questions"])]
+    rec = log.get(it["id"]) or {}
+    all_choice = all(q["kind"] == "choice" for q in shaped)
+    return {
+        "id": it["id"], "part": it["part"], "part_name": LISTEN_PART_NAME[it["part"]],
+        "title": it["title"],
+        "brief": LISTEN_CHOICE_BRIEF[it["part"]] if all_choice else it["brief"],
+        "audio_ready": (LISTEN_DIR / "audio" / f"{it['id']}_normal.wav").exists(),
+        "questions": [{"q": q["q"], "options": q["options"], "kind": q["kind"]} for q in shaped],
+        "n_questions": len(shaped),
+        "best": rec.get("best"), "attempts": rec.get("attempts", 0), "last": rec.get("last"),
+    }
 
 
 @app.get("/api/listening/items")
 def listening_items():
-    log = _listen_log()
-    cmap, fill_on = _listen_choice_map(), _listen_fill_enabled()
-    out = []
-    for it in _listen_items():
-        wav = LISTEN_DIR / "audio" / f"{it['id']}_normal.wav"
-        rec = log.get(it["id"])
-        shaped = [_listen_question(it["id"], i, q, cmap, fill_on) for i, q in enumerate(it["questions"])]
-        out.append({
-            "id": it["id"], "part": it["part"], "title": it["title"],
-            "brief": it["brief"] if fill_on or any(q["kind"] == "fill" for q in shaped)
-                     else LISTEN_CHOICE_BRIEF.get(it["id"], it["brief"]),
-            "audio_ready": wav.exists(),
-            "questions": [{"q": q["q"], "options": q["options"], "kind": q["kind"]} for q in shaped],
-            "best": rec.get("best") if rec else None,
-            "attempts": (rec or {}).get("attempts", 0),
-            "deeptutor_hint": "KET 考官 persona 可用本话题继续聊",
-        })
-    return {"items": out}
+    log, cmap, fill_on = _listen_log(), _listen_choice_map(), _listen_fill_enabled()
+    items = _listen_items()
+    today_id = _listen_today_id(date.today().isoformat(), items)
+    out = [_listen_shape(it, log, cmap, fill_on) for it in items]
+    for x in out:
+        x["is_today"] = x["id"] == today_id
+    return {"items": out, "total": len(items), "bad": sorted(_LISTEN["bad"])}
+
+
+@app.get("/api/listening/today")
+def listening_today():
+    """今天推荐的一段听力。"""
+    day = date.today().isoformat()
+    items = _listen_items()
+    wid = _listen_today_id(day, items)
+    it = next((x for x in items if x["id"] == wid), None)
+    if not it:
+        raise HTTPException(404, "听力题库暂时没有可用的材料")
+    rec = _listen_log().get(wid) or {}
+    return {"day": day, "today": _listen_shape(it, _listen_log(), _listen_choice_map(), _listen_fill_enabled()),
+            "last_done": rec.get("last")}
 
 
 @app.get("/api/listening/{item_id}/audio")

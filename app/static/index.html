@@ -323,7 +323,7 @@ h2{font-size:17px;margin-bottom:10px}
   <section id="v-listen" class="hidden">
     <div class="card">
       <h2>📡 情报站 · KET 听力</h2>
-      <p class="muted">先收听情报录音（可切换慢速），再答题。正确率到 60% 就算今日情报任务完成（自动拾取战利品）。</p>
+      <p class="muted">先收听情报录音（可切换慢速），再答题。每天推荐一段新情报，30 段材料轮流出现，两周内不重复；正确率到 60% 就算今日情报任务完成（自动拾取战利品）。</p>
     </div>
     <div id="listen-list"></div>
     <div id="listen-player"></div>
@@ -912,18 +912,33 @@ async function dictSubmit(){
 
 // ---------- listening ----------
 let listenItems = [];
+const LIST_HISTORY = {};
+function listenCard(it, isToday){
+  const done = it.attempts ? `已练 ${it.attempts} 次 · 最好 ${it.best}%${it.last ? ' · 上次 ' + it.last.slice(5).replace('-', '/') : ''}`
+                            : '还没做过';
+  return `
+    <div class="card task" style="${isToday ? 'border:2px solid var(--amber);background:linear-gradient(120deg,rgba(232,149,26,.10),rgba(255,255,255,0))' : ''}">
+      <div class="subj" style="background:var(--${['','blue','teal','blue','purple','green'][it.part]})">${it.n_questions} 题</div>
+      <div style="flex:1;min-width:0">
+        <h3>${isToday ? '<span class="badge" style="background:rgba(232,149,26,.18);color:#b06a00;margin-right:6px">⭐ 今日推荐</span>' : ''}${esc(it.title)}</h3>
+        <p class="muted" style="font-size:13px">Part ${it.part} · ${esc(it.part_name)} · ${esc(done)}</p>
+      </div>
+      <div class="act">${it.audio_ready
+        ? `<button class="btn" onclick="openPlayer('${esc(it.id)}')">${isToday ? '开始今天的听力' : '开始听'}</button>`
+        : '<span class="muted">音频制作中…</span>'}</div>
+    </div>`;
+}
 async function loadListen(){
   try{
     const d = await j('/api/listening/items');
     listenItems = d.items;
-    document.getElementById('listen-list').innerHTML = listenItems.map(it=>`
-      <div class="card task">
-        <div class="subj s-english">Part ${it.part}</div>
-        <div><h3>${esc(it.title)}</h3><p>${esc(it.brief)}${it.attempts?` · 已练 ${it.attempts} 次 · 最好 ${it.best}%`:''}</p></div>
-        <div class="act">${it.audio_ready
-          ? `<button class="btn" onclick="openPlayer('${esc(it.id)}')">开始听</button>`
-          : '<span class="muted">音频制作中…</span>'}</div>
-      </div>`).join('');
+    const today = listenItems.find(x=>x.is_today);
+    const groups = {};
+    listenItems.forEach(it=>{ (groups[it.part] = groups[it.part] || {name: it.part_name, list: []}).list.push(it); });
+    document.getElementById('listen-list').innerHTML =
+      (today ? `<p class="muted" style="margin:6px 0 10px">每天推荐一段，做完正确率到 60% 就算完成今天的听力任务；下面的其他材料可以自由加练。</p>` + listenCard(today, true) : '') +
+      Object.keys(groups).sort().map(p=>`<h3 class="muted" style="margin:18px 0 10px;font-size:14px">Part ${p} · ${esc(groups[p].name)}</h3>` +
+        groups[p].list.filter(it=>it!==today).map(it=>listenCard(it,false)).join('')).join('');
     document.getElementById('listen-player').innerHTML = '';
   }catch(e){ alert('听力列表加载失败：'+e.message); }
 }
