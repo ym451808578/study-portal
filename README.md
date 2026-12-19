@@ -247,6 +247,15 @@ REVIEW_WEEKS = {
 
 `vocab/` 和 `dict/` 下可以放置 `_missing.json`，用于记录生成失败或缺失的音频。缺少背词音频时，接口不会返回对应播放地址；听写会优先查找 `dict/{word_id}.wav`，找不到时再尝试使用 `vocab/{word_id}-w.mp3`。
 
+**单词发音质量**：大模型 TTS 直接读单个英文词时，有约 15% 概率出问题（第一个音被吃掉，如 car 读成 ar；读完后又多读一串；CD/DVD/ID 被按罗马数字读成 four hundred；多音词读成另一种词性）。`tools/` 下提供生成与校验脚本，按顺序执行：
+
+1. `tts_ket_vocab.py` 合成单词与例句音频；
+2. `tts_ket_vocab_fix.py --content` 逐个检查（起始静音、时长、听音模型复听），不合格的重合成；
+3. `fix_ket_heteronyms.py` 按词性校正多音词；
+4. `rebuild_ket_dict_audio.py` 用校验过的单词音频重建听写音频（单词读两遍）。
+
+脚本中的数据目录、模型配置路径按本机情况修改；重新合成后把 `app/main.py` 里的 `AUDIO_VER` 和前端听写地址后的 `?v=` 版本号加一，以清除浏览器缓存。
+
 ## 备份与恢复
 
 备份覆盖以下数据：

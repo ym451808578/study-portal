@@ -859,7 +859,8 @@ function dictQuit(){
 function renderDictWord(){
   const it = dictQueue[dictPos];
   document.getElementById('dict-idx').textContent = `${dictPos+1} / ${dictQueue.length}` +
-    ({wrong:' · 以前拼错的词', missed:' · 今天认错的词', new:' · 今天新背', review:' · 今天复习'}[it.why]||'');
+    ({missed:' · 今天认错的词', new:' · 今天新背', review:' · 今天复习', spell:' · 今天要拼的词',
+      wrong:' · 以前拼错的词', old:' · 以前背过的词'}[it.why]||'');
   document.getElementById('dict-body').innerHTML = `
     <div style="font-size:15px;opacity:.7;margin-bottom:10px">听录音，拼出这个单词</div>
     <button class="btn" style="font-size:20px;padding:14px 34px" onclick="playDict()">🔊 播放</button>
@@ -878,7 +879,7 @@ function playDict(){
   window._plays++;
   document.getElementById('dict-plays').textContent = `已播 ${window._plays}/3 次`;
   if(dictAudio) dictAudio.pause();
-  dictAudio = new Audio('/api/ket/dict/audio/'+dictQueue[dictPos].id);
+  dictAudio = new Audio('/api/ket/dict/audio/'+dictQueue[dictPos].id+'?v=2');
   dictAudio.play().catch(()=>{});
 }
 function dictNext(){
@@ -1173,7 +1174,8 @@ async function loadKetPlan(){
     } else {
       const actBtn = (i)=> i===0
         ? (t.word_mode==='spell'
-            ? `<button class="btn ghost" onclick="goTab('vocab');startDict()">去听写</button>`
+            ? `<button class="btn ghost" onclick="goTab('vocab')">先去记拼写词</button>
+               <button class="btn ghost" onclick="goTab('vocab');startDict()">去听写</button>`
             : `<button class="btn ghost" onclick="goTab('vocab')">去背词</button>`)
         : i===1 ? (mainTask ? `<button class="btn green" onclick="selfCheckin(${mainTask.id}, ${mainTask.minutes})">完成打卡</button>`
                           : `<span class="badge v">已打卡</span>`)
@@ -1199,7 +1201,7 @@ async function loadKetPlan(){
         <div class="row"><h2 style="margin:0">${t.words&&t.words.length?'今天要认的词':'今天要拼的词'}</h2>
           <span class="muted">${words.length} 个${t.topic?' · '+esc(t.topic):''}</span></div>
         <div style="margin-top:8px">${words.map(w=>`<span class="badge" style="margin:3px;display:inline-block">${esc(w.word)} · ${esc(w.zh)}</span>`).join('')}</div>
-        <p class="muted" style="margin-top:8px">认读词只看英文说中文，不要求默写；不熟的圈起来录进生词本。</p>
+        <p class="muted" style="margin-top:8px">${t.words&&t.words.length?'认读词只看英文说中文，不要求默写；不熟的圈起来录进生词本。':'先在「单词记忆」里把这些词认一遍，再去默写；默写只考记过的词。'}</p>
       </div>` : '';
     const prepCard = (t.prep&&t.prep.length) || (t.leave&&t.leave.length) ? `
       <div class="card">

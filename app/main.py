@@ -394,9 +394,12 @@ def _ket_day_ctx(day: date) -> dict:
 
 
 def _ket_day_word_ids(day: date, learned: dict | None = None) -> list:
-    """当天要认的词（门户词 id）：来自作业纸第 1 部分对应天。"""
-    dd = _ket_day_ctx(day).get("day_info") or {}
+    """当天要在【单词记忆】里认的词：认读周 = 作业纸当天那批；拼写周 = 当天要拼的那批（先记后默，默写只考记过的词）。"""
+    ctx = _ket_day_ctx(day)
+    dd = ctx.get("day_info") or {}
     ids = [w[2] for w in dd.get("words", []) if w[2]]
+    if (ctx.get("week_info") or {}).get("word_mode") == "spell":
+        ids += [i for i in _ket_spell_ids(day) if i not in ids]
     if learned is not None:
         ids = [i for i in ids if i not in learned]
     return ids
@@ -513,6 +516,8 @@ def generate_daily(day: str) -> int:
                 tasks.append(("english", "vocab", f"{head} 认词：{topic}（{n_new} 词）",
                               "看图选义 · 自动发音 · 不要求默写", _plan_min(kid[0]["min"] if kid else "", 10)))
             elif mode == "spell" and n_spell:
+                tasks.append(("english", "vocab", f"{head} 先记拼写词（{n_spell} 词）",
+                              "先在单词记忆里把今天的拼写词认一遍 · 再去默写", 8))
                 tasks.append(("english", "dict", f"{head} 拼写听写（{n_spell} 词）",
                               "听音/看中文拼写 · 写错抄 3 遍进错词本", _plan_min(kid[0]["min"] if kid else "", 10)))
             elif mode == "quick":
@@ -2540,6 +2545,7 @@ KET_DAILY_NEW = int(os.environ.get("KET_DAILY_NEW", "10"))   # 每天新词数
 KET_REVIEW_CAP = 20                                           # 每天最多复习词数
 KET_INTERVALS = [1, 2, 4, 7, 15, 30]                         # 背词遗忘曲线：第 n 阶到期间隔（天）
 AUDIO_CACHE = {"Cache-Control": "public, max-age=2592000, immutable"}
+AUDIO_VER = "2"          # 音频重新合成后递增，让浏览器丢弃旧缓存
 
 _ket_cache: dict = {}
 
@@ -2603,7 +2609,7 @@ def _ket_clean_zh(zh: str) -> str:
 
 
 def _ket_audio_url(wid: str, kind: str) -> str | None:
-    return f"/api/ket/audio/{wid}/{kind}" if (VOCAB_AUDIO_DIR / f"{wid}-{kind}.mp3").exists() else None
+    return f"/api/ket/audio/{wid}/{kind}?v={AUDIO_VER}" if (VOCAB_AUDIO_DIR / f"{wid}-{kind}.mp3").exists() else None
 
 
 def _ket_card(wid: str, rnd: random.Random) -> dict:
@@ -2775,54 +2781,65 @@ def _dict_audio_file(wid: str) -> Path | None:
     return None
 
 
-def _dict_queue(n: int = 10) -> list[dict]:
-    """听写只考学过的词，来源优先级：
-    1) 之前听写拼错、还没消灭的词（最早错的先考）
-    2) 今天背词时认错 / 不认识的词
-    3) 今天新背的词
-    4) 今天复习到的词
+def _dict_queue(n: int = 10) -> tuple[list[dict], str | None]:
+    """默写只考【单词记忆】里背过的词（没在单词记忆里出现过的词一律不考）。今天的卡片没背完 → 返回提示。
+    优先级：
+    1) 今天背词时认错 / 不认识的词      2) 今天新背的词      3) 今天复习到的词
+    4) 今天要拼、且以前记过的词         5) 以前拼错、还没消灭的词（最多占 3 个）
+    6) 以前背过、还没默写对过的词（最早背的先考）
     """
     day = date.today().isoformat()
     ds = _dict_state()
     with _FILE_LOCK:
         ks = _ket_state()
-        plan = ks["log"].get(day) or {}
+        plan = _ket_plan(ks, day)
+        learned = ks["words"]
+    left = [i for i in plan["new"] + plan["review"] if i not in plan["answered"]]
+    if left:
+        return [], f"先去「单词记忆」背完今天的词（还剩 {len(left)} 张卡），再来默写"
     words = _ket_words()
-    today_dict = set((ds["log"].get(day) or {}).get("ids", []))   # 今天已经听写对过的不重复考
-    prev_wrong = sorted((i for i, w in ds["wrong"].items() if w["streak"] < 2 and w["last"] < day),
+    today_ok = set((ds["log"].get(day) or {}).get("ids", []))   # 今天已经默写对过的不重复考
+    ans = plan.get("answered", {})
+    prev_wrong = sorted((i for i, w in ds["wrong"].items()
+                         if w["streak"] < 2 and w["last"] < day and i in learned),
                         key=lambda i: ds["wrong"][i]["last"])
-    spell_today = _ket_spell_ids(date.fromisoformat(day))     # 拼写周/含拼写词的周：当天那批
-    groups = [("wrong", prev_wrong),
-              ("missed", plan.get("missed", [])),
-              ("spell", spell_today),
-              ("new", [i for i in plan.get("new", []) if i in plan.get("answered", {})]),
-              ("review", [i for i in plan.get("review", []) if i in plan.get("answered", {})])]
-    out, seen = [], set()
-    for why, ids in groups:
+    groups = [("missed", [i for i in plan.get("missed", [])]),
+              ("new", [i for i in plan.get("new", []) if i in ans]),
+              ("review", [i for i in plan.get("review", []) if i in ans]),
+              ("spell", [i for i in _ket_spell_ids(date.fromisoformat(day)) if i in learned])]
+    old_ids = [i for i, s in sorted(learned.items(), key=lambda kv: kv[1].get("first", ""))
+               if s.get("first", day) < day and i not in ds["done"]]
+    seen = set((ds["log"].get(day) or {}).get("ids", []))   # 今天已经默写对过的不重复考
+
+    def take(why: str, ids: list, k: int) -> list:
+        out = []
         for i in ids:
-            if i in seen or i not in words or i in today_dict:
+            if len(out) >= k or i in seen or i not in words or i not in learned:
                 continue
             if not _dict_audio_file(i):
                 continue
             seen.add(i)
             out.append({"id": i, "word": words[i]["word"], "why": why})
-    # 错词最多占一半，保证今天新背的词一定考到
-    wrong = [x for x in out if x["why"] == "wrong"]
-    rest = [x for x in out if x["why"] != "wrong"]
-    k_wrong = min(len(wrong), max(n // 2, n - len(rest)))
-    return wrong[:k_wrong] + rest[: n - k_wrong]
+        return out
+
+    # 旧的错词最多占 3 个位置，其余位置优先给今天在单词记忆里背过的词
+    out = []
+    for why, ids in groups:
+        out += take(why, ids, n - min(len(prev_wrong), 3) - len(out))
+    out += take("wrong", prev_wrong, n - len(out))
+    out += take("old", old_ids, n - len(out))
+    return out, None
 
 
 @app.get("/api/ket/dict/queue")
 def dict_queue(n: int = 10):
-    q = _dict_queue(min(max(n, 1), 20))
+    q, hint = _dict_queue(min(max(n, 1), 20))
     day = date.today().isoformat()
     with _FILE_LOCK:
         plan = _ket_state()["log"].get(day) or {}
-    hint = None
-    if not q:
-        hint = ("先去背今天的单词，背完再来听写" if not plan.get("answered")
-                else "今天的词都听写过了，没有待消灭的错词 👍")
+    if not q and not hint:
+        hint = ("今天的词都默写过了，没有待消灭的错词 👍" if plan.get("answered")
+                else "先去「单词记忆」背今天的单词，背完再来默写")
     return {"items": [{"id": it["id"], "why": it["why"], "cat": "",
                        "audio_ready": True} for it in q],
             "hint": hint, "vocab_done": bool(plan.get("done"))}
