@@ -1038,7 +1038,11 @@ async function loadWordProblem(){
       ? `<div class="card" style="padding:10px 14px;background:rgba(126,188,89,.15);margin-bottom:12px">
           ✅ 今日 3 题已完成：合计 <b>${d.done_score} / ${d.full} 分</b> · <span class="muted" style="font-size:12px">重做会刷新记录</span>
         </div>` : '';
-    box.innerHTML = doneBadge + d.problems.map((p,pi)=>`
+    const warn = d.excluded
+      ? `<div class="card" style="padding:10px 14px;background:rgba(240,173,78,.14);margin-bottom:12px">⚠️ 题库里有 ${d.excluded} 道题没有通过自动校验，已下架，不会出现在练习里。</div>`
+      : '';
+    const nP = d.problems.length;
+    box.innerHTML = warn + doneBadge + d.problems.map((p,pi)=>`
       <div class="card" data-wid="${esc(p.id)}" id="wp-card-${pi}">
         <div class="row" style="align-items:center">
           <span class="tag">第 ${pi+1} 题 · ${esc(p.topic)}</span>
@@ -1056,7 +1060,7 @@ async function loadWordProblem(){
             <div id="wp-hint-${pi}-${i}" class="muted" style="display:none;margin-top:6px;font-size:13px;background:rgba(255,212,121,.12);padding:8px 10px;border-radius:8px">💡 ${esc(s.hint)}</div>
           </div>`).join('')}
       </div>`).join('') + `
-      <button class="btn" id="wp-submit-btn" onclick="submitWordProblem()">交卷（3 题一起判）</button>`;
+      <button class="btn" id="wp-submit-btn" onclick="submitWordProblem()">交卷（${nP} 题一起判）</button>`;
   }catch(e){
     box.innerHTML = `<div class="card">应用题加载失败：${esc(e.message)}</div>`;
   }
@@ -1109,7 +1113,7 @@ function wpRenderResult(r){
     </div>`).join('');
   box.insertAdjacentHTML('beforeend', `
     <div class="card" id="wp-result">
-      <h2>📊 ${face}：三题合计 ${r.score} / ${r.full} 分（正确率 ${r.accuracy}%）</h2>
+      <h2>📊 ${face}：${r.results.length} 题合计 ${r.score} / ${r.full} 分（正确率 ${r.accuracy}%）</h2>
     </div>` + html);
   document.getElementById('wp-result').scrollIntoView({behavior:'smooth'});
 }

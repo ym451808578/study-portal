@@ -25,6 +25,8 @@ from urllib.parse import urlencode
 
 from fastapi import FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+
+import wp_check
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -706,6 +708,9 @@ def health():
             out[name] = "ok"
         except Exception as e:
             out[name] = f"down: {e}"
+    bad = wp_bad()
+    if bad:
+        out["word_problems_bad"] = bad       # 未通过自检、已被下架的应用题
     return out
 
 
@@ -1756,13 +1761,43 @@ def _essay_score(paper: dict) -> int:
 
 # ---------------------------------------------------------------- 应用题特训（广州期末风格 · 分步作答）
 WP_PATH = DATA_DIR / "word_problems.json"
+WP_EPOCH = date(2026, 12, 14)        # 应用题轮换起点（与期末复习计划同一天）
+
+
+_WP = {"key": None, "bank": [], "bad": {}}     # 题库缓存 + 未通过自检的题
 
 
 def _wp_bank() -> list:
+    """应用题题库：只返回通过自检的题（wp_check 逐题重算答案、核对解析）。
+    没通过的题自动下架，绝不会出现在每日练习里；原因记录在 _WP["bad"]（/api/health 可查）。"""
     if not WP_PATH.exists():
         return []
-    data = json.loads(WP_PATH.read_text(encoding="utf-8"))
-    return data.get("bank", [])
+    st = WP_PATH.stat()
+    key = (st.st_mtime_ns, st.st_size)
+    if _WP["key"] == key:
+        return _WP["bank"]
+    raw = json.loads(WP_PATH.read_text(encoding="utf-8")).get("bank", [])
+    good, bad = [], {}
+    for w, errs in zip(raw, wp_check.validate(raw)):
+        errs = list(errs)
+        if isinstance(w, dict) and isinstance(w.get("steps"), list):
+            for s in w["steps"]:               # 评分器也要认得标准答案和所有认可的写法
+                for a in [s.get("answer")] + list(s.get("accept") or []):
+                    if isinstance(a, str) and not _wp_grade_step(s, a)["ok"]:
+                        errs.append(f"评分器不认这种写法：{a}")
+        if errs:
+            bad[str(w.get("id") if isinstance(w, dict) else w)] = errs
+        else:
+            good.append(w)
+    _WP.update(key=key, bank=good, bad=bad)
+    if bad:
+        print("[应用题题库] 有 %d 道题未通过自检，已下架：%s" % (len(bad), json.dumps(bad, ensure_ascii=False)))
+    return good
+
+
+def wp_bad() -> dict:
+    _wp_bank()
+    return _WP["bad"]
 
 
 def _wp_grade_step(step: dict, user: str) -> dict:
@@ -1777,7 +1812,7 @@ def _wp_grade_step(step: dict, user: str) -> dict:
     # 数值题：提取数字比（允许“48瓶”“约3600米”这类写法）
     if step.get("kind") == "number":
         nu, nc = _NUM_RE.findall(u), _NUM_RE.findall(norm(step["answer"]))
-        if nc and nu and nu[0] == nc[0]:
+        if nc and nu and nc[0] in (nu[0], nu[-1]):   # 只填得数，或写了算式（864÷18=48）：取结果的那个数比
             return {"ok": True, "score": step["score"], "kind": "num"}
         # 数字对了但带单位写错——给一半过程分
         if nc and nu and nu[0] != nc[0] and grade_answer(u, step["answer"]) >= 0.9:
@@ -1793,20 +1828,25 @@ def _wp_grade_step(step: dict, user: str) -> dict:
 
 
 def _wp_today_ids(day: str, bank: list) -> list:
-    """今日 3 题：以日期为种子从题库不重复抽取（周期 6 天）。"""
+    """今日 3 题：按固定顺序每 3 题一组轮换，18 题正好 6 天把整份题库轮完一遍，中间不重复。
+    有题被下架（题库变小）时自动重新分组，同样不重复。"""
     import hashlib
-    seed = int(hashlib.md5(day.encode()).hexdigest()[:8], 16)
     n = len(bank)
-    start = seed % n
-    return [bank[(start + i * n // 3) % n]["id"] for i in range(3)]
+    if not n:
+        return []
+    k = min(3, n)
+    order = sorted(bank, key=lambda w: hashlib.md5(("wp-order:" + w["id"]).encode()).hexdigest())
+    groups = -(-n // k)                     # 能分几组
+    start = ((date.fromisoformat(day) - WP_EPOCH).days % groups) * k
+    return [w["id"] for w in order[start:start + k]]
 
 
 @app.get("/api/wordproblems/today")
 def wp_today():
-    """今日三题：按日期轮换（6 天一轮）；返回题干与分步问题（不含答案），含已做记录。"""
+    """今日三题：每 3 题一组按日轮换（整份题库 6 天轮完一遍）；返回题干与分步问题（不含答案），含已做记录。"""
     bank = _wp_bank()
     if not bank:
-        raise HTTPException(404, "no word problems")
+        raise HTTPException(404, "应用题题库暂时没有通过校验的题，请家长检查 data/word_problems.json")
     day = date.today().isoformat()
     ids = _wp_today_ids(day, bank)
     wmap = {w["id"]: w for w in bank}
@@ -1830,6 +1870,7 @@ def wp_today():
                              "full": sum(s["score"] for s in w["steps"]), "done": done})
     return {"day": day, "problems": problems,
             "full": full_total,
+            "excluded": len(_WP["bad"]),
             "done_all": all(p["done"] for p in problems),
             "done_score": round(done_total, 1) if done_total else 0}
 
