@@ -2774,7 +2774,7 @@ KET_DAILY_NEW = int(os.environ.get("KET_DAILY_NEW", "10"))   # 每天新词数
 KET_REVIEW_CAP = 20                                           # 每天最多复习词数
 KET_INTERVALS = [1, 2, 4, 7, 15, 30]                         # 背词遗忘曲线：第 n 阶到期间隔（天）
 AUDIO_CACHE = {"Cache-Control": "public, max-age=2592000, immutable"}
-AUDIO_VER = "2"          # 音频重新合成后递增，让浏览器丢弃旧缓存
+AUDIO_VER = "3"          # 音频重新合成后递增，让浏览器丢弃旧缓存（3：单词发音改用有道词典英音）
 
 _ket_cache: dict = {}
 
