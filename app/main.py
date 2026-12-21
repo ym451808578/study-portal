@@ -26,6 +26,7 @@ from urllib.parse import urlencode
 from fastapi import FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
+import exam_check
 import wp_check
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -229,13 +230,29 @@ def grade_answer(user: str, correct: str) -> float:
 # ---------------------------------------------------------------- daily tasks
 # ---------------------------------------------------------------- 期末复习计划（四上·五周滚动：数学+语文双科）
 REVIEW_START = date(2026, 12, 14)          # 第 1 周周一
+# 数学按 2026 秋起使用的人教版新教材（四年级上册）安排：
+#   一 万以上数的认识（含综合与实践「1亿有多大」）  二 角的度量  三 多位数乘两位数
+#   四 加法模型和乘法模型  五 平行四边形和梯形  六 条形统计图  七 复习与关联
+#   （含综合与实践「寻找宝藏」、数学广角「鸡兔同笼」）
+# 旧教材里的「公顷和平方千米」「除数是两位数的除法」「数学广角——优化」已不在本册。
+# 知识图谱里仍把个别旧单元标成四上，所以组卷时按下面的单元名做白名单，不在名单里的一律不出。
+MATH4_UNITS = ("万以上数的认识", "角的度量", "多位数乘两位数", "加法模型和乘法模型",
+               "平行四边形和梯形", "条形统计图", "寻找宝藏", "鸡兔同笼")
+
+
+def _math4_in_scope(t: dict) -> bool:
+    """这个知识点是否属于新教材四年级上册（chapter 含新教材单元名，且是上册）。"""
+    ch = t.get("chapter") or ""
+    return (t.get("semester") == "上") and any(k in ch for k in MATH4_UNITS)
+
+
 REVIEW_WEEKS = {
     "math": [
         {"kw": ["万以上数的认识", "多位数乘两位数"],       "label": "①大数 + ③乘法"},
-        {"kw": ["除数是两位数的除法", "正推逆推"],         "label": "⑥除法 + 正推逆推"},
         {"kw": ["角的度量", "平行四边形和梯形"],           "label": "②角 + ⑤四边形"},
-        {"kw": ["加法模型和乘法模型"],                    "label": "④数量关系应用"},
-        {"kw": ["条形统计图", "鸡兔同笼", "寻找宝藏"],     "label": "⑦统计 + ⑧鸡兔同笼"},
+        {"kw": ["加法模型和乘法模型"],                    "label": "④加法模型和乘法模型"},
+        {"kw": ["条形统计图", "鸡兔同笼", "寻找宝藏"],     "label": "⑥统计 + 鸡兔同笼 + 寻找宝藏"},
+        {"kw": list(MATH4_UNITS),                         "label": "⑦复习与关联 · 综合冲刺"},
     ],
     "chinese": [
         {"kw": ["上册 第1单元", "上册 第2单元"],           "label": "①自然奇观 + ②提问策略"},
@@ -711,6 +728,10 @@ def health():
     bad = wp_bad()
     if bad:
         out["word_problems_bad"] = bad       # 未通过自检、已被下架的应用题
+        out["word_problems_retired"] = list(_WP.get("retired") or [])   # 主动下架（旧教材单元）的应用题
+    bad_exam = _exam_bad()
+    if bad_exam:
+        out["exam_papers_bad"] = bad_exam     # 未通过自检、已被下架的真题卷
     return out
 
 
@@ -1411,24 +1432,66 @@ EXAM_DIR = DATA_DIR / "exam_papers"
 EXAM_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def _exam_load(paper_id: str) -> dict:
-    """读一份真题卷 JSON；id 只允许 [a-z0-9_] 防路径注入。"""
+_EXAM: dict = {}        # 试卷自检缓存：{文件名: (修改时间+大小, 问题列表)}
+
+
+def _exam_errors(path: Path, paper: dict) -> list:
+    """试卷自检（exam_check）：结构、分值、解析算式、计算题答案、数学卷教材范围。空列表表示通过。"""
+    st = path.stat()
+    key = (st.st_mtime_ns, st.st_size)
+    if _EXAM.get(path.name, (None,))[0] != key:
+        try:
+            errs = exam_check.validate(paper, path.name)
+        except Exception as x:
+            errs = [f"检查时出错：{x}"]
+        _EXAM[path.name] = (key, errs)
+        if errs:
+            print(f"[真题卷] {path.name} 未通过自检，已下架：{json.dumps(errs, ensure_ascii=False)}")
+    return _EXAM[path.name][1]
+
+
+def _exam_bad() -> dict:
+    """扫一遍试卷目录：{试卷 id: 问题列表}。读不出来的文件按文件名记。"""
+    bad = {}
+    for path in sorted(EXAM_DIR.glob("*.json")):
+        try:
+            d = json.loads(path.read_text(encoding="utf-8"))
+            errs = _exam_errors(path, d)
+        except Exception as x:
+            d, errs = None, [f"读取时出错：{x}"]
+        if errs:
+            bad[str(d.get("id") if isinstance(d, dict) else path.name)] = errs
+    return bad
+
+
+def _exam_load(paper_id: str, strict: bool = True) -> dict:
+    """读一份真题卷 JSON；id 只允许 [a-z0-9_] 防路径注入。
+    strict=True 时，未通过自检的卷子不能开始作答（提交结果时传 strict=False，保证做过的卷子能交）。"""
     if not re.fullmatch(r"[a-z0-9_]+", paper_id or ""):
         raise HTTPException(400, "bad paper id")
     path = EXAM_DIR / f"{paper_id}.json"
     if not path.exists():
         raise HTTPException(404, "paper not found")
-    return json.loads(path.read_text(encoding="utf-8"))
+    paper = json.loads(path.read_text(encoding="utf-8"))
+    errs = _exam_errors(path, paper)
+    if strict and errs:
+        raise HTTPException(404, "这份试卷没有通过自动校验，暂时不能作答，请家长检查 data/exam_papers/"
+                                 f"{path.name}")
+    return paper
 
 
 @app.get("/api/exam/papers")
 def exam_papers():
     """列出可用的真题卷（含模块分值概览与做题记录）。"""
-    out = []
+    out, bad = [], {}
     for path in sorted(EXAM_DIR.glob("*.json")):
         try:
             d = json.loads(path.read_text(encoding="utf-8"))
-        except Exception:
+            errs = _exam_errors(path, d)
+        except Exception as x:
+            errs = [f"读取时出错：{x}"]
+        if errs:                       # 未通过自检的卷子不列出（家长在 /api/health 里能看到原因）
+            bad[str(d.get("id") if isinstance(d, dict) else path.name)] = errs
             continue
         attempts = []
         with closing(db()) as c:
@@ -1442,7 +1505,7 @@ def exam_papers():
                     "modules": d.get("modules", []),
                     "count": len(d.get("items", [])),
                     "attempts": len(attempts), "best": best})
-    return {"papers": out}
+    return {"papers": out, "excluded": len(bad)}
 
 
 @app.post("/api/quiz/start")
@@ -1494,6 +1557,8 @@ def quiz_start(body: QuizStart):
         if wk:
             hit, rest = [], []
             for t in data["items"]:
+                if body.subject == "math" and not _math4_in_scope(t):
+                    continue            # 旧教材单元（除数是两位数的除法、正推逆推等）不出
                 row = {"id": t["id"], "name": t["name"], "domain": t.get("domain"),
                        "question": t["diagnostic_question"].get("question"),
                        "answer": t["diagnostic_question"].get("answer")}
@@ -1503,6 +1568,8 @@ def quiz_start(body: QuizStart):
             pool = hit + rest          # 周主题优先，不足 limit 时用上册其他单元保温补位
         else:
             pool = data["items"]
+            if body.subject == "math":      # 数学只复习新教材四上：旧教材单元、下册单元都不出
+                pool = [it for it in pool if _math4_in_scope(it)]
         if not wk:
             random.shuffle(pool)
         sel = pool[: body.limit]
@@ -1546,7 +1613,7 @@ def quiz_start(body: QuizStart):
                 "LEFT JOIN mastery m ON m.topic_id=w.topic_id "
                 f"WHERE w.{SRS_DUE.replace(' AND ', ' AND w.')} ORDER BY w.next_review, w.last_wrong LIMIT ?",
                 (date.today().isoformat(), body.limit)).fetchall()
-        rows = [dict(r) for r in rows]
+        rows = [r for r in (dict(r) for r in rows) if _math_scope_ok(r)]
         distractor_pool = [(r["answer"], "") for r in rows]
         items = []
         for r in rows:
@@ -1728,7 +1795,7 @@ def _exam_submit(quiz_id: str, paper_id: str, subject: str,
                     (tid, subject, it["name"], it["question"], it["answer"],
                      today_d.isoformat(), (today_d + timedelta(days=SRS_GAPS[0])).isoformat()))
             c.commit()
-    paper = _exam_load(paper_id)
+    paper = _exam_load(paper_id, strict=False)
     paper_total = paper.get("total_score", 100)
     # 习作分（家长纸笔评分）不计入在线得分，界面另行提示
     acc = round(100 * got_score / max(1, paper_total - _essay_score(paper)), 1) \
@@ -1764,7 +1831,7 @@ WP_PATH = DATA_DIR / "word_problems.json"
 WP_EPOCH = date(2026, 12, 14)        # 应用题轮换起点（与期末复习计划同一天）
 
 
-_WP = {"key": None, "bank": [], "bad": {}}     # 题库缓存 + 未通过自检的题
+_WP = {"key": None, "bank": [], "bad": {}, "retired": []}     # 题库缓存 + 未通过自检的题 + 主动下架的题
 
 
 def _wp_bank() -> list:
@@ -1777,8 +1844,11 @@ def _wp_bank() -> list:
     if _WP["key"] == key:
         return _WP["bank"]
     raw = json.loads(WP_PATH.read_text(encoding="utf-8")).get("bank", [])
-    good, bad = [], {}
+    good, bad, retired = [], {}, []
     for w, errs in zip(raw, wp_check.validate(raw)):
+        if isinstance(w, dict) and w.get("retired"):        # 主动下架（如旧教材单元），不算错题
+            retired.append(str(w.get("id")))
+            continue
         errs = list(errs)
         if isinstance(w, dict) and isinstance(w.get("steps"), list):
             for s in w["steps"]:               # 评分器也要认得标准答案和所有认可的写法
@@ -1789,7 +1859,7 @@ def _wp_bank() -> list:
             bad[str(w.get("id") if isinstance(w, dict) else w)] = errs
         else:
             good.append(w)
-    _WP.update(key=key, bank=good, bad=bad)
+    _WP.update(key=key, bank=good, bad=bad, retired=retired)
     if bad:
         print("[应用题题库] 有 %d 道题未通过自检，已下架：%s" % (len(bad), json.dumps(bad, ensure_ascii=False)))
     return good
@@ -2053,6 +2123,26 @@ def reading_submit(body: ReadingSubmit):
 
 
 # ---------------------------------------------------------------- wrongbook / mastery
+_MATH4_SCOPE: dict = {"at": 0.0, "out": set()}
+
+
+def _math4_out_ids() -> set:
+    """四年级数学里不属于新教材四上的知识点 id（旧教材单元、下册单元），缓存 10 分钟。
+    这些知识点以前出过的错题，不再安排复习。"""
+    if time.time() - _MATH4_SCOPE["at"] < 600:
+        return _MATH4_SCOPE["out"]
+    try:
+        data = kg_get(UPSTREAM["math"][0], "/api/topics", {"subject": "数学", "grade": 4, "limit": 200})
+        _MATH4_SCOPE.update(at=time.time(), out={t["id"] for t in data["items"] if not _math4_in_scope(t)})
+    except Exception:
+        pass                              # 图谱连不上时不做过滤，不影响错题本使用
+    return _MATH4_SCOPE["out"]
+
+
+def _math_scope_ok(r: dict) -> bool:
+    return r.get("subject") != "math" or r.get("topic_id") not in _math4_out_ids()
+
+
 @app.get("/api/wrongbook")
 def wrongbook():
     with closing(db()) as c:
@@ -2060,6 +2150,7 @@ def wrongbook():
             "SELECT w.*, m.name topic_name FROM wrongbook w "
             "LEFT JOIN mastery m ON m.topic_id=w.topic_id "
             "ORDER BY w.stage>=3, w.next_review, w.last_wrong DESC")]
+    rows = [r for r in rows if _math_scope_ok(r)]       # 旧教材单元的错题不再出现
     today = date.today().isoformat()
     for r in rows:
         r["done"] = r["stage"] >= SRS_DONE

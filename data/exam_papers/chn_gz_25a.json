@@ -230,7 +230,7 @@
     },
     {
       "id": "c16",
-      "module": "三、课外阅读",
+      "module": "四、课外阅读",
       "type": "choice",
       "qtype": "choice",
       "score": 4,
@@ -246,7 +246,7 @@
     },
     {
       "id": "c17",
-      "module": "三、课外阅读",
+      "module": "四、课外阅读",
       "type": "choice",
       "qtype": "choice",
       "score": 4,
@@ -262,7 +262,7 @@
     },
     {
       "id": "c18",
-      "module": "三、课外阅读",
+      "module": "四、课外阅读",
       "type": "fill",
       "qtype": "input",
       "score": 8,

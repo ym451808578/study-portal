@@ -6,7 +6,13 @@
      填空类（如大数读法）还要把答案填回 template，和 calc 的结果比对；
   3. 解析里的每个算式（如 36×24=864、100÷6=16……4）都要算得对；
   4. 最后一步的答案要和「答：……」写的一致；
-  5. 题目文字和提示里不能直接出现这一步的答案。
+  5. 题目文字和提示里不能直接出现这一步的答案；
+  6. 教材范围（2026 秋起人教版四年级上册用新教材）：
+     - 出现旧单元的关键词（公顷、平方千米、烙饼、沏茶、田忌赛马、计算器）不通过；
+     - calc 里出现除数是两位数（或非整十、整百的多位数）的除法不通过——
+       「除数是两位数的除法」已移到四年级下册，孩子还没学。
+
+带 retired 字段（原因）的题是主动下架的，不再检查、也不会进入每日练习。
 
 单独运行：python3 -m app.wp_check [题库路径]   （有错时退出码为 1）
 """
@@ -22,6 +28,25 @@ from pathlib import Path
 NUM = r"-?\d+(?:\.\d+)?"
 KINDS = ("number", "expr", "text")
 LEAK_NOTE = "里出现了这一步的答案，等于把答案告诉了孩子"
+# 2026 秋人教版四年级上册新教材已移出本册的内容（公顷→五上，优化→删除，计算器→删除）
+OLD_BOOK_KW = ("公顷", "平方千米", "烙饼", "沏茶", "田忌赛马", "计算器")
+# 除数是两位数的除法已移到四下；四上只会除以一位数，以及整十、整百数（去末尾的 0）
+OK_DIVISORS = set(range(1, 10)) | {10, 100, 1000}
+
+
+def hard_divisors(expr: str) -> list:
+    """calc 里孩子还没学过的除法算式（除数不是一位数或整十、整百数）。"""
+    out = []
+    try:
+        tree = ast.parse(expr, mode="eval")
+    except SyntaxError:
+        return out
+    for node in ast.walk(tree):
+        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Div, ast.FloorDiv, ast.Mod)) \
+                and isinstance(node.right, ast.Constant) and type(node.right.value) is int \
+                and node.right.value not in OK_DIVISORS:
+            out.append(f"÷{node.right.value}")
+    return out
 
 
 # ---------------------------------------------------------------- 题目用到的工具函数（calc 里可以调用）
@@ -183,10 +208,18 @@ def _check(w, seen: set) -> list:
         return ["不是一道题的格式"]
     e = []
     pid = str(w.get("id", "?"))
+    if isinstance(w.get("retired"), str) and w["retired"].strip():
+        return []                                    # 主动下架的题：保留在文件里，不参与检查和练习
 
     def need(ok, msg):
         if not ok:
             e.append(msg)
+
+    old = [kw for kw in OLD_BOOK_KW
+           if kw in json.dumps({k: w.get(k) for k in ("topic", "stem", "solution", "check", "steps")},
+                               ensure_ascii=False)]
+    need(not old, f"旧教材内容 {'、'.join(old)}：2026 秋起四上换新教材，这一单元已移出本册，"
+                  f"请改成新教材单元的题，或加上 retired 字段下架")
 
     need(re.fullmatch(r"wp\d{3}", pid) is not None, "编号应形如 wp001")
     need(pid not in seen, "编号重复")
@@ -228,6 +261,9 @@ def _check(w, seen: set) -> list:
              else f"{tag} 答案是中文数字，必须写 calc（如 read_num(...)）让程序重算一遍")
         value = err = None
         if isinstance(calc, str):
+            hard = hard_divisors(calc)
+            need(not hard, f"{tag} 用了除数是两位数的除法（{' '.join(hard)}）："
+                           f"这一单元已移到四年级下册，请换成除数是一位数的数")
             try:
                 value = calc_value(calc)
             except Exception as x:
@@ -292,5 +328,7 @@ if __name__ == "__main__":
             print(f"✗ {w.get('id') if isinstance(w, dict) else w}")
             for x in es:
                 print(f"    - {x}")
-    print(f"应用题题库自检：共 {len(bank)} 题，{len(bank) - bad} 题通过，{bad} 题不通过")
+    retired = [w.get("id") for w in bank if isinstance(w, dict) and w.get("retired")]
+    print(f"应用题题库自检：共 {len(bank)} 题，{len(bank) - bad - len(retired)} 题通过，"
+          f"{bad} 题不通过，{len(retired)} 题已主动下架{'（' + '、'.join(retired) + '）' if retired else ''}")
     sys.exit(1 if bad or not bank else 0)
